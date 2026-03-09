@@ -1,0 +1,315 @@
+{
+  "map_number": 6,
+  "location_hebrew": "מנהרת הסוד",
+  "math_subject": "ציר המספרים",
+  "unlock_code": "3758",
+  "parent_intro": "ברוכים הבאים למנהרת הסוד מתחת לטירת ג׳רום! כאן עוברים מחדר לחדר — ויש גם רמזים.\nהפעם נלמד על ציר המספרים. ציר המספרים הוא שורה של מספרים לפי הסדר — מהקטן לגדול. אפשר לזוז קדימה (להוסיף) או אחורה (להוריד).\nספ/סבסטיאן מכיר את המנהרות כמו כפות ידיו. הוא אומר שכל מנהרה מובילה לחדר אחר. כראמל אומר שכל החדרים מובילים לטונה.",
+  "cramel_mission_briefing": "כראמל אומר: מנהרת הסוד! מתחת לטירה. ספ אומר שהוא תיקן כאן צינורות שלוש פעמים בשבוע. אני אוהב את ספ. הוא שקט וטוב. בכל אופן — יש כאן ציר מספרים על הרצפה. ויגו גם עבר דרך כאן. ויש אומר שאם נבין את ציר המספרים — נדע לאן הוא הלך.",
+  "design_notes": {
+    "color_palette": "Deep stone grays, mossy greens, warm torch amber, dusty browns. Dripping water effects. Cramel's orange glows like a torch against the dark tunnel walls.",
+    "cramel_appearance": "White and orange cat with glasses. In the tunnel: carrying a small torch, walking carefully on stone floors, peeking around corners, leaving paw prints. In margins — sliding down mossy walls, getting stuck in narrow passages.",
+    "location_elements": "Underground stone tunnel with arched ceilings, torch brackets on walls, mossy stone blocks, puddles of water on the floor, old wooden doors with iron rings, roots hanging from ceiling, a number line painted on the tunnel floor in bright paint (like a hopscotch track), cobwebs, lantern light casting warm shadows.",
+    "number_line_visual": "A large painted number line runs along the tunnel floor from 0 to 20. Numbers are large and clear, painted in bright colors on the stone. Cramel can stand on the number line, jump along it, walk forward and backward.",
+    "sep_style": "Nice, calm, reliable man. Tool belt with various maintenance tools. Cheerful but unexcitable. Friendly face. Slightly dusty from tunnel work. Very ordinary — which makes his calm in the tunnel funny.",
+    "vigo_style": "Only traces — wet bootprints, scratch marks on walls, a dropped glove. Never seen directly. Shadow only if needed.",
+    "barbara_style": "Research needed — unknown character from the Cramel series. Placeholder: an older woman with sharp features, wearing an elaborate dress, seems out of place in a tunnel.",
+    "font_for_numbers": "Large, clear, child-friendly. Numbers on the number line in alternating tunnel colors.",
+    "layout": "Side A enters from the castle basement. Side B goes deeper toward the secret exit.",
+    "map_path": "The number line itself is the adventure path — drawn along the tunnel floor."
+  },
+  "side_a": {
+    "title": "מנהרת הסוד — צד א׳",
+    "story_intro": "כראמל פותח דלת עץ כבדה בתחתית מדרגות הטירה. לפניו — מנהרת אבן ארוכה, מוארת בלפידים. ועל הרצפה, צבוע בצבע בהיר: ציר מספרים מ-0 עד 20. ספ עומד שם עם ארגז כלים. 'אה, כראמל. שוב המנהרה. נזהרים מהצינורות.'",
+    "challenges": [
+      {
+        "number": 1,
+        "name": "ציר המספרים — הכרות",
+        "type": "sequence",
+        "parent_instruction": "כאן מצויר ציר המספרים! מלאו את המספרים החסרים — לפי הסדר מ-0 עד 20.",
+        "visual_description": "A large number line from 0 to 20 painted on the tunnel floor. Some numbers are missing (shown as empty boxes): 0, [blank], 2, 3, [blank], 5, 6, [blank], 8, [blank], 10, [blank], 12, [blank], 14, 15, [blank], 17, [blank], 19, [blank]. Cramel walking along the line. The number line is drawn as if on floor stones, with torch light casting shadows. Empty boxes are clearly visible.",
+        "answer": "1, 4, 7, 9, 11, 13, 16, 18, 20",
+        "comic_panel": {
+          "characters": ["כראמל", "ספ"],
+          "dialogue": [
+            {"speaker": "ספ", "text": "ציר המספרים. מ-0 עד 20. צבעתי אותו בעצמי בשנה שעברה."},
+            {"speaker": "כראמל", "text": "ספ, למה אתה צובע מספרים על הרצפה?"},
+            {"speaker": "ספ", "text": "גברת בלום ביקשה שאמחק אותם. אז צבעתי מחדש. בגדול יותר."},
+            {"speaker": "כראמל", "text": "ספ... אני אוהב אותך."}
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "name": "זוז קדימה",
+        "type": "count-write",
+        "parent_instruction": "כשזזים קדימה על ציר המספרים — המספר גדל! הסתכלו על כל תרגיל ומצאו איפה מסתיימים.",
+        "visual_description": "A tunnel section with a mini number line (0–10) along the floor. Three rows, each showing a starting point with an arrow and a number of jumps forward: Row 1: start at 3, jump 4 forward → land on __ (answer: 7). Cramel shown jumping. Row 2: start at 1, jump 5 forward → __ (answer: 6). Row 3: start at 6, jump 3 forward → __ (answer: 9). Each jump shown as a curved arrow above the number line. Answer boxes at end of each row.",
+        "answer": "7, 6, 9"
+      },
+      {
+        "number": 3,
+        "name": "שרטוט — קו מ-0 ל-5",
+        "type": "trace",
+        "parent_instruction": "ספ צייר את ציר המספרים מ-0 עד 5 על קיר המנהרה. עקבו אחריו — ושימו נקודה על כל מספר!",
+        "visual_description": "A horizontal dotted line on the tunnel wall from left (0) to right (5). Numbers 0–5 marked with small circles at even intervals. Directional arrow: draw from right (0) to left (5) in Hebrew RTL style. Sep points to it helpfully. Cramel says: 'אחד, שניים, שלושה... ככה סופרים על ציר.' Practice boxes: 3 boxes for drawing small number lines 0–5 independently.",
+        "answer": "Child traces the number line 0 to 5"
+      },
+      {
+        "number": 4,
+        "name": "מי יותר גדול?",
+        "type": "circle",
+        "parent_instruction": "בכל שורה יש שני מספרים על ציר המספרים. מי יותר ימינה — הוא הגדול! הקיפו את המספר הגדול יותר.",
+        "visual_description": "4 rows. Each row shows a mini number line (0–10) with two highlighted numbers marked by dots. Child circles the one further right (larger). Row 1: 3 vs 7 (answer: 7). Row 2: 9 vs 4 (answer: 9). Row 3: 1 vs 8 (answer: 8). Row 4: 5 vs 6 (answer: 6). Clear dots and colored highlights on the number line. The right=bigger rule emphasized with an arrow.",
+        "answer": "7, 9, 8, 6"
+      },
+      {
+        "number": 5,
+        "name": "זוז אחורה",
+        "type": "count-write",
+        "parent_instruction": "כשזזים אחורה על ציר המספרים — המספר קטן! כמה נשאר?",
+        "visual_description": "A mini number line (0–10). Three rows with backward jumps: Row 1: start at 8, jump 3 backward → __ (answer: 5). Row 2: start at 7, jump 4 backward → __ (answer: 3). Row 3: start at 10, jump 6 backward → __ (answer: 4). Backward arrows shown above number line in a different color. Cramel walking backwards shown.",
+        "answer": "5, 3, 4"
+      },
+      {
+        "number": 6,
+        "name": "שרטוט — קו מ-5 ל-10",
+        "type": "trace",
+        "parent_instruction": "כראמל שרט את ציר המספרים מ-5 עד 10 על דלת עץ ישנה. עקבו!",
+        "visual_description": "Horizontal dotted line from 5 to 10 on an old wooden door texture. Numbers 5–10 at intervals. Arrow showing direction. Sep points at it. Cramel says: 'חמש, שש, שבע... ממשיכים!' Practice boxes: 3 boxes for drawing number lines 5–10.",
+        "answer": "Child traces the number line 5 to 10"
+      },
+      {
+        "number": 7,
+        "name": "מצאו את הבא",
+        "type": "sequence",
+        "parent_instruction": "בכל שורה זזים קדימה בקפיצות שוות. מה המספר הבא?",
+        "visual_description": "3 sequences with equal jumps forward on number lines: Sequence 1: 0, 2, 4, __ (jump by 2, answer: 6). Sequence 2: 1, 4, 7, __ (jump by 3, answer: 10). Sequence 3: 5, 7, 9, __ (jump by 2, answer: 11). Each sequence shown on a mini number line with colored jump arrows. Blank boxes at end. Easy to understand jump size from the pattern.",
+        "answer": "6, 10, 11"
+      },
+      {
+        "number": 8,
+        "name": "שרטוט — קו מ-10 ל-15",
+        "type": "trace",
+        "parent_instruction": "ספ מצא את ציר המספרים מ-10 עד 15 חקוק בתוך הקיר! עקבו!",
+        "visual_description": "Dotted number line from 10 to 15 carved into a stone wall texture. Numbers at intervals with guide dots. Sep points proudly. Cramel says: 'עשר, אחת-עשרה, שתים-עשרה... אנחנו מתקדמים!' Practice boxes: 3 boxes.",
+        "answer": "Child traces the number line 10 to 15",
+        "comic_panel": {
+          "characters": ["כראמל", "ספ"],
+          "dialogue": [
+            {"speaker": "ספ", "text": "ציר המספרים מגיע עד 20. גברת בלום ניסתה למחוק אותו פעמיים."},
+            {"speaker": "כראמל", "text": "ולמה לא הצליחה?"},
+            {"speaker": "ספ", "text": "כי אני צבעתי אותו עם צבע עמיד למים. הזמנתי אותו במיוחד."},
+            {"speaker": "כראמל", "text": "ספ, אתה גיבור שקט."}
+          ]
+        }
+      },
+      {
+        "number": 9,
+        "name": "חברו מספר למיקום",
+        "type": "connect",
+        "parent_instruction": "בצד שמאל יש מספרים. חברו כל מספר למיקום הנכון שלו על ציר המספרים!",
+        "visual_description": "Left column: numbers 3, 8, 11, 15, 17 in large circles. Right side: a number line 0–20 with empty dots at positions 3, 8, 11, 15, and 17 (all other numbers shown clearly). Child draws lines from numbers to their matching position dots. The tunnel floor number line aesthetic.",
+        "answer": "3→position 3, 8→position 8, 11→position 11, 15→position 15, 17→position 17"
+      },
+      {
+        "number": 10,
+        "name": "איפה נמצא המספר?",
+        "type": "find",
+        "parent_instruction": "רינגו הסתיר 5 מספרים בכרטיסים בתוך המנהרה! מצאו כל כרטיס — וסמנו את המספר שעליו על ציר המספרים!",
+        "visual_description": "A detailed tunnel scene. 5 small cards hidden in the scene: on a torch bracket (showing 4), behind a mossy stone (showing 12), inside a crack in the wall (showing 7), under a drip of water (showing 16), wedged in a wooden beam (showing 9). Below the scene: a number line 0–20 with circles at each number. Child finds each card and circles the matching number on the number line.",
+        "answer": "Circle 4, 7, 9, 12, 16 on the number line"
+      },
+      {
+        "number": 11,
+        "name": "נכון או לא? ציר המספרים",
+        "type": "true-false",
+        "parent_instruction": "אני אגיד משפט. נכון — פרצוף שמח. לא — פרצוף עצוב.",
+        "visual_description": "Four rows, each with a mini number line showing a comparison: Row 1: number line with 5 and 9 marked, statement '5 גדול מ-9'. Answer: false (sad face — 9 is further right). Row 2: 7 and 3 marked, statement '7 גדול מ-3'. Answer: true (happy face). Row 3: 12 and 12 marked, statement '12 שווה ל-12'. Answer: true. Row 4: 15 and 18 marked, statement '18 קטן מ-15'. Answer: false. Happy/sad faces to circle.",
+        "answer": "FALSE, TRUE, TRUE, FALSE",
+        "comic_panel": {
+          "characters": ["כראמל", "ברברה"],
+          "dialogue": [
+            {"speaker": "ברברה", "text": "מה הרעש הזה?! מי עושה ספירה במנהרה שלי?!"},
+            {"speaker": "כראמל", "text": "...שלך? ברברה?! מה את עושה פה למטה?"},
+            {"speaker": "ברברה", "text": "אני מנהלת את תחתית הטירה כבר 40 שנה. מי שאל אותך, חתול?"},
+            {"speaker": "כראמל", "text": "אחד, שניים... אני לספור, לא להתווכח."}
+          ]
+        }
+      },
+      {
+        "number": 12,
+        "name": "ציירו קפיצות על הציר",
+        "type": "draw",
+        "parent_instruction": "בכל שורה יש תחילה וסיום. ציירו את הקפיצות על ציר המספרים מהמספר ההתחלה עד הסיום!",
+        "visual_description": "3 rows. Each has a number line 0–15 and instructions: Row 1: 'התחל ב-2, קפוץ קדימה 5 פעמים. איפה סיימת?' (answer: 7). Row 2: 'התחל ב-10, קפוץ אחורה 3 פעמים. איפה סיימת?' (answer: 7). Row 3: 'התחל ב-4, קפוץ קדימה 6 פעמים. איפה סיימת?' (answer: 10). Child draws arcs above the number line to show jumps, and circles the landing number.",
+        "answer": "Row 1: land on 7. Row 2: land on 7. Row 3: land on 10."
+      }
+    ]
+  },
+  "side_b": {
+    "title": "מנהרת הסוד — צד ב׳",
+    "story_intro": "כראמל, ספ וברברה מגיעים לחלק העמוק יותר של המנהרה. כאן ציר המספרים ממשיך — עד 20 ואפילו מעבר. על הקיר: טביעות נעל רטובות. ויגו היה כאן. ספ לוחש: 'הדלת הסודית בסוף המנהרה. היא אף פעם לא הייתה פתוחה.'",
+    "challenges": [
+      {
+        "number": 13,
+        "name": "ציור ציר המספרים — עד 20",
+        "type": "trace",
+        "parent_instruction": "ויגו שרט את ציר המספרים מ-15 עד 20 על קיר המנהרה. עקבו — ועכשיו אתם יודעים את כל הציר!",
+        "visual_description": "Dotted number line from 15 to 20 on a dark stone wall. Scratched-in style as if done hastily. Numbers at intervals. Arrow showing direction. Cramel says: 'חמש-עשרה... עשרים! הגענו לסוף! — או שזה הסוף?' Practice boxes: 3 boxes.",
+        "answer": "Child traces the number line 15 to 20"
+      },
+      {
+        "number": 14,
+        "name": "מי השכן שלי?",
+        "type": "count-write",
+        "parent_instruction": "כל מספר יש לו שכנים: אחד לפניו ואחד אחריו! מה השכנים של כל מספר?",
+        "visual_description": "5 rows. Each shows a number in the middle and two empty boxes on either side: [__] 5 [__], [__] 11 [__], [__] 17 [__], [__] 9 [__], [__] 14 [__]. A small number line above for reference. Tunnel stone texture.",
+        "answer": "4 and 6; 10 and 12; 16 and 18; 8 and 10; 13 and 15",
+        "comic_panel": {
+          "characters": ["כראמל", "ברברה"],
+          "dialogue": [
+            {"speaker": "ברברה", "text": "אתה יודע כמה שנים אני מנהלת את המנהרה הזאת?"},
+            {"speaker": "כראמל", "text": "ספרת על ציר המספרים?"},
+            {"speaker": "ברברה", "text": "שתוק."},
+            {"speaker": "כראמל", "text": "זה הרבה שנים. ז-ה נ-ר-א-ה."}
+          ]
+        }
+      },
+      {
+        "number": 15,
+        "name": "צבעו לפי המיקום",
+        "type": "color",
+        "parent_instruction": "צבעו את כל המספרים שגדולים מ-10 באדום — ואת כל המספרים שקטנים מ-10 בכחול. מה עושים עם 10?",
+        "visual_description": "A number line 0–20 on the tunnel floor. Each number in a large outlined circle (big enough to color). Instructions: numbers LESS THAN 10 → color blue. Numbers MORE THAN 10 → color red. Number 10 itself → leave white, write 'שווה!' below it. Color legend visible. Cramel stands at 10 pointing.",
+        "answer": "Blue: 0-9. Red: 11-20. 10 = white/uncolored."
+      },
+      {
+        "number": 16,
+        "name": "שרטוט — ציר הצינורות של ספ",
+        "type": "trace",
+        "parent_instruction": "ספ מצא צינור עם ציר מספרים עליו — מ-0 עד 20 בשלמותו! עקבו אחרי הציר כולו.",
+        "visual_description": "A long horizontal dotted number line 0 to 20 on a pipe texture. Numbers at each position. Sep points proudly. Directional arrows. Cramel says: 'אפס עד עשרים. כל הציר. כראמל מרוצה.' Practice space below the main line for re-drawing.",
+        "answer": "Child traces the complete number line 0–20"
+      },
+      {
+        "number": 17,
+        "name": "כמה קפיצות?",
+        "type": "count-write",
+        "parent_instruction": "כראמל רוצה לעבור ממספר אחד לאחר. כמה קפיצות צריך לעשות?",
+        "visual_description": "4 rows with mini number lines. Each shows start and end marked: Row 1: from 3 to 9 (forward, answer: 6). Row 2: from 15 to 10 (backward, answer: 5). Row 3: from 7 to 14 (forward, answer: 7). Row 4: from 20 to 13 (backward, answer: 7). Child counts the steps between the two marked points and writes the number of jumps.",
+        "answer": "6, 5, 7, 7",
+        "comic_panel": {
+          "characters": ["כראמל", "ספ"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "ספ, כמה צינורות יש במנהרה הזאת?"},
+            {"speaker": "ספ", "text": "שלושה-עשר. סימנתי אותם על ציר המספרים."},
+            {"speaker": "כראמל", "text": "ציר המספרים שימש אותך לסימון צינורות?"},
+            {"speaker": "ספ", "text": "ולנווט. ולזמן ההפסקה. הוא שימושי מאוד."}
+          ]
+        }
+      },
+      {
+        "number": 18,
+        "name": "מה בין המספרים?",
+        "type": "sequence",
+        "parent_instruction": "בכל שורה יש שני מספרים. כמה מספרים יש ביניהם? רשמו אותם!",
+        "visual_description": "3 rows with number lines. Row 1: 3 and 7 marked — fill in 4, 5, 6 between them. Row 2: 12 and 16 — fill in 13, 14, 15. Row 3: 8 and 11 — fill in 9, 10. Empty boxes between the given numbers. The number line shows the context.",
+        "answer": "Row 1: 4, 5, 6. Row 2: 13, 14, 15. Row 3: 9, 10."
+      },
+      {
+        "number": 19,
+        "name": "ויגו עקב את הציר",
+        "type": "find",
+        "parent_instruction": "ויגו עבר דרך המנהרה וסימן 6 מספרים על הקיר! מצאו אותם — ואז סדרו אותם על ציר המספרים מהקטן לגדול.",
+        "visual_description": "A detailed tunnel wall scene. 6 numbers scratched into the stone at different spots: 14 (near a torch bracket), 6 (in a moss patch), 19 (above a doorway), 3 (on the floor edge), 11 (beside dripping water), 8 (on a wooden beam). Below the scene: an empty number line 0–20 with 6 marked spots. Child locates the numbers and places each at the correct position on the number line.",
+        "answer": "Place 3, 6, 8, 11, 14, 19 in order on the number line"
+      },
+      {
+        "number": 20,
+        "name": "נכון או לא? — ציר הקפיצות",
+        "type": "true-false",
+        "parent_instruction": "אני אגיד משפט על קפיצות על ציר המספרים. נכון — פרצוף שמח. לא — פרצוף עצוב.",
+        "visual_description": "4 rows with mini number lines showing jumps: Row 1: start at 4, jump 5 forward — statement '4 ועוד 5 שווה 9'. True (happy). Row 2: start at 10, jump 3 backward — statement '10 פחות 3 שווה 6'. False (sad — answer is 7). Row 3: start at 7, jump 7 forward — statement '7 ועוד 7 שווה 14'. True. Row 4: start at 15, jump 8 backward — statement '15 פחות 8 שווה 8'. False (sad — answer is 7).",
+        "answer": "TRUE, FALSE, TRUE, FALSE"
+      },
+      {
+        "number": 21,
+        "name": "חברו: תרגיל לתשובה",
+        "type": "connect",
+        "parent_instruction": "חברו כל תרגיל לתשובה הנכונה שלו על ציר המספרים!",
+        "visual_description": "Left column: 4 number line jumps in boxes — '6 + 4 =', '13 - 3 =', '8 + 5 =', '16 - 6 ='. Right column: 4 numbered circles — 10, 13, 10, 10. Note: two answers are both 10 (connect each separately). Mini number lines beside each for visual support.",
+        "answer": "6+4=10, 13-3=10, 8+5=13, 16-6=10"
+      },
+      {
+        "number": 22,
+        "name": "ציר ברברה",
+        "type": "color",
+        "parent_instruction": "ברברה מנהלת את המנהרה 40 שנה. היא רוצה לצבוע: כל מספר זוגי — ירוק, כל מספר אי-זוגי — כתום. עזרו לה!",
+        "visual_description": "Number line 0–20, each number in a large outlined circle. Color even numbers green, odd numbers orange. This challenge connects back to Map 5's concept and reinforces both concepts together. Color legend: 'זוגי = ירוק | אי-זוגי = כתום'. Barbara watching approvingly.",
+        "answer": "Green (even): 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20. Orange (odd): 1, 3, 5, 7, 9, 11, 13, 15, 17, 19."
+      },
+      {
+        "number": 23,
+        "name": "הדלת הסודית",
+        "type": "sequence",
+        "parent_instruction": "בסוף המנהרה יש דלת עם 4 שרשראות של מספרים. כל שרשרת חסרה מספר! מלאו אותם כדי לפתוח!",
+        "visual_description": "An old wooden door at the end of the tunnel with 4 number chains on it (like decorative chains with number links). Chain 1: 5, __, 9 (jump by 2, missing: 7). Chain 2: 12, 14, __, 18 (missing: 16). Chain 3: 3, 6, 9, __ (jump by 3, missing: 12). Chain 4: 20, __, 16, 14 (going backward, jump by 2, missing: 18). Empty links to fill in. Vigo's scratch marks on the door frame hint that he passed through.",
+        "answer": "7, 16, 12, 18"
+      }
+    ],
+    "real_life_action": {
+      "title": "משימת ציר המספרים של כראמל",
+      "parent_instruction": "כראמל אומר: מיוחד שבמיוחד — ציר מספרים חי! ההורה עוזר לסמן על הרצפה (בסרט נייר או בגיר) ציר מספרים מ-0 עד 10. הילד/ה עומד/ת על 0. ההורה אומר: 'קדימה 3!' הילד/ה קופץ/ת 3 קפיצות קדימה — ועוצר/ת. 'על איזה מספר אתה עומד?' ואז: 'אחורה 2!' ואילך. 5 סיבובים. ואז הילד/ה מנחה את ההורה!",
+      "child_task": "עומדים על ציר מספרים אמיתי על הרצפה, קופצים קדימה ואחורה, ואומרים על איזה מספר עצרנו.",
+      "parent_reward_note": "להורה: כשהילד/ה ינחה אתכם בעצמם/ן — הם/ן כבר שולטים/ות בציר המספרים. הגיע הזמן לפרס על מהלך כה מוצלח!",
+      "math_connection": "Physical embodiment of the number line. Jumping forward = addition, jumping backward = subtraction. The child is literally inside the math."
+    },
+    "code_cracking_finale": {
+      "mechanism": "גלגל ברזל עתיק על דלת הסוד — עם 4 חוגות מספרים בגלגל",
+      "visual_description": "At the end of the tunnel: a massive ancient iron wheel embedded in a stone wall — like a submarine door or vault mechanism. The wheel has 4 numbered dials around its circumference. Turning the wheel dials to the right numbers will release the door. Ancient, impressive, heavy-looking. Torch light glints off the iron.",
+      "comic_panel_pre_a": {
+        "character": "גברת בלום",
+        "visual_description": "Gveret Bloom in the tunnel, furious. Lantern swinging wildly. Keys clanking. Pointing at Cramel, face red.",
+        "speech_bubble": "מה זה השטויות האלה?! אף אחד לא אמור לגעת בגלגל הברזל! אני אורה — תצאו!"
+      },
+      "comic_panel_pre_b": {
+        "character": "כראמל",
+        "visual_description": "Cramel standing on Sep's shoulder to reach the wheel. Looking at Bloom with a smug expression.",
+        "speech_bubble": "גברת בלום, נסית למחוק את ציר המספרים שלנו. ספ צבע אותו מחדש. ועכשיו אנחנו נפתח את הגלגל. בגדול יותר."
+      },
+      "parent_intro": "כראמל לוחש: גלגל הברזל! ויש אומר שהקוד קשור לציר המספרים. 4 שאלות, 4 ספרות. תזוזו על הציר — ותמצאו.",
+      "steps": [
+        {
+          "number": 1,
+          "parent_instruction": "על ציר המספרים, מתחילים ב-1 וקופצים קדימה 2 פעמים. על איזה מספר עוצרים?",
+          "visual_description": "Mini number line 0–10. Start marker at 1. Two forward jump arrows drawn above the line. Child counts: 1 → 2 → 3. Answer: 3.",
+          "answer": 3
+        },
+        {
+          "number": 2,
+          "parent_instruction": "על ציר המספרים, מתחילים ב-12 וקופצים אחורה 5 פעמים. איפה מסתיימים?",
+          "visual_description": "Mini number line 5–15. Start marker at 12. Five backward jump arrows. Child counts: 12 → 11 → 10 → 9 → 8 → 7. Answer: 7.",
+          "answer": 7
+        },
+        {
+          "number": 3,
+          "parent_instruction": "כמה קפיצות צריך מ-10 עד 15 על ציר המספרים?",
+          "visual_description": "Number line 8–17 with 10 and 15 clearly marked by colored dots. Jump arrows drawn above from 10 to 15, showing 5 steps: 10 → 11 → 12 → 13 → 14 → 15. Child counts the arrows and writes the answer. Answer: 5.",
+          "answer": 5
+        },
+        {
+          "number": 4,
+          "parent_instruction": "כמה קפיצות צריך מ-3 עד 11 על ציר המספרים?",
+          "visual_description": "Number line 0–15 with 3 and 11 marked. Child counts the steps from 3 to 11: 4, 5, 6, 7, 8, 9, 10, 11 = 8 jumps. Answer: 8.",
+          "answer": 8
+        }
+      ],
+      "unlock_code": "3758",
+      "code_display": "הקוד הסודי שלך הוא: _ _ _ _",
+      "cramel_closing_dialogue": "הגלגל מסתובב! הדלת נפתחת! ויגו עבר דרך כאן — אבל אנחנו חכמים ממנו. יודעים לנוע על ציר המספרים קדימה ואחורה. הכניסו את הקוד. אני כבר בצד השני.",
+      "qr_instruction": "סרקו את הברקוד — או היכנסו ל: CramelAcademy.co.il",
+      "enter_code_instruction": "הכניסו את הקוד",
+      "mystery_clue": "על הקיר ליד הגלגל — טביעות אצבע. שלוש טביעות. ובמרכז: סימן של טבעת. מי חובש טבעת בטירת ג׳רום?"
+    }
+  }
+}

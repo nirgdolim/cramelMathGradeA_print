@@ -1,0 +1,347 @@
+{
+  "map_number": 4,
+  "location_hebrew": "מגדל השמירה",
+  "math_subject": "חיבור וחיסור",
+  "unlock_code": "7158",
+  "parent_intro": "ברוכים הבאים למגדל השמירה של טירת ג׳רום! מכאן רואים את כל הטירה מלמעלה.\nהפעם נלמד לחבר ולחסר. לשים דברים ביחד — ולקחת דברים החוצה.\nאל-אל אומר שהמגדל הזה שלו. רובי אומר שהוא עלה ראשון. כראמל אומר שהוא ישן כאן כבר שבוע.",
+  "cramel_mission_briefing": "כראמל אומר: עלינו למגדל השמירה! מכאן רואים הכל. ואם רואים הכל — אולי נראה את הגנב. אבל קודם — צריך ללמוד לחבר ולחסר. זה יעזור לנו לפצח רמזים!",
+  "design_notes": {
+    "color_palette": "Cool blues, stone grays, deep navy sky. Golden torchlight. Warm orange sunset visible through tower windows. Cramel's orange pops against the cold stone.",
+    "cramel_appearance": "White and orange cat with glasses. In the tower: looking through a telescope, sitting on stone windowsills, peering over battlements. In margins — climbing spiral stairs, playing with flags.",
+    "location_elements": "Tall stone watchtower with spiral staircase, arrow slits, a lookout platform with stone battlements, a large telescope/spyglass, flags and banners, torches on walls, a heavy wooden door with iron bolts, a view of the castle grounds below, a guard's desk with maps and reports.",
+    "font_for_numbers": "Large, clear, child-friendly. The + and - symbols should be bold and prominent.",
+    "layout": "Side A spirals up the tower staircase with challenges at each landing. Side B reaches the top platform and the code spyglass.",
+    "map_path": "A spiral stone staircase winds upward through the tower, with numbered landings at each challenge.",
+    "comic_panels": "Rectangular bordered boxes. Characters in tower setting — stone walls, narrow windows. Style: expressive, cartoonish, fun.",
+    "el_el_style": "Always has perfect hair. Dramatic poses near windows with wind blowing his hair. Slightly annoyed by dust and cobwebs.",
+    "robbie_style": "Dark messy hair, wide curious eyes. Leaning over battlements, pointing at distant things. Adventurous energy.",
+    "cecilia_style": "Dramatic woman with Spanish flair. Sneaking up the tower stairs, peeking through doorways. Rolling R's in speech. Looks both scheming and emotionally wounded."
+  },
+  "side_a": {
+    "title": "מגדל השמירה — צד א׳",
+    "numbers_covered": [],
+    "symbols_covered": ["+", "-"],
+    "story_intro": "כראמל, רובי ואל-אל מטפסים במדרגות הלולייניות של המגדל. 'מי בנה כל כך הרבה מדרגות?' אל-אל מתלונן. 'מישהו שרצה לראות רחוק,' עונה רובי.",
+    "challenges": [
+      {
+        "number": 1,
+        "name": "חיבור ראשון",
+        "type": "count-write",
+        "parent_instruction": "על המדרגה הראשונה יש שתי קבוצות של לפידים. ספרו כמה יש בכל קבוצה — ואז ספרו כמה יש ביחד!",
+        "visual_description": "A stone staircase landing with 2 groups of torches on the wall. Left group: 2 lit torches. Right group: 3 lit torches. A large + symbol between the groups. Below: empty square, +, empty square, =, empty square (for writing 2 + 3 = 5). Torches are large and clearly separated. A curved bracket underneath both groups with an empty box labeled 'ביחד'.",
+        "answer": "2 + 3 = 5",
+        "comic_panel": {
+          "characters": ["כראמל", "רובי"],
+          "dialogue": [
+            {"speaker": "רובי", "text": "כראמל, למה צריך לחבר?"},
+            {"speaker": "כראמל", "text": "כי ככה יודעים כמה יש ביחד. למשל: 2 כפות טונה ועוד 3 כפות טונה..."},
+            {"speaker": "רובי", "text": "שווה 5 כפות טונה?"},
+            {"speaker": "כראמל", "text": "שווה ארוחה מושלמת."}
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "name": "שרטוט הסימן +",
+        "type": "trace",
+        "parent_instruction": "זה סימן החיבור: +. קו אחד ישר ועוד קו ישר שחוצה אותו! שרטטו!",
+        "visual_description": "A large dotted outline of the + symbol (at least 8cm tall). Two crossing lines — one vertical, one horizontal. Directional arrows: vertical line top to bottom first, then horizontal line left to right. Cramel says: 'פלוס! ככה שמים דברים ביחד. קל, נכון?' A small example beside: 1 + 2 = 3 with 1 star and 2 stars. 3 practice boxes beside. Stone wall texture in background.",
+        "answer": "Child traces the + symbol"
+      },
+      {
+        "number": 3,
+        "name": "חברו ביחד",
+        "type": "count-write",
+        "parent_instruction": "בכל שורה יש שתי קבוצות. ספרו כל קבוצה, וכתבו כמה יש ביחד!",
+        "visual_description": "3 rows of addition problems using illustrations. Row 1: 1 shield + 4 shields = [empty box]. Row 2: 3 flags + 2 flags = [empty box]. Row 3: 4 arrows + 1 arrow = [empty box]. Each row has the objects clearly drawn with + between groups and = before the answer box. Objects are large, clearly separated.",
+        "answer": "5, 5, 5"
+      },
+      {
+        "number": 4,
+        "name": "שרטוט הסימן -",
+        "type": "trace",
+        "parent_instruction": "זה סימן החיסור: -. קו ישר אחד! הוא אומר: 'תוריד'. שרטטו!",
+        "visual_description": "A large dotted outline of the - symbol (at least 8cm tall). One horizontal line. Directional arrow: left to right. Cramel says: 'מינוס! ככה מורידים דברים. למשל: 5 עוגיות מינוס גול שווה... אפס עוגיות.' A small example beside: 4 - 1 = 3 with 4 swords, 1 crossed out. 3 practice boxes beside.",
+        "answer": "Child traces the - symbol"
+      },
+      {
+        "number": 5,
+        "name": "חיסור ראשון",
+        "type": "count-write",
+        "parent_instruction": "על המדרגה יש 5 דגלים. הרוח עפה עם חלק מהם! ספרו כמה עפו — וכמה נשארו.",
+        "visual_description": "5 flags on a battlement. 2 flags are crossed out with X marks (blown away by wind). 3 flags remain standing. Below: 5 - [empty box] = [empty box]. Wind lines drawn around the crossed-out flags. Flags are large and colorful.",
+        "answer": "5 - 2 = 3",
+        "comic_panel": {
+          "characters": ["כראמל", "אל-אל"],
+          "dialogue": [
+            {"speaker": "אל-אל", "text": "הדגלים שלי! הרוח הרסה את הדגלים שלי!"},
+            {"speaker": "כראמל", "text": "עוד יש 3. זה חיסור: 5 מינוס 2 שווה 3."},
+            {"speaker": "אל-אל", "text": "אבל הם היו מסודרים בצבע שמתאים לשיער שלי!"},
+            {"speaker": "כראמל", "text": "אל-אל, לא הכל קשור לשיער שלך."},
+            {"speaker": "אל-אל", "text": "הכל קשור לשיער שלי."}
+          ]
+        }
+      },
+      {
+        "number": 6,
+        "name": "שרטוט + שוב",
+        "type": "trace",
+        "parent_instruction": "רובי חרט את הסימן + על קיר המגדל. עקבו אחריו!",
+        "visual_description": "A large dotted outline of the + symbol (at least 8cm tall). Stone wall texture. Robbie stands beside with a proud expression. Cramel says: 'רובי אוהב לחרוט דברים על קירות. אל-אל פחות מתלהב מזה.' 3 practice boxes beside.",
+        "answer": "Child traces the + symbol"
+      },
+      {
+        "number": 7,
+        "name": "הורידו מהמדרגות",
+        "type": "circle",
+        "parent_instruction": "בכל שורה יש חפצים. חלקם מסומנים באיקס — הם ירדו מהמדרגות! הקיפו רק את החפצים שנשארו.",
+        "visual_description": "3 rows of subtraction problems. Row 1: 4 helmets, 1 crossed out = [empty box] remaining. Shows: 4 - 1 = __. Row 2: 6 torches, 3 crossed out = [empty box] remaining. Shows: 6 - 3 = __. Row 3: 5 shields, 4 crossed out = [empty box] remaining. Shows: 5 - 4 = __. Objects large, X marks clear. Each row has the full equation with blanks to fill.",
+        "answer": "3, 3, 1"
+      },
+      {
+        "number": 8,
+        "name": "חיבור או חיסור?",
+        "type": "circle",
+        "parent_instruction": "בכל שורה יש תרגיל. הסתכלו על הציור — האם צריך לחבר (+) או לחסר (-)? הקיפו את הסימן הנכון!",
+        "visual_description": "4 rows. Each row has an illustration and two symbol options (+ and -) in circles. Row 1: 3 birds sitting on a wall, 2 more birds flying toward them, arrow pointing to group — addition (+). Row 2: 5 candles on a ledge, 2 being blown out (X marks) — subtraction (-). Row 3: 4 stones in a pile, 3 more stones being added (hands placing them) — addition (+). Row 4: 7 flags, 4 falling off (X marks) — subtraction (-). Symbols large and bold in bordered circles.",
+        "answer": "+, -, +, -",
+        "comic_panel": {
+          "characters": ["כראמל", "ססיליה טולין"],
+          "dialogue": [
+            {"speaker": "ססיליה", "text": "רררגע! מה אתם עושים במגדל?!"},
+            {"speaker": "כראמל", "text": "ססיליה?! מה את עושה כאן למעלה?"},
+            {"speaker": "ססיליה", "text": "אני? אני מחפשת את גברררת בלום. היא לקחה ממני מתכון. לפשטידה. שלי."},
+            {"speaker": "כראמל", "text": "את עלית עד למגדל בגלל פשטידה?"},
+            {"speaker": "ססיליה", "text": "זו לא סתם פשטידה. זו פשטידה ספררררדית! היא גנבה את הכבוד שלי!"}
+          ]
+        }
+      },
+      {
+        "number": 9,
+        "name": "צבעו את התשובה",
+        "type": "color",
+        "parent_instruction": "ליד כל תרגיל חשבון יש כוכבים. צבעו בדיוק את מספר הכוכבים שהתשובה אומרת!",
+        "visual_description": "3 rows. Row 1: '2 + 1 = ?' with 5 outlined stars beside. Color 3 stars. Row 2: '5 - 3 = ?' with 5 outlined stars beside. Color 2 stars. Row 3: '3 + 3 = ?' with 8 outlined stars beside. Color 6 stars. Stars are large. The math equations use both number digits and small illustrations (e.g., 2 swords + 1 sword next to the equation for visual support).",
+        "answer": "Color 3 stars, 2 stars, 6 stars"
+      },
+      {
+        "number": 10,
+        "name": "חברו תרגיל לתשובה",
+        "type": "connect",
+        "parent_instruction": "חברו כל תרגיל חשבון לתשובה הנכונה! משכו קו.",
+        "visual_description": "Left column: 4 math problems in bordered boxes — '1 + 3', '5 - 2', '2 + 2', '6 - 5'. Right column (scrambled): numbers 3, 4, 4, 1 in large bold circles. Faint guide lines. Note: two problems share the answer 4 (1+3 and 2+2) — both connect to 4. Small illustrations beside each problem (1 torch + 3 torches, etc.) for visual support.",
+        "answer": "1+3 -> 4, 5-2 -> 3, 2+2 -> 4, 6-5 -> 1"
+      },
+      {
+        "number": 11,
+        "name": "נכון או לא?",
+        "type": "true-false",
+        "parent_instruction": "אני אגיד תרגיל חשבון. הסתכלו על הציור — התשובה נכונה? פרצוף שמח אם כן, פרצוף עצוב אם לא.",
+        "visual_description": "Three rows. Row 1: illustration of 3 swords + 2 swords, and the number 5 displayed. Happy/sad faces. Row 2: illustration of 4 shields - 1 shield (crossed out), and the number 4 displayed. Happy/sad faces. Row 3: illustration of 2 flags + 3 flags, and the number 6 displayed. Happy/sad faces. Objects and numbers large and clear.",
+        "statements": [
+          {"text": "3 ועוד 2 שווה 5", "answer": true},
+          {"text": "4 פחות 1 שווה 4", "answer": false},
+          {"text": "2 ועוד 3 שווה 6", "answer": false}
+        ],
+        "answer": "TRUE, FALSE, FALSE",
+        "comic_panel": {
+          "characters": ["כראמל"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "חיבור — שמים ביחד. חיסור — מורידים. פשוט! כמעט כמו שקשה לגול להפסיק לאכול."}
+          ]
+        }
+      },
+      {
+        "number": 12,
+        "name": "ציירו את התשובה",
+        "type": "draw",
+        "parent_instruction": "בכל ריבוע יש תרגיל. ציירו את מספר הדברים שהתשובה אומרת!",
+        "visual_description": "3 large empty bordered boxes. Above Box 1: '1 + 2 = ?' and small text 'ציירו כוכבים'. Above Box 2: '4 - 2 = ?' and 'ציירו לבבות'. Above Box 3: '3 + 4 = ?' and 'ציירו עיגולים'. Boxes are roomy. Small illustrations beside each equation for visual support (1 star + 2 stars, 4 hearts with 2 crossed out, 3 circles + 4 circles).",
+        "answer": "Draw 3 stars, 2 hearts, 7 circles"
+      }
+    ]
+  },
+  "side_b": {
+    "title": "מגדל השמירה — צד ב׳",
+    "numbers_covered": [],
+    "symbols_covered": ["+", "-"],
+    "story_intro": "החוקר/ת מגיע/ה לפלטפורמה העליונה של המגדל. הרוח חזקה, הנוף מדהים. משקפת ישנה עומדת על חצובה. 'מי שמסתכל דרך המשקפת,' אל-אל אומר, 'יכול לראות הכל.'",
+    "challenges": [
+      {
+        "number": 13,
+        "name": "חיבור וחיסור מעורבב",
+        "type": "count-write",
+        "parent_instruction": "בכל שורה יש תרגיל עם ציור. ספרו, חשבו, וכתבו את התשובה!",
+        "visual_description": "4 rows mixing addition and subtraction. Row 1: 3 birds on a wall + 4 birds arriving = [box]. Row 2: 7 arrows in a quiver - 3 arrows removed (X) = [box]. Row 3: 5 candles + 2 candles = [box]. Row 4: 8 stones - 5 stones removed (X) = [box]. Each row shows the full equation with objects. + or - symbol between groups.",
+        "answer": "7, 4, 7, 3",
+        "comic_panel": {
+          "characters": ["כראמל", "אל-אל"],
+          "dialogue": [
+            {"speaker": "אל-אל", "text": "מהמגדל אפשר לראות את כל הגינה, את המטבח, ואת הספרייה."},
+            {"speaker": "כראמל", "text": "ואת השיער שלך, שהרוח מקלקלת."},
+            {"speaker": "אל-אל", "text": "...מה?!"},
+            {"speaker": "כראמל", "text": "שום דבר. תמשיך להסתכל בנוף. מאוד יפה."}
+          ]
+        }
+      },
+      {
+        "number": 14,
+        "name": "שרטוט - שוב",
+        "type": "trace",
+        "parent_instruction": "אל-אל כתב את הסימן - על חלון המגדל. עקבו אחריו!",
+        "visual_description": "A large dotted outline of the - symbol (at least 8cm tall). Tower window stone frame in background with a view of sky. El-El stands nearby with wind in his hair. Cramel says: 'מינוס. ככה אל-אל מרגיש כשהרוח מוחקת לו את הסידור שיער.' 3 practice boxes beside.",
+        "answer": "Child traces the - symbol"
+      },
+      {
+        "number": 15,
+        "name": "השלימו את התרגיל",
+        "type": "count-write",
+        "parent_instruction": "בכל שורה חסר מספר! הסתכלו על הציור וגלו מה חסר.",
+        "visual_description": "3 rows with missing numbers. Row 1: [box] + 2 = 5 — illustration shows 3 shields + 2 shields = 5 shields total. Row 2: 4 - [box] = 1 — illustration shows 4 torches, 3 crossed out, 1 remaining. Row 3: 3 + [box] = 6 — illustration shows 3 flags + 3 flags = 6 flags total. Blank boxes are prominent. Illustrations provide visual support to find the missing number.",
+        "answer": "3, 3, 3"
+      },
+      {
+        "number": 16,
+        "name": "שרטוט + אחרון",
+        "type": "trace",
+        "parent_instruction": "ססיליה שרטה את הסימן + על דף ישן שמצאה במגדל. עקבו אחריה!",
+        "visual_description": "A large dotted outline of the + symbol (at least 8cm tall). Old parchment texture in background. Cecilia stands nearby with a dramatic pose. Cramel says: 'ססיליה כותבת פלוס כמו שהיא עושה הכל — בדרמה. אבל השרטוט שלה יפה.' 3 practice boxes beside.",
+        "answer": "Child traces the + symbol"
+      },
+      {
+        "number": 17,
+        "name": "מי ראה נכון?",
+        "type": "circle",
+        "parent_instruction": "כל דמות אומרת תשובה לתרגיל. הקיפו רק את הדמויות שענו נכון!",
+        "visual_description": "4 character panels in a 2x2 grid. Panel 1: Cramel with speech bubble '2 + 5 = 7' (CORRECT). Panel 2: Cecilia with speech bubble '4 - 1 = 2' (WRONG — should be 3). Panel 3: El-El with speech bubble '3 + 3 = 6' (CORRECT). Panel 4: Robbie with speech bubble '6 - 4 = 3' (WRONG — should be 2). Each panel has the equation and small illustrative objects beside it for visual counting.",
+        "answer": "Circle Panel 1 (Cramel) and Panel 3 (El-El)"
+      },
+      {
+        "number": 18,
+        "name": "שרטוט - אחרון",
+        "type": "trace",
+        "parent_instruction": "השרטוט האחרון של מינוס! כראמל שרט את הסימן - על לוח השמירה. עקבו!",
+        "visual_description": "A large dotted outline of the - symbol (at least 8cm tall). Guard's notice board texture in background with faded notes. Cramel stands with a pencil behind his ear. Cramel says: 'מינוס קל. קו אחד ישר. כמו שורה של טונה על מגש.' 3 practice boxes beside.",
+        "answer": "Child traces the - symbol"
+      },
+      {
+        "number": 19,
+        "name": "סיפורי חשבון",
+        "type": "count-write",
+        "parent_instruction": "אני אקרא לכם סיפור קצר. הסתכלו על הציור, חשבו — וכתבו את התשובה!",
+        "visual_description": "3 mini story-problems with illustrations. Story 1: 'על המגדל היו 6 ציפורים. 2 עפו.' Illustration: 6 birds, 2 flying away. Empty box for answer. Story 2: 'רובי מצא 3 מפתחות. אל-אל מצא עוד 4.' Illustration: 3 keys + 4 keys. Empty box. Story 3: 'ססיליה הביאה 8 עוגיות. גול אכל 5.' Illustration: 8 cookies, 5 crossed out. Empty box. Each story has simple text (parent reads) and clear matching illustration.",
+        "answer": "4, 7, 3",
+        "comic_panel": {
+          "characters": ["כראמל", "ססיליה טולין"],
+          "dialogue": [
+            {"speaker": "ססיליה", "text": "גול אכל את העוגיות שלי?! שוב?!"},
+            {"speaker": "כראמל", "text": "8 מינוס 5 שווה 3. נשארו לך 3."},
+            {"speaker": "ססיליה", "text": "3?! היו לי 8! שמונה! זו גניבה! זה כמו בלום!"},
+            {"speaker": "כראמל", "text": "ססיליה, גול גונב עוגיות. בלום גונבת טבעות. יש הבדל."},
+            {"speaker": "ססיליה", "text": "גניבה זו גניבה! חד וחלק! רררגע — זה המשפט של פרררנקו."}
+          ]
+        }
+      },
+      {
+        "number": 20,
+        "name": "נכון או לא? חשבון",
+        "type": "true-false",
+        "parent_instruction": "אני אגיד תרגיל. נכון — פרצוף שמח. לא נכון — פרצוף עצוב.",
+        "visual_description": "Four rows. Row 1: 2 + 4 = 6 with illustration (2 swords + 4 swords = 6). Happy/sad. Row 2: 7 - 3 = 5 with illustration (7 shields, 3 crossed out, 4 remaining). Happy/sad. Row 3: 1 + 1 = 2 with illustration (1 flag + 1 flag = 2). Happy/sad. Row 4: 5 - 0 = 4 with illustration (5 torches, 0 crossed out, 5 remaining). Happy/sad.",
+        "statements": [
+          {"text": "2 ועוד 4 שווה 6", "answer": true},
+          {"text": "7 פחות 3 שווה 5", "answer": false},
+          {"text": "1 ועוד 1 שווה 2", "answer": true},
+          {"text": "5 פחות 0 שווה 4", "answer": false}
+        ],
+        "answer": "TRUE, FALSE, TRUE, FALSE"
+      },
+      {
+        "number": 21,
+        "name": "מבוך המגדל",
+        "type": "connect",
+        "parent_instruction": "עזרו לכראמל לעלות במדרגות המגדל! בכל צומת יש תרגיל — לכו בכיוון התשובה הנכונה!",
+        "visual_description": "A simple spiral staircase maze. Start at bottom with Cramel. At each junction (3 junctions), there's a math problem with 2 possible paths labeled with different numbers. Junction 1: '2 + 3 = ?' paths labeled 5 (correct, goes up) and 4 (wrong, dead end). Junction 2: '6 - 2 = ?' paths labeled 4 (correct, goes up) and 3 (wrong, dead end). Junction 3: '1 + 6 = ?' paths labeled 7 (correct, reaches top) and 8 (wrong, dead end). At the top: a telescope/spyglass. Path is wide enough to trace with a pencil.",
+        "answer": "Path: 5 -> 4 -> 7 (reaches the telescope)"
+      },
+      {
+        "number": 22,
+        "name": "מצאו את הסימנים",
+        "type": "find",
+        "parent_instruction": "הסימנים + ו-= מתחבאים בכל המגדל! מצאו את כל הסימנים המוסתרים והקיפו!",
+        "visual_description": "A large detailed tower scene illustration. Hidden symbols throughout: + formed by two crossing swords on the wall, - carved into a stone block, + in the window cross-bars, - as a torch holder bracket, + formed by two intersecting cracks in the wall, - as a banner pole shadow. Total: 6 hidden symbols (3x +, 3x -). Scene includes the tower top platform, battlements, flags, telescope, stone walls. Symbols visible but integrated.",
+        "answer": "6 hidden symbols (3x +, 3x -) throughout the tower scene"
+      },
+      {
+        "number": 23,
+        "name": "השלימו את הסיפור",
+        "type": "sequence",
+        "parent_instruction": "בכל שורה חסר תרגיל אחד בסדרה. מלאו את החסר!",
+        "visual_description": "3 rows of addition/subtraction sequences on stone tablet backgrounds. Sequence 1: 1+1=2, 2+1=3, 3+1=[box], [box]+1=5. Sequence 2: 5-1=4, 4-1=3, 3-1=[box], [box]-1=1. Sequence 3: 0+2=2, 2+2=[box], 4+2=6. Numbers large and bold. Blank boxes prominent.",
+        "answer": "4, 4 (then 4+1=5); 2, 2 (then 2-1=1); 4"
+      },
+      {
+        "number": 24,
+        "name": "צבעו את התרגיל",
+        "type": "color",
+        "parent_instruction": "בכל שורה יש חפצים להוסיף או להוריד. צבעו לפי ההוראה — ותראו את החשבון בצבע!",
+        "visual_description": "3 rows of outlined objects with color instructions. Row 1 (addition): 6 outlined stars in a row. Instruction: 'צבעו 2 כוכבים בכתום, ועוד 4 כוכבים בכחול. כמה יש ביחד?' Empty answer box. Stars are large. Answer: 2+4=6. Row 2 (subtraction): 7 outlined shields in a row. Instruction: 'צבעו 7 מגינים באדום. עכשיו הוסיפו X כהה על 3 מהם — הם ירדו. כמה נשאר?' Empty answer box. Answer: 7-3=4. Row 3 (addition): 8 outlined flags. Instruction: 'צבעו 5 דגלים בירוק ועוד 3 דגלים בצהוב. כמה ביחד?' Empty answer box. Answer: 5+3=8. Objects are large and clearly separated. Color instructions above each row in a colored banner.",
+        "answer": "6, 4, 8"
+      }
+    ],
+    "real_life_action": {
+      "title": "משימת מגדל השמירה של כראמל",
+      "parent_instruction": "כראמל אומר: הגיע הזמן למשימת חיבור וחיסור אמיתית! ההורה לוקח 9 חפצים קטנים (כפתורים, לגו, מטבעות) ושם אותם על השולחן. עכשיו — משחק החיבור והחיסור: ההורה אומר 'תוסיף 3!' — והחוקר/ת מוסיף/ה 3 חפצים. ההורה אומר 'תוריד 2!' — והחוקר/ת מוריד/ה 2. אחרי כל פעולה — ספרו ביחד כמה נשאר! 5 סיבובים. בסוף — הילד/ה נותן/ת פקודות וההורה מבצע/ת!",
+      "child_task": "מוסיפים ומורידים חפצים לפי הפקודה של ההורה — וסופרים כמה נשאר אחרי כל פעולה!",
+      "parent_reward_note": "להורה: כשהחוקר/ת יסיים/תסיים את הסיבובים — הגיע הזמן לפרס! הם הרוויחו אותו.",
+      "math_connection": "Reinforces addition and subtraction through tactile manipulation of real objects. Adding and removing items builds concrete understanding of these operations."
+    },
+    "code_cracking_finale": {
+      "mechanism": "משקפת קוד עתיקה על חצובה — עם 4 חוגות מסתובבות",
+      "visual_description": "An ancient ornate brass telescope/spyglass mounted on a wooden tripod at the top of the watchtower. It has 4 rotating dials on its side, each with numbers 0-9. The telescope points out over the castle grounds. Moonlight glints off the brass. Cramel stands on tiptoes trying to reach the eyepiece.",
+      "comic_panel_pre_a": {
+        "character": "גברת בלום",
+        "visual_description": "Gveret Bloom visible at the bottom of the tower staircase, looking up. Her lantern creates a circle of light at her feet. Her face is shadowed but her eyes gleam. Keys jingle at her belt.",
+        "speech_bubble": "מה זה השטויות האלה?! מי עלה למגדל בלי רשות?! אני שומעת מפתחות! ...רגע, המפתחות שלי."
+      },
+      "comic_panel_pre_b": {
+        "character": "כראמל",
+        "visual_description": "Cramel peeking down the stairwell with one ear cocked. Alert, slightly nervous but determined expression.",
+        "speech_bubble": "שמעתם? מפתחות. מלמטה. זה אומר שהיא קרובה. בואו נפתח את המשקפת — עכשיו!"
+      },
+      "parent_intro": "כראמל לוחש: המשקפת הזו לא סתם משקפת — היא מוסתרת מאחורי קוד! ארבעה תרגילי חשבון, ארבע ספרות. חשבו, חברו, חסרו — ופצחו את הקוד!",
+      "steps": [
+        {
+          "number": 1,
+          "parent_instruction": "כמה זה 3 ועוד 4?",
+          "visual_description": "3 golden stars on the left + 4 golden stars on the right, separated by a large + symbol. Stars are large and clearly countable. Below: 3 + 4 = ?",
+          "answer": 7
+        },
+        {
+          "number": 2,
+          "parent_instruction": "כמה זה 2 פחות 1?",
+          "visual_description": "2 iron keys on a hook. 1 key is crossed out with an X. Below: 2 - 1 = ? The remaining key is prominent.",
+          "answer": 1
+        },
+        {
+          "number": 3,
+          "parent_instruction": "כמה זה 2 ועוד 3?",
+          "visual_description": "2 red flags on a battlement + 3 blue flags being added. Below: 2 + 3 = ? Flags are colorful and clearly separated.",
+          "answer": 5
+        },
+        {
+          "number": 4,
+          "parent_instruction": "כמה זה 9 פחות 1?",
+          "visual_description": "9 lit torches on a wall. 1 torch is blown out (dark, with smoke). Below: 9 - 1 = ? Torches are in a clear row.",
+          "answer": 8
+        }
+      ],
+      "unlock_code": "7158",
+      "code_display": "הקוד הסודי שלך הוא: _ _ _ _",
+      "cramel_closing_dialogue": "המשקפת פתוחה! ידעתי שתפצחו את הקוד. מכאן רואים הכל — ובקרוב נראה גם את הגנב. קדימה — הכניסו את הקוד ובואו אלי. אני מחכה בפנים.",
+      "qr_instruction": "סרקו את הברקוד — או היכנסו ל: CramelAcademy.co.il",
+      "enter_code_instruction": "הכניסו את הקוד",
+      "mystery_clue": "רגע... כראמל מטה אוזן. 'קול מפתחות מרחוק...' מישהו מסתובב בטירה עם צרור מפתחות. מי? ולמה בלילה?"
+    }
+  }
+}

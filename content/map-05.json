@@ -1,0 +1,335 @@
+{
+  "map_number": 5,
+  "location_hebrew": "חדר האוצרות",
+  "math_subject": "מספרים זוגיים ואי-זוגיים",
+  "unlock_code": "6342",
+  "parent_intro": "ברוכים הבאים לחדר האוצרות של טירת ג׳רום! כאן שומרים את כל האוצרות של המשפחה.\nהפעם נלמד על מספרים זוגיים ואי-זוגיים. מה זה? פשוט: אם אפשר לחלק לזוגות שווים — זה זוגי. אם נשאר אחד בודד — זה אי-זוגי.\nויש כבר חיכה לנו בפנים. הוא אומר שזה הנושא הכי חשוב במתמטיקה. הוא אומר את זה על כל נושא.",
+  "cramel_mission_briefing": "כראמל אומר: חדר האוצרות! מטבעות, כתרים, יהלומים — וגם רמזים. מישהו חשוד היה כאן. אבל לפני שנחקור, ויש רוצה ללמד אותנו משהו: זוגי ואי-זוגי. הוא אומר שבלי זה — אי אפשר לפתוח את הארון הנסתר.",
+  "design_notes": {
+    "color_palette": "Rich golds, deep burgundy, emerald greens, royal purple. Glittering treasure piles. Warm candlelight reflecting off gold surfaces. Cramel's orange blends with the gold.",
+    "cramel_appearance": "White and orange cat with glasses. In the treasury: sitting on gold coin piles, trying on crowns, batting at hanging jewels. In margins — peeking out of treasure chests, admiring himself in a golden mirror.",
+    "location_elements": "A grand vaulted room with stone walls. Piles of gold coins, open treasure chests with jewels, glass display cases with crowns and rings, paintings with golden frames, velvet-lined shelves with goblets and gems, a large hidden cabinet behind a painting, iron candelabras, a heavy iron door.",
+    "font_for_numbers": "Large, clear, child-friendly. Even numbers in one color (gold), odd numbers in another (silver) throughout the map.",
+    "layout": "Side A enters through the heavy door, explores the main treasure hall. Side B goes deeper to the hidden cabinet behind the painting.",
+    "map_path": "A red velvet carpet path winds through the treasure room, with numbered stops at each challenge among piles of gold.",
+    "comic_panels": "Rectangular bordered boxes. Characters surrounded by treasure. Style: expressive, cartoonish, fun.",
+    "vish_style": "Child genius. Slightly distant expression, intense focus. Speaks in definitive statements. Occasionally holds up fingers to count.",
+    "vigo_style": "Dangerous villain. Iron gauntlet on one hand. Dark cloak, sharp features. Menacing but shown in shadow or from distance — never too scary for a 5-year-old. More 'mysterious danger' than 'nightmare fuel'.",
+    "ringo_style": "Small orange lizard. Peeking out from treasure piles, sitting on coins, holding a tiny key. Cute and mischievous."
+  },
+  "side_a": {
+    "title": "חדר האוצרות — צד א׳",
+    "numbers_covered": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "story_intro": "כראמל פותח את דלת הברזל הכבדה. בפנים — הכל נוצץ. מטבעות זהב, יהלומים, כתרים. ויש כבר בפנים, יושב על ערימת מטבעות וסופר. 'מתחילים,' הוא אומר. 'זוגי ואי-זוגי. בלי זה — לא פותחים כלום.'",
+    "challenges": [
+      {
+        "number": 1,
+        "name": "זוגות של אוצרות",
+        "type": "circle",
+        "parent_instruction": "הסתכלו על כל קבוצה. נסו לחלק את החפצים לזוגות — שניים שניים. אם כולם בזוגות — הקיפו 'זוגי'. אם נשאר אחד לבד — הקיפו 'אי-זוגי'.",
+        "visual_description": "4 rows, each with a group of treasure items and two options: 'זוגי' and 'אי-זוגי' in bordered circles. Row 1: 4 gold coins arranged in 2 pairs — EVEN. Row 2: 3 gems, 1 pair + 1 alone — ODD. Row 3: 6 rings in 3 pairs — EVEN. Row 4: 5 crowns, 2 pairs + 1 alone — ODD. Objects clearly arranged to show pairing. Lonely items slightly separated from pairs.",
+        "answer": "זוגי, אי-זוגי, זוגי, אי-זוגי",
+        "comic_panel": {
+          "characters": ["כראמל", "ויש"],
+          "dialogue": [
+            {"speaker": "ויש", "text": "זוגי: מתחלק לשניים בשלמות. אי-זוגי: נשאר אחד. פשוט."},
+            {"speaker": "כראמל", "text": "פשוט לך. לגול זה פחות פשוט."},
+            {"speaker": "ויש", "text": "4 עוגיות — זוגי. 2 לגול, 2 לכראמל. 5 עוגיות — אי-זוגי. מישהו מקבל יותר. זה לא הוגן. לכן זוגי עדיף."},
+            {"speaker": "כראמל", "text": "ויש, אתה הופך מתמטיקה לפילוסופיה."}
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "name": "שרטוט המספר 2",
+        "type": "trace",
+        "parent_instruction": "2 הוא המספר הזוגי הראשון! ויש שרט אותו על ערימת מטבעות. עקבו אחריו!",
+        "visual_description": "A large dotted outline of the digit 2 (at least 8cm tall). Gold coin pile texture in background. Vish stands beside looking matter-of-fact. Cramel says: '2! המספר הזוגי הכי קטן. זוג אחד מושלם.' Directional arrows: curved line from top, straight line at bottom. 3 practice boxes beside.",
+        "answer": "Child traces the number 2"
+      },
+      {
+        "number": 3,
+        "name": "צבעו את הזוגיים",
+        "type": "color",
+        "parent_instruction": "בשורה יש מספרים מ-1 עד 10. צבעו רק את המספרים הזוגיים — אלה שאפשר לחלק לזוגות!",
+        "visual_description": "A horizontal row of 10 large outlined numbers: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10. Each number is in a large outlined circle, big enough to color. Below each number: a small illustration showing that number of coins arranged in pairs (or pairs + 1 leftover for odd). Even numbers (2, 4, 6, 8, 10): coins all in neat pairs. Odd numbers (1, 3, 5, 7, 9): one coin alone. A legend at top: 'זוגי = כולם בזוגות. צבעו!'",
+        "answer": "Color 2, 4, 6, 8, 10"
+      },
+      {
+        "number": 4,
+        "name": "שרטוט המספר 4",
+        "type": "trace",
+        "parent_instruction": "4 הוא זוגי! שני זוגות מושלמים. רינגו מצא אותו חקוק על תיבת אוצר. עקבו!",
+        "visual_description": "A large dotted outline of the digit 4 (at least 8cm tall). Treasure chest wood texture in background. Ringo the lizard sits on the chest proudly. Cramel says: '4 — שני זוגות. רינגו מצא את המספר הזה על התיבה. כרגיל, הוא מוצא הכל.' Directional arrows for stroke order. 3 practice boxes beside.",
+        "answer": "Child traces the number 4"
+      },
+      {
+        "number": 5,
+        "name": "חברו לזוגי או אי-זוגי",
+        "type": "connect",
+        "parent_instruction": "חברו כל מספר למילה הנכונה: זוגי או אי-זוגי! משכו קו.",
+        "visual_description": "Left column: numbers 1, 2, 3, 4, 5 in large bold circles, each with a small illustration of that many gems beside it (gems arranged in pairs or pairs+1). Right column: two large labels — 'זוגי' at top and 'אי-זוגי' at bottom, both in bordered boxes. Faint guide lines. Multiple numbers connect to the same label.",
+        "answer": "1 -> אי-זוגי, 2 -> זוגי, 3 -> אי-זוגי, 4 -> זוגי, 5 -> אי-זוגי"
+      },
+      {
+        "number": 6,
+        "name": "שרטוט המספר 6",
+        "type": "trace",
+        "parent_instruction": "6 — שלושה זוגות מושלמים! כראמל שרט אותו על מסגרת ציור זהובה. עקבו!",
+        "visual_description": "A large dotted outline of the digit 6 (at least 8cm tall). Gold picture frame texture in background. Cramel says: '6! שלושה זוגות. 6 גביעי טונה — 3 לבוקר, 3 לערב. מושלם.' Directional arrows: curve from top down and around. 3 practice boxes beside.",
+        "answer": "Child traces the number 6"
+      },
+      {
+        "number": 7,
+        "name": "נכון או לא? זוגי ואי-זוגי",
+        "type": "true-false",
+        "parent_instruction": "אני אגיד משפט. אם נכון — הקיפו פרצוף שמח. אם לא — פרצוף עצוב.",
+        "visual_description": "Four rows. Row 1: 4 diamonds arranged in 2 pairs, text says '4 זה זוגי'. Happy/sad. Row 2: 7 coins with 3 pairs + 1 alone, text says '7 זה זוגי'. Happy/sad. Row 3: 2 rings in 1 pair, text says '2 זה אי-זוגי'. Happy/sad. Row 4: 9 gems with 4 pairs + 1 alone, text says '9 זה אי-זוגי'. Happy/sad. Pairing shown clearly in each illustration.",
+        "statements": [
+          {"text": "4 זה זוגי", "answer": true},
+          {"text": "7 זה זוגי", "answer": false},
+          {"text": "2 זה אי-זוגי", "answer": false},
+          {"text": "9 זה אי-זוגי", "answer": true}
+        ],
+        "answer": "TRUE, FALSE, FALSE, TRUE",
+        "comic_panel": {
+          "characters": ["כראמל", "רינגו"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "רינגו, אתה מספר זוגי או אי-זוגי?"},
+            {"speaker": "כראמל", "text": "רינגו הרים לטאה אחת. ויש אמר: 'אחד. אי-זוגי.' רינגו נראה קצת עצוב."},
+            {"speaker": "כראמל", "text": "אל תדאג, רינגו. אי-זוגיים הם מיוחדים."}
+          ]
+        }
+      },
+      {
+        "number": 8,
+        "name": "שרטוט המספר 8",
+        "type": "trace",
+        "parent_instruction": "8 — ארבעה זוגות! ויש אומר שזה מספר מושלם. שרטטו!",
+        "visual_description": "A large dotted outline of the digit 8 (at least 8cm tall). Jewel display case glass texture in background. Vish stands nearby nodding approvingly. Cramel says: '8! ארבעה זוגות. ויש אומר שמספרים זוגיים מרגישים שלמים. אני אומר שטונה מרגישה שלמה.' Directional arrows: two stacked circles. 3 practice boxes beside.",
+        "answer": "Child traces the number 8"
+      },
+      {
+        "number": 9,
+        "name": "ספרו וכתבו — זוגי או אי-זוגי?",
+        "type": "count-write",
+        "parent_instruction": "ספרו את האוצרות בכל קבוצה. כתבו את המספר — ואז כתבו ז (זוגי) או א (אי-זוגי).",
+        "visual_description": "4 groups of treasure items in bordered boxes. Group 1: 6 golden goblets in 3 pairs. Group 2: 3 silver crowns (1 pair + 1). Group 3: 8 red gems in 4 pairs. Group 4: 5 golden keys (2 pairs + 1). Below each: empty square for the number, and two circles labeled 'ז' and 'א' to circle. Items clearly arranged to show pairing visually.",
+        "answer": "6 (ז), 3 (א), 8 (ז), 5 (א)"
+      },
+      {
+        "number": 10,
+        "name": "מצאו את רינגו",
+        "type": "find",
+        "parent_instruction": "רינגו הלטאה מתחבא בין האוצרות! מצאו את כל 7 הלטאות המוסתרות והקיפו. 7 — זה זוגי או אי-זוגי?",
+        "visual_description": "A large detailed treasure room scene. 7 small orange lizards (Ringo) hidden throughout: on top of a gold coin pile, peeking from inside a treasure chest, behind a crown display, curled around a candlestick, under a velvet cloth, on a painting frame, hanging from a chandelier. Lizards are small but clearly visible in orange against the gold/dark backgrounds. After finding all 7: a note asks 'מצאתם 7? זה זוגי או אי-זוגי?'",
+        "answer": "7 lizards — אי-זוגי (odd)",
+        "comic_panel": {
+          "characters": ["כראמל", "ויש"],
+          "dialogue": [
+            {"speaker": "ויש", "text": "7 לטאות. אי-זוגי. 3 זוגות ואחד בודד."},
+            {"speaker": "כראמל", "text": "הלטאה הבודדת — זה רינגו עצמו. הוא תמיד לבד."},
+            {"speaker": "ויש", "text": "לא לבד. בודד. יש הבדל. בודד זה מתמטי."}
+          ]
+        }
+      },
+      {
+        "number": 11,
+        "name": "השלימו את הסדרה",
+        "type": "sequence",
+        "parent_instruction": "הנה סדרות של מספרים. מלאו את המספרים החסרים!",
+        "visual_description": "3 sequences on treasure-themed backgrounds. Sequence 1 (even): 2, 4, [blank], 8, [blank] — on gold coin path. Sequence 2 (odd): 1, 3, [blank], 7, [blank] — on gem necklace beads. Sequence 3 (mixed): 1, [blank], 3, [blank], 5, [blank], 7 — on treasure chest labels. Numbers large, blanks are prominent empty boxes. Each sequence has a small label: 'זוגיים' or 'אי-זוגיים' or 'כל המספרים'.",
+        "answer": "6, 10; 5, 9; 2, 4, 6",
+        "comic_panel": {
+          "characters": ["פרנקו", "כראמל"],
+          "dialogue": [
+            {"speaker": "פרנקו", "text": "תמיד ידעתי שיש ארון נסתר בחדר הזה. חד וחלק."},
+            {"speaker": "כראמל", "text": "לא ידעת."},
+            {"speaker": "פרנקו", "text": "ידעתי שמשהו מסתתר כאן. זה מספיק. חד וחלק."},
+            {"speaker": "כראמל", "text": "זה לא אותו דבר, פרנקו."}
+          ]
+        }
+      },
+      {
+        "number": 12,
+        "name": "ציירו זוגות",
+        "type": "draw",
+        "parent_instruction": "בכל ריבוע כתוב מספר. ציירו את מספר החפצים — וסדרו אותם בזוגות! אם נשאר אחד לבד — ציירו אותו בצד.",
+        "visual_description": "3 large empty bordered boxes. Above Box 1: '4 — ציירו 4 כוכבים בזוגות'. Above Box 2: '5 — ציירו 5 לבבות בזוגות. נשאר אחד?' Above Box 3: '6 — ציירו 6 עיגולים בזוגות'. Boxes are roomy. A small example at top: 3 triangles shown as 1 pair + 1 alone, labeled 'אי-זוגי!'.",
+        "answer": "4 stars in 2 pairs (even), 5 hearts in 2 pairs + 1 alone (odd), 6 circles in 3 pairs (even)"
+      }
+    ]
+  },
+  "side_b": {
+    "title": "חדר האוצרות — צד ב׳",
+    "numbers_covered": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "story_intro": "החוקר/ת נכנס/ת לחלק הפנימי של חדר האוצרות. כאן חשוך יותר, ויש לוחש: 'רגע. מישהו היה כאן לפני כולם.' על הקיר — ציור ישן בתוך מסגרת זהב. ויש מסתכל מקרוב. 'יש משהו מאחורי הציור.'",
+    "challenges": [
+      {
+        "number": 13,
+        "name": "מיין את המטבעות",
+        "type": "color",
+        "parent_instruction": "על השולחן יש מטבעות עם מספרים. צבעו את המטבעות הזוגיות בצבע זהב ואת האי-זוגיות בצבע כסף!",
+        "visual_description": "10 large outlined coins scattered on a velvet cloth. Each coin has a number: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10. Below each: a small pairing illustration (dots in pairs or pairs+1). A legend at top: 'זוגי = זהב, אי-זוגי = כסף'. Coins are large enough to color easily.",
+        "answer": "Gold: 2, 4, 6, 8, 10. Silver: 1, 3, 5, 7, 9."
+      },
+      {
+        "number": 14,
+        "name": "שרטוט המספר 10",
+        "type": "trace",
+        "parent_instruction": "10 — חמישה זוגות! המספר הזוגי הגדול ביותר שלנו. ויש חרט אותו על ארון התצוגה. עקבו!",
+        "visual_description": "A large dotted outline of the digits 1 and 0 together as '10' (at least 8cm tall). The 1 is pre-drawn in solid ink; only the 0 is dotted for tracing. Display cabinet glass texture in background. Vish looks satisfied. Cramel says: '10! חמישה זוגות מושלמים. הכי גדול והכי זוגי.' Directional arrows for the 0 only. 3 practice boxes beside.",
+        "answer": "Child traces the 0 in 10 (the 1 is pre-drawn)"
+      },
+      {
+        "number": 15,
+        "name": "ויגו יד הברזל",
+        "type": "circle",
+        "parent_instruction": "ויגו יד הברזל השאיר רמזים בחדר האוצרות! הוא כתב מספרים על הקיר. הקיפו רק את המספרים האי-זוגיים — הם מובילים לרמז!",
+        "visual_description": "A dark stone wall with numbers scratched into it in an ominous style: 1, 4, 7, 2, 9, 6, 3, 8, 5, 10. Numbers scattered across the wall at different angles, as if scratched hastily. Odd numbers (1, 7, 9, 3, 5) should be circled by the child. A shadow of an iron-gloved hand is visible at the edge of the wall. Atmosphere: mysterious but not scary.",
+        "answer": "Circle 1, 3, 5, 7, 9 (odd numbers)",
+        "comic_panel": {
+          "characters": ["כראמל", "ויש"],
+          "dialogue": [
+            {"speaker": "ויש", "text": "ויגו יד הברזל. הוא היה כאן. הסימנים טריים."},
+            {"speaker": "כראמל", "text": "ויגו? הוא מסוכן. הוא ניסה לגנוב את היהלום הכחול."},
+            {"speaker": "ויש", "text": "הוא כתב רק מספרים על הקיר. אי-זוגיים. מעניין. למה רק אי-זוגיים?"},
+            {"speaker": "כראמל", "text": "כי ויגו תמיד עושה דברים לא שלמים. כמו אי-זוגי — תמיד נשאר אחד בודד. כמוהו."}
+          ]
+        }
+      },
+      {
+        "number": 16,
+        "name": "חברו את הנקודות — זוגיים בלבד",
+        "type": "connect",
+        "parent_instruction": "חברו את הנקודות — אבל רק את המספרים הזוגיים! דלגו על האי-זוגיים וגלו מה מסתתר!",
+        "visual_description": "Dots numbered 1 through 10 scattered across the page against a treasure room backdrop. All numbers printed clearly. Only the EVEN dots (2, 4, 6, 8, 10) should be connected. Odd dots (1, 3, 5, 7, 9) are present but should be skipped. When even dots connected in order (2-4-6-8-10) they form the outline of a diamond/gem shape. A small arrow at dot 2 says 'התחילו כאן! רק זוגיים!' Odd numbers in lighter gray to hint they should be skipped.",
+        "answer": "Connect 2-4-6-8-10 to reveal a diamond shape"
+      },
+      {
+        "number": 17,
+        "name": "נכון או לא? זוגי ואי-זוגי 2",
+        "type": "true-false",
+        "parent_instruction": "אני אגיד משפט. נכון — פרצוף שמח. לא — פרצוף עצוב.",
+        "visual_description": "Four rows. Row 1: 10 gems in 5 pairs, text: '10 זה אי-זוגי'. Happy/sad. Row 2: 1 crown alone, text: '1 זה אי-זוגי'. Happy/sad. Row 3: 6 coins in 3 pairs, text: '6 זה זוגי'. Happy/sad. Row 4: 8 rings in 4 pairs, text: '8 זה אי-זוגי'. Happy/sad.",
+        "statements": [
+          {"text": "10 זה אי-זוגי", "answer": false},
+          {"text": "1 זה אי-זוגי", "answer": true},
+          {"text": "6 זה זוגי", "answer": true},
+          {"text": "8 זה אי-זוגי", "answer": false}
+        ],
+        "answer": "FALSE, TRUE, TRUE, FALSE",
+        "comic_panel": {
+          "characters": ["כראמל", "ויגו"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "נשמע רעש. מישהו בחדר. רגע..."},
+            {"speaker": "ויגו", "text": "...אוצרות שייכים למי שיודע לספור אותם."},
+            {"speaker": "כראמל", "text": "צל חשוך מופיע ואז נעלם. כראמל לוחש: 'אל תפחדו. נמשיך — בשקט.'"}
+          ]
+        }
+      },
+      {
+        "number": 18,
+        "name": "ספרו את האוצרות",
+        "type": "count-write",
+        "parent_instruction": "ספרו את האוצרות בכל תיבה. כתבו את המספר. סמנו ז (זוגי) או א (אי-זוגי) — ואז כתבו: אם זוגי, כמה זוגות? אם אי-זוגי, כמה זוגות ועוד כמה?",
+        "visual_description": "3 treasure chests, each open showing items inside. Chest 1: 8 gold coins arranged in 4 neat pairs. Chest 2: 7 silver gems, 3 pairs + 1 alone. Chest 3: 4 ruby rings in 2 pairs. Below each: empty square for number, 'ז' and 'א' circles to choose, and space for writing pairs count. Items clearly arranged in pairs.",
+        "answer": "8 (ז, 4 זוגות), 7 (א, 3 זוגות ועוד 1), 4 (ז, 2 זוגות)"
+      },
+      {
+        "number": 19,
+        "name": "שרטוט המספר 0 — זוגי!",
+        "type": "trace",
+        "parent_instruction": "ויש אומר: 'גם 0 הוא זוגי! אפס זוגות — אבל אין שאריות. אז הוא זוגי.' שרטטו אותו!",
+        "visual_description": "A large dotted outline of the digit 0 (at least 8cm tall). Empty treasure chest in background (zero items inside — connecting to the concept). Vish holds up zero fingers emphatically. Cramel says: 'ויש אומר שאפס הוא זוגי. אני מאמין לו כי הוא תמיד צודק. וכי מפחיד להתווכח איתו.' 3 practice boxes beside.",
+        "answer": "Child traces the number 0"
+      },
+      {
+        "number": 20,
+        "name": "מי ראה נכון?",
+        "type": "circle",
+        "parent_instruction": "כל דמות אומרת משהו על מספר. הקיפו רק את הדמויות שצדקו!",
+        "visual_description": "4 character panels in a 2x2 grid. Panel 1: Vish with speech bubble '2 זה זוגי' and 2 gems in 1 pair (CORRECT). Panel 2: Cramel with speech bubble '5 זה זוגי' and 5 coins with 2 pairs + 1 alone (WRONG — 5 is odd). Panel 3: Ringo holding up 4 keys, speech bubble '4 זה אי-זוגי' (WRONG — 4 is even). Panel 4: Robbie with 3 shields, 1 pair + 1 alone, speech bubble '3 זה אי-זוגי' (CORRECT). Characters and items clearly drawn.",
+        "answer": "Circle Panel 1 (Vish) and Panel 4 (Robbie)"
+      },
+      {
+        "number": 21,
+        "name": "מלאו את הטבלה",
+        "type": "count-write",
+        "parent_instruction": "בטבלה יש מספרים. בכל שורה — כתבו אם המספר זוגי או אי-זוגי, וציירו את הזוגות!",
+        "visual_description": "A table with 5 rows and 3 columns. Column headers: 'מספר', 'זוגי/אי-זוגי', 'ציירו זוגות'. Row 1: 3, [blank], [blank drawing space]. Row 2: 8, [blank], [blank]. Row 3: 1, [blank], [blank]. Row 4: 6, [blank], [blank]. Row 5: 5, [blank], [blank]. Each drawing space is large enough for the child to draw pairs of dots/circles. Table has golden border decoration.",
+        "answer": "3 (א), 8 (ז), 1 (א), 6 (ז), 5 (א)"
+      },
+      {
+        "number": 22,
+        "name": "חברו מספר לקבוצה",
+        "type": "connect",
+        "parent_instruction": "חברו כל מספר לקבוצה שמתאימה לו — זוגיים או אי-זוגיים!",
+        "visual_description": "Left column: numbers 6, 7, 8, 9, 10 in large bold circles, each with a small pairing illustration. Right column: two large treasure chest labels — one labeled 'תיבת הזוגיים' (gold chest) and one labeled 'תיבת האי-זוגיים' (silver chest). Faint guide lines. Multiple numbers connect to the same chest.",
+        "answer": "6, 8, 10 -> זוגיים. 7, 9 -> אי-זוגיים."
+      },
+      {
+        "number": 23,
+        "name": "מצאו את הסימנים הזוגיים",
+        "type": "find",
+        "parent_instruction": "בציור הגדול מוסתרים 6 מספרים. מצאו את כולם — והקיפו רק את הזוגיים!",
+        "visual_description": "A large detailed treasure room scene. 6 numbers hidden among the treasures: 3 on a crown jewel, 8 on a golden shield, 5 etched into a sword hilt, 2 on a ring, 4 on a goblet, 7 on a keystone. Scene rich with treasure details. Numbers visible but integrated. Child should find all 6 and circle only the even ones (2, 4, 8).",
+        "answer": "Find all 6 numbers, circle only 2, 4, 8 (even)"
+      }
+    ],
+    "real_life_action": {
+      "title": "משימת הזוגות של כראמל",
+      "parent_instruction": "כראמל אומר: הגיע הזמן למשימת זוגות! ההורה מבקש מהחוקר/ת להביא חפצים מהבית — נעליים, גרביים, כפפות, או כל דבר שבא בזוגות. אחר כך — ההורה מערבב: 'הנה 6 גרביים. זה זוגי?' 'הנה 5 כפתורים. זה זוגי?' הילד/ה מסדר/ת אותם בזוגות ובודק/ת: נשאר אחד? אי-זוגי! כולם בזוגות? זוגי! 5 סיבובים ואז הילד/ה בוחר/ת את המספרים.",
+      "child_task": "מביאים חפצים מהבית, מסדרים אותם בזוגות, ובודקים: זוגי או אי-זוגי?",
+      "parent_reward_note": "להורה: כשהחוקר/ת יסיים/תסיים את הסיבובים — הגיע הזמן לפרס! הם הרוויחו אותו.",
+      "math_connection": "Reinforces even/odd through physical pairing of real objects. The child physically experiences what 'one left over' means."
+    },
+    "code_cracking_finale": {
+      "mechanism": "הארון הנסתר של ארתור ג׳רום — מוסתר מאחורי ציור עתיק, עם 4 חוגות אבני חן",
+      "visual_description": "A large golden-framed painting on the wall has been swung open to reveal a hidden cabinet behind it. The cabinet has 4 rotating gem-studded dials, each with numbers 0-9. The cabinet is made of dark wood with gold inlays and Arthur Jerome's initials carved into it. Faint magical glow from inside. Cramel peers in with wide eyes.",
+      "comic_panel_pre_a": {
+        "character": "גברת בלום",
+        "visual_description": "Gveret Bloom standing in the doorway of the treasure room, arms crossed. Keys jangling at her belt. Her shadow stretches across the floor menacingly. Eyes narrowed.",
+        "speech_bubble": "מה זה השטויות האלה?! מי פתח את הציור?! הארון הזה אסור לגעת בו!"
+      },
+      "comic_panel_pre_b": {
+        "character": "כראמל",
+        "visual_description": "Cramel standing protectively in front of the hidden cabinet, fur raised slightly. Determined expression.",
+        "speech_bubble": "אסור? מעניין. למה אסור, גברת בלום? מה את מסתירה? בואו נפתח את הארון — עכשיו!"
+      },
+      "parent_intro": "כראמל לוחש: הארון הנסתר של ארתור ג׳רום! מאחורי הציור! ויש אומר שהקוד קשור לזוגי ואי-זוגי. ארבע חידות, ארבע ספרות. חשבו — ופצחו!",
+      "steps": [
+        {
+          "number": 1,
+          "parent_instruction": "הסתכלו על אבני החן. מה המספר הזוגי הכי גדול בשורה?",
+          "visual_description": "A row of 5 gemstones on a velvet shelf, each with a number engraved: 1 (ruby), 6 (emerald), 3 (sapphire), 4 (diamond), 5 (amethyst). Gems are large and numbers clearly readable. Below the row: 'מה המספר הזוגי הכי גדול בשורה?' The largest even number is 6.",
+          "answer": 6
+        },
+        {
+          "number": 2,
+          "parent_instruction": "מה המספר האי-זוגי הכי קטן שמופיע על המטבעות?",
+          "visual_description": "5 gold coins on a velvet cushion. Numbers on coins: 7, 3, 9, 5, 8. Coins are large and numbers clearly readable. Below: 'מה המספר האי-זוגי הכי קטן?' The smallest odd number among them is 3.",
+          "answer": 3
+        },
+        {
+          "number": 3,
+          "parent_instruction": "כמה תיבות אוצר פתוחות יש? ספרו רק את הפתוחות!",
+          "visual_description": "A shelf with treasure chests. 4 chests are open (lids up, treasures visible). 2 chests are closed (lids down, locked). Total 6 chests but only count the open ones. Chests are large and clearly open/closed. The open ones have glowing contents.",
+          "answer": 4
+        },
+        {
+          "number": 4,
+          "parent_instruction": "ספרו את הכתרים על המדף — זה מספר זוגי או אי-זוגי? כתבו את המספר.",
+          "visual_description": "A display shelf with exactly 2 royal crowns, clearly visible and countable. Other items on the shelf (gems, coins) but crowns are distinct and prominent. Below: '2 — זוגי או אי-זוגי?' The answer is 2 (even).",
+          "answer": 2
+        }
+      ],
+      "unlock_code": "6342",
+      "code_display": "הקוד הסודי שלך הוא: _ _ _ _",
+      "cramel_closing_dialogue": "הארון הנסתר נפתח! ארתור ג׳רום היה גאה בכם. עכשיו אנחנו יודעים מי זוגי ומי לא — ואנחנו צעד אחד קרוב יותר לגנב. קדימה — הכניסו את הקוד ובואו אלי. אני מחכה בפנים.",
+      "qr_instruction": "סרקו את הברקוד — או היכנסו ל: CramelAcademy.co.il",
+      "enter_code_instruction": "הכניסו את הקוד",
+      "mystery_clue": "רגע... כראמל מסתכל מתחת לארון. 'נמצאה כפפה שחורה קטנה...' כפפה אחת. זה זוגי או אי-זוגי? מי מסתובב בטירה עם כפפה אחת חסרה?"
+    }
+  }
+}

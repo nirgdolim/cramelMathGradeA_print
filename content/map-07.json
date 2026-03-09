@@ -1,0 +1,337 @@
+{
+  "map_number": 7,
+  "location_hebrew": "מאורת גברת בלום",
+  "math_subject": "גיאומטריה וצורות",
+  "unlock_code": "4362",
+  "parent_intro": "ברוכים הבאים למאורת גברת בלום — החדר הסודי שלה מאחורי חדר המשרתים! כאן היא מסתירה את התכניות שלה.\nהפעם נלמד גיאומטריה וצורות. עיגול, ריבוע, משולש, מלבן — ועוד. נלמד לזהות אותם, לספור פינות וצלעות, ולמצוא אותם בכל מקום.\nכראמל, רובי וגול הגיעו לכאן אחרי כל המפות. הרמזים הובילו לכאן. ועכשיו — הם יודעים מי הגנב.",
+  "cramel_mission_briefing": "כראמל אומר: מאורת גברת בלום. ידעתי שזה היא. שערה שחורה. ריח בושם. כפפה. טביעות אצבע עם טבעת. הכל מצביע לכאן. ויש אמר: 'ההסתברות היא 99.7%. לא 100, כי אני לא מעריך ראיות ללא בדיקה.' אני מעריך. זו בלום. בואו נמצא את הטבעות.",
+  "design_notes": {
+    "color_palette": "Dark navy, deep burgundy, forest green, gold accents. A villain's lair: luxurious but menacing. Heavy dark curtains, bookshelves with labeled bottles, geometric wallpaper patterns, candlelight. Bloom's signature colors everywhere.",
+    "cramel_appearance": "White and orange cat with glasses. In the lair: looking through Bloom's papers, sniffing dramatically, posing triumphantly when he finds clues. In margins — knocking over bottles labeled with shapes, tangled in measuring tape.",
+    "location_elements": "A secret room behind a bookshelf: dark velvet curtains, bookshelves with mysterious bottles and scrolls, a large desk with plans, geometric shapes carved into furniture and wallpaper, a safe behind a painting, thick rugs, candlesticks, a map of the castle pinned to the wall with colored pins, glass display cases with three empty rings (the stolen rings — empty pedestals showing where they were).",
+    "shapes_design": "Shapes appear everywhere in the lair decor — in wallpaper patterns, on furniture, carved into door frames. This makes the geometry feel organic and discovered, not just printed.",
+    "bloom_style": "Present throughout — either as threat (seen around corners) or revealed at end. Her villain housekeeper aesthetic: black dress, apron, keys, lantern. Sharp angular features. Regal posture.",
+    "robbie_style": "Dark messy hair, detective energy. Notebook in hand. Pointing and deducing. Excited to finally solve the mystery.",
+    "gol_style": "Finds food everywhere in Bloom's lair. Confused but earnest. Tries to help but keeps getting distracted by a bowl of shapes that looks like food.",
+    "cecilia_style": "Dramatic Spanish flair. Here for revenge on Bloom. Rolling R's. Emotional and vindicated.",
+    "font_for_shapes": "Shapes should be large, clean, geometric. Labels in Rubik font. Children's book style — friendly, not technical.",
+    "layout": "Side A: entering the lair and exploring (shapes everywhere). Side B: going deeper, finding the three ring pedestals, confronting Bloom.",
+    "map_path": "A trail of Bloom's keys leading through the lair room."
+  },
+  "side_a": {
+    "title": "מאורת גברת בלום — צד א׳",
+    "story_intro": "הדלת נפתחת — חדר חשוך, כבד בווילונות ורוח מבשמת. על הקירות: ניירות. על המדפים: בקבוקים. ועל כל דבר — צורות גיאומטריות. 'זה המקום,' כראמל לוחש. 'גברת בלום הסתירה כאן הכל.' רובי מוציא מחברת. גול אומר: 'זה נראה כמו עוגה משולשת.'",
+    "challenges": [
+      {
+        "number": 1,
+        "name": "הכרת הצורות",
+        "type": "connect",
+        "parent_instruction": "כאן יש צורות גיאומטריות! חברו כל צורה לשמה.",
+        "visual_description": "Left column: 5 large clear shapes drawn simply: a circle (עיגול), a square (ריבוע), a triangle (משולש), a rectangle (מלבן), and an oval (אליפסה). Right column: 5 name labels in large bordered boxes. Shapes are large, simple outlines. Drawn in dark navy against cream background. Faint guide lines.",
+        "answer": "Each shape connected to its Hebrew name",
+        "comic_panel": {
+          "characters": ["כראמל", "גול"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "גול, אתה מזהה צורות גיאומטריות?"},
+            {"speaker": "גול", "text": "ברור. עיגול — זה פיצה. ריבוע — זה גם פיצה. משולש — זה פרוסת פיצה."},
+            {"speaker": "כראמל", "text": "גול."},
+            {"speaker": "גול", "text": "מלבן — זה פיצה ארוכה. מה? אני מאוד עקבי."}
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "name": "שרטוט עיגול",
+        "type": "trace",
+        "parent_instruction": "גברת בלום שרטה עיגולים על הקיר — מסתירה שם רמזים! עקבו אחרי העיגול.",
+        "visual_description": "A large dotted outline of a circle (at least 8cm diameter). Dark wallpaper texture in background with geometric pattern. Cramel traces it with his paw. Cramel says: 'עיגול! אין פינות. אין צלעות. עגול לחלוטין.' Directional arrow: start at top, go clockwise. 3 practice boxes.",
+        "answer": "Child traces the circle"
+      },
+      {
+        "number": 3,
+        "name": "ספרו פינות וצלעות",
+        "type": "count-write",
+        "parent_instruction": "כל צורה יש לה פינות וצלעות. ספרו ורשמו!",
+        "visual_description": "4 shapes in large bordered boxes, each with two empty squares below: one for 'פינות' and one for 'צלעות'. Box 1: triangle — 3 corners, 3 sides. Box 2: square — 4 corners, 4 sides. Box 3: rectangle — 4 corners, 4 sides. Box 4: circle — 0 corners, 0 sides. Arrows pointing to corners and sides for visual guidance. Small Robbie figure with magnifying glass checking each shape.",
+        "answer": "Triangle: 3,3. Square: 4,4. Rectangle: 4,4. Circle: 0,0."
+      },
+      {
+        "number": 4,
+        "name": "שרטוט ריבוע",
+        "type": "trace",
+        "parent_instruction": "ריבוע יש ל-4 פינות ו-4 צלעות שוות. שרטטו אותו!",
+        "visual_description": "A large dotted square outline (8cm per side). Bloom's desk texture in background with inkwell and papers. Robbie stands beside it. Cramel says: 'ריבוע! 4 צלעות שוות. 4 פינות ישרות. סדר מושלם. כמו גברת בלום — מסודרת אבל מסוכנת.' Directional arrows: draw top edge right, right edge down, bottom edge left, left edge up. 3 practice boxes.",
+        "answer": "Child traces the square"
+      },
+      {
+        "number": 5,
+        "name": "מצאו את הצורה",
+        "type": "find",
+        "parent_instruction": "בחדרה של גברת בלום מוסתרות 8 צורות בתוך האיורים. מצאו: 3 עיגולים, 3 ריבועים, 2 משולשים — והקיפו אותם!",
+        "visual_description": "A detailed illustration of Bloom's room: a round clock (circle 1), a square picture frame (square 1), a triangular candle snuffer (triangle 1), a circular mirror (circle 2), a square tile on the floor (square 2), a triangular roof on a toy castle model (triangle 2), a circular bottle stopper (circle 3), and a square window pane (square 3). Shapes integrated naturally into the scene. Not too hard to find but require looking.",
+        "answer": "3 circles, 3 squares, 2 triangles"
+      },
+      {
+        "number": 6,
+        "name": "שרטוט משולש",
+        "type": "trace",
+        "parent_instruction": "כראמל מצא משולש חרוט על ארגז סודי! עקבו אחריו.",
+        "visual_description": "A large dotted equilateral triangle (8cm sides). Old wooden box texture. Cramel sniffs the box curiously. Cramel says: 'משולש! 3 פינות, 3 צלעות. הוא נראה חד. ומסוכן. כמו גברת בלום.' Directional arrows: start at top point, go down-right, across bottom left, back up to top. 3 practice boxes.",
+        "answer": "Child traces the triangle",
+        "comic_panel": {
+          "characters": ["רובי", "כראמל"],
+          "dialogue": [
+            {"speaker": "רובי", "text": "כראמל, כתוב בפינקס: כל הצורות כאן בסדר. צורה = כלי. בלום השתמשה בצורות כקוד!"},
+            {"speaker": "כראמל", "text": "עיגול, ריבוע, משולש. קוד צורות."},
+            {"speaker": "רובי", "text": "בדיוק. אנחנו חוקרים."},
+            {"speaker": "כראמל", "text": "ידעתי שאנחנו חוקרים. אמרתי את זה בהתחלה."}
+          ]
+        }
+      },
+      {
+        "number": 7,
+        "name": "מיינו לפי צורה",
+        "type": "color",
+        "parent_instruction": "בתוך הארון של גברת בלום יש חפצים בצורות שונות! צבעו: עיגולים — כחול, ריבועים — אדום, משולשים — ירוק.",
+        "visual_description": "A bookshelf scene with 12 items on it. Items include: 3 circular bottles, 3 square boxes, 2 triangular perfume bottles, 2 circular coins, 1 square book, 1 triangular pendant. Each item outlined in black, large enough to color. A color legend at top: circle = blue, square = red, triangle = green. Bloom's lair aesthetic.",
+        "answer": "Blue: circular items. Red: square items. Green: triangular items."
+      },
+      {
+        "number": 8,
+        "name": "שרטוט מלבן",
+        "type": "trace",
+        "parent_instruction": "מלבן הוא כמו ריבוע — אבל הוא ארוך יותר מאחד הצדדים! שרטטו.",
+        "visual_description": "A large dotted rectangle outline (10cm wide × 6cm tall). Bloom's table runner textile texture in background. Gol nearby eating something rectangular (a cracker). Cramel says: 'מלבן! 4 פינות, 4 צלעות — אבל שני זוגות שונים. גבוה ורחב.' Directional arrows for rectangle tracing. 3 practice boxes.",
+        "answer": "Child traces the rectangle"
+      },
+      {
+        "number": 9,
+        "name": "נכון או לא? צורות",
+        "type": "true-false",
+        "parent_instruction": "אני אגיד משפט על צורה. נכון — פרצוף שמח. לא — פרצוף עצוב.",
+        "visual_description": "4 rows, each with a shape illustration and a statement: Row 1: circle with statement 'לעיגול יש 4 פינות'. Answer: false (sad). Row 2: triangle with statement 'למשולש יש 3 צלעות'. Answer: true (happy). Row 3: square with statement 'לריבוע כל הצלעות שוות'. Answer: true. Row 4: rectangle with statement 'מלבן ועיגול הם אותה צורה'. Answer: false.",
+        "statements": [
+          {"text": "לעיגול יש 4 פינות", "answer": false},
+          {"text": "למשולש יש 3 צלעות", "answer": true},
+          {"text": "לריבוע כל הצלעות שוות", "answer": true},
+          {"text": "מלבן ועיגול הם אותה צורה", "answer": false}
+        ],
+        "answer": "FALSE, TRUE, TRUE, FALSE"
+      },
+      {
+        "number": 10,
+        "name": "מה הצורה החבויה?",
+        "type": "find",
+        "parent_instruction": "גברת בלום הסתירה 6 כרטיסי צורה בחדר! מצאו כל כרטיס — ואמרו מה הצורה עליו.",
+        "visual_description": "A detailed room scene. 6 hidden shape cards placed throughout: a card with a circle hidden under a candle, a card with a triangle sticking out of a book, a card with a square peeking from behind a curtain, a card with a rectangle on the floor under a rug edge, a card with an oval inside an open box, a card with a diamond shape taped to the back of a door. Child finds each and says the shape name aloud. No writing required — oral response.",
+        "answer": "Circle, triangle, square, rectangle, oval, diamond"
+      },
+      {
+        "number": 11,
+        "name": "ספרו צורות בדוגמה",
+        "type": "count-write",
+        "parent_instruction": "גברת בלום שמה צורות בדוגמה על הקיר! ספרו: כמה עיגולים? כמה ריבועים? כמה משולשים?",
+        "visual_description": "A wallpaper pattern section with multiple repeating shapes: 5 circles, 4 squares, 3 triangles — all clearly visible and countable, in outline style on dark background. Three separate counting questions below, each with an empty box: 'כמה עיגולים? [blank]', 'כמה ריבועים? [blank]', 'כמה משולשים? [blank]'.",
+        "answer": "5 circles, 4 squares, 3 triangles",
+        "comic_panel": {
+          "characters": ["כראמל", "רובי"],
+          "dialogue": [
+            {"speaker": "רובי", "text": "כראמל — מצאתי ניירות! בלום ציירה צורות על כל ניירותיה."},
+            {"speaker": "כראמל", "text": "כי הצורות הן הקוד שלה. כל צורה מייצגת מספר."},
+            {"speaker": "רובי", "text": "אתה בטוח?"},
+            {"speaker": "כראמל", "text": "99.7%. ויש אמר. ואני — 100."}
+          ]
+        }
+      },
+      {
+        "number": 12,
+        "name": "ציירו לפי הצורה",
+        "type": "draw",
+        "parent_instruction": "גול מצא 3 ריבועים ריקים עם הוראות בחדרה של גברת בלום. ציירו בהם!",
+        "visual_description": "3 large empty bordered boxes: Box 1: '2 עיגולים ו-1 ריבוע' — child draws 2 circles and 1 square. Box 2: '3 משולשים' — child draws 3 triangles. Box 3: '1 מלבן ו-2 עיגולים' — child draws accordingly. Boxes are roomy. Gol is drawn peeking into one box saying: 'זה נראה כמו פיצה אם תציירו אותה נכון.'",
+        "answer": "Draw 2 circles+1 square; 3 triangles; 1 rectangle+2 circles"
+      }
+    ]
+  },
+  "side_b": {
+    "title": "מאורת גברת בלום — צד ב׳",
+    "story_intro": "כראמל, רובי וגול ממשיכים לחדר הפנימי. שם — ארון זכוכית עם שלושה כנים ריקים. 'כאן היו הטבעות,' כראמל אומר בשקט. 'בלום גנבה אותן.' ססיליה נופיעה מהצל: 'היא בגדה בי. 17 פעמים. עכשיו — אנחנו תופסים אותה ביחד.'",
+    "challenges": [
+      {
+        "number": 13,
+        "name": "אליפסה ויהלום",
+        "type": "connect",
+        "parent_instruction": "שתי צורות חדשות! חברו כל צורה לתיאור הנכון שלה.",
+        "visual_description": "Two shapes shown: a large oval/ellipse (אליפסה) and a diamond/rhombus (מעויין). Four description boxes: 'כמו עיגול — אבל מוארך', 'כמו ריבוע — אבל על הפינה', '4 צלעות שוות', '0 פינות'. Child connects each shape to its matching descriptions (oval to first and last? No — oval has 0 corners, diamond has 4 equal sides). Simple matching.",
+        "answer": "Oval → 'כמו עיגול אבל מוארך' + '0 פינות'. Diamond → 'כמו ריבוע אבל על הפינה' + '4 צלעות שוות'.",
+        "comic_panel": {
+          "characters": ["ססיליה", "כראמל"],
+          "dialogue": [
+            {"speaker": "ססיליה", "text": "רררובי! כראמל! בלום לקחה ממני מתכון, תכנית, ושלוש שנות ערמומיות! עכשיו — יחד."},
+            {"speaker": "כראמל", "text": "ססיליה... עם הרולינג ר׳ס שלך, את מסוכנת."},
+            {"speaker": "ססיליה", "text": "רררק כשאני כועסת. ועכשיו — אני מאוד, מאוד כועסת."},
+            {"speaker": "כראמל", "text": "אני שמח שאנחנו מאותו הצד."}
+          ]
+        }
+      },
+      {
+        "number": 14,
+        "name": "שרטוט אליפסה",
+        "type": "trace",
+        "parent_instruction": "ססיליה שרטה אליפסה על קיר הסלון כדי לסמן מקום! עקבו.",
+        "visual_description": "A large dotted oval outline (10cm wide × 7cm tall). Dark curtain velvet texture behind it. Cecilia standing dramatically beside it. Cramel says: 'אליפסה — כמו עיגול שמשו כבוד למתיחה. 0 פינות, 0 צלעות. אבל לא עגולה — מוארכת.' Directional arrows: start at right, go clockwise around the oval. 3 practice boxes.",
+        "answer": "Child traces the oval"
+      },
+      {
+        "number": 15,
+        "name": "כמה פינות יש לצורה?",
+        "type": "circle",
+        "parent_instruction": "הקיפו את המספר הנכון של פינות לכל צורה!",
+        "visual_description": "5 rows. Each row: a large shape on the left, and 4 number choices (0, 3, 4, 5) in circles to the right. Row 1: circle → answer: 0. Row 2: triangle → answer: 3. Row 3: square → answer: 4. Row 4: rectangle → answer: 4. Row 5: pentagon (חמש-צלע — introduced here) → answer: 5. The pentagon is labeled 'חמש-צלע' with a small note 'צורה חדשה!' above it.",
+        "answer": "0, 3, 4, 4, 5"
+      },
+      {
+        "number": 16,
+        "name": "שרטוט מעויין",
+        "type": "trace",
+        "parent_instruction": "מעויין נמצא על טבעת! כראמל רצה להחזיר אותה. שרטטו אותו.",
+        "visual_description": "A large dotted diamond/rhombus shape (8cm, oriented as diamond — point up, point down). Gold ring prop in background — the shape of a diamond on a ring. Robbie holds it with reverence. Cramel says: 'מעויין — 4 צלעות שוות, אבל הפינות לא ישרות. כמו ריבוע שהחליט לעמוד על הפינה שלו.' Directional arrows: start at top point, go right, then down to bottom point, left, back to top. 3 practice boxes.",
+        "answer": "Child traces the diamond/rhombus"
+      },
+      {
+        "number": 17,
+        "name": "מיינו לפי מספר פינות",
+        "type": "color",
+        "parent_instruction": "צבעו את הצורות לפי מספר הפינות שלהן! 0 פינות — צהוב, 3 פינות — כחול, 4 פינות — אדום.",
+        "visual_description": "A grid of 12 shapes: 3 circles, 3 triangles, 2 squares, 2 rectangles, 2 ovals. All in outline. Color legend: 0 corners = yellow, 3 corners = blue, 4 corners = red. Child colors by corner count (ovals = 0 corners = yellow).",
+        "answer": "Yellow: circles and ovals. Blue: triangles. Red: squares and rectangles.",
+        "comic_panel": {
+          "characters": ["גול", "כראמל"],
+          "dialogue": [
+            {"speaker": "גול", "text": "כראמל, מצאתי עוגה. בצורת עיגול."},
+            {"speaker": "כראמל", "text": "גול, זה לא עוגה. זה ראיה."},
+            {"speaker": "גול", "text": "יש הבדל?"},
+            {"speaker": "כראמל", "text": "כן. ראיה — לא אוכלים. בדרך כלל."}
+          ]
+        }
+      },
+      {
+        "number": 18,
+        "name": "מצאו צורות בחפצים",
+        "type": "find",
+        "parent_instruction": "בציור הגדול של מאורת גברת בלום מוסתרות 7 צורות! מצאו ואמרו מה הצורה.",
+        "visual_description": "A detailed lair scene. 7 shape outlines hidden within objects: a diamond-shaped mirror, a pentagonal clock face, a circular rug, a rectangular rug stripe, a triangular shadow on the wall, an oval portrait frame, a square tile. Child finds each and says the shape name aloud.",
+        "answer": "Diamond, pentagon, circle, rectangle, triangle, oval, square"
+      },
+      {
+        "number": 19,
+        "name": "חברו: צורה לחפץ",
+        "type": "connect",
+        "parent_instruction": "חברו כל חפץ לצורה שהוא!",
+        "visual_description": "Left column: 5 everyday objects (clock face, door, envelope, coin, sandwich): clock = circle, door = rectangle, envelope = rectangle, coin = circle, sandwich = triangle. Right column: shape names in boxes: עיגול, מלבן, משולש. Multiple objects can connect to the same shape. Warm Bloom-lair aesthetic.",
+        "answer": "Clock→עיגול, Coin→עיגול, Door→מלבן, Envelope→מלבן, Sandwich→משולש"
+      },
+      {
+        "number": 20,
+        "name": "נכון או לא? צורות 2",
+        "type": "true-false",
+        "parent_instruction": "אני אגיד משפט על צורות. נכון — פרצוף שמח. לא — פרצוף עצוב.",
+        "visual_description": "4 rows: Row 1: oval with statement 'לאליפסה יש 0 פינות'. True (happy). Row 2: pentagon with statement 'לחמש-צלע יש 4 פינות'. False (sad — 5 corners). Row 3: diamond with statement 'למעויין יש 4 צלעות שוות'. True (happy). Row 4: triangle with statement 'משולש ומלבן יש להם אותה כמות פינות'. False (sad — triangle=3, rectangle=4).",
+        "statements": [
+          {"text": "לאליפסה יש 0 פינות", "answer": true},
+          {"text": "לחמש-צלע יש 4 פינות", "answer": false},
+          {"text": "למעויין יש 4 צלעות שוות", "answer": true},
+          {"text": "משולש ומלבן יש להם אותה כמות פינות", "answer": false}
+        ],
+        "answer": "TRUE, FALSE, TRUE, FALSE"
+      },
+      {
+        "number": 21,
+        "name": "השלימו את הדוגמה",
+        "type": "sequence",
+        "parent_instruction": "גברת בלום השאירה דוגמאות חצויות על הרצפה. מה הצורה הבאה בכל דוגמה?",
+        "visual_description": "3 patterns of shapes: Pattern 1: circle, square, circle, square, [blank] → circle. Pattern 2: triangle, triangle, circle, triangle, triangle, [blank] → circle. Pattern 3: square, triangle, circle, square, triangle, [blank] → circle. Each shape drawn clearly in the pattern. Empty box at end for child to draw the next shape.",
+        "answer": "Circle, circle, circle",
+        "comic_panel": {
+          "characters": ["כראמל", "ססיליה"],
+          "dialogue": [
+            {"speaker": "ססיליה", "text": "כראמל — מצאתי את הכסת לטבעות! שלושה כנים ריקים. כאן היו הטבעות של ארתור ג'רום."},
+            {"speaker": "כראמל", "text": "ידעתי. כל מפה הובילה לכאן. 7 מפות, 7 רמזים."},
+            {"speaker": "ססיליה", "text": "ומי גנב?"},
+            {"speaker": "כראמל", "text": "מי שאת מחפשת כבר 17 פעמים — גברת בלום."}
+          ]
+        }
+      },
+      {
+        "number": 22,
+        "name": "מלאו את הטבלה — צורות וצלעות",
+        "type": "count-write",
+        "parent_instruction": "מלאו את הטבלה: שם הצורה, מספר הפינות, מספר הצלעות!",
+        "visual_description": "A table with 6 rows and 3 columns: 'צורה' (image), 'פינות', 'צלעות'. Shapes: circle (0,0), square (4,4), triangle (3,3), rectangle (4,4), oval (0,0), diamond (4,4). Shapes shown as clear images. Empty boxes for filling in numbers. Golden border on the table — fits Bloom's elaborate lair.",
+        "answer": "Circle: 0,0. Square: 4,4. Triangle: 3,3. Rectangle: 4,4. Oval: 0,0. Diamond: 4,4."
+      },
+      {
+        "number": 23,
+        "name": "ספר הצורות של גברת בלום",
+        "type": "find",
+        "parent_instruction": "בספר הסודי של גברת בלום יש 8 צורות מוסתרות בין הצורות הגדולות. מצאו אותן!",
+        "visual_description": "A large open book spread. Left page: a large circle with a smaller triangle hidden inside it, and a tiny square in the corner. Right page: a big triangle with a rectangle hidden inside, an oval in the spine, and a diamond on the cover edge. Total: find 8 shapes — large background shapes ARE shapes too. List the shapes found. Robbie counting carefully on the side.",
+        "answer": "Find 8 shapes: circle, triangle (hidden in circle), square (corner), big triangle, rectangle (inside triangle), oval, diamond, plus the big left-page circle = 8 total"
+      }
+    ],
+    "real_life_action": {
+      "title": "משחק הצורות של כראמל",
+      "parent_instruction": "כראמל אומר: עכשיו תהיו חוקרי צורות! ההורה בוחר חפץ בבית ואומר: 'אני רואה משהו עם 4 פינות ו-4 צלעות שוות — מה זה?' הילד/ה מנחש/ת. ואז תפקידים מתחלפים — הילד/ה בוחר/ת חפץ ומתאר/ת אותו לפי צורה בלבד (ללא שם!), וההורה מנחש. 5 סיבובים לכל אחד.",
+      "child_task": "מנחשים חפצים לפי תיאור הצורה (מספר פינות, מספר צלעות, עגול/ישר). ואז מתחלפים תפקידים.",
+      "parent_reward_note": "להורה: חוקר/ת שסיים/ה את כל 7 המפות! זה הישג יוצא מן הכלל. כראמל שולח לכם גביע כבוד מיוחד — ועכשיו — פרס גדול. הם הרוויחו אותו.",
+      "math_connection": "Identifying shapes by properties (corners, sides, curve) rather than by appearance alone. The role-reversal deepens understanding."
+    },
+    "code_cracking_finale": {
+      "mechanism": "ספר הקוד הסודי של גברת בלום — ספר עבה עם 4 עמודים ממולאים בצורות. כל עמוד מסתיר ספרה.",
+      "visual_description": "A large thick book on Bloom's desk: ornate dark cover with the initials 'G.B.' embossed. Inside: 4 pages, each with a shape pattern hiding a digit. The book is the key to Bloom's safe. Cramel reads it carefully. Cecilia watches. Gol tries to eat the corner of the page.",
+      "comic_panel_pre_a": {
+        "character": "גברת בלום",
+        "visual_description": "Bloom bursting through the door, furious. Keys flying. Face purple with rage. The three empty ring pedestals visible behind her.",
+        "speech_bubble": "מה זה השטויות האלה?! הספר שלי! הקוד שלי! אתם לא אמורים להיות כאן! מישהו יישלם על זה!"
+      },
+      "comic_panel_pre_b": {
+        "character": "כראמל",
+        "visual_description": "Cramel standing on the desk, holding Bloom's secret book, glasses shining. Robbie and Cecilia flanking him. Gol in background eating something.",
+        "speech_bubble": "גברת בלום. ידענו שזו את. 7 מפות. 7 רמזים. שערה, בושם, כפפה, טבעת. הכל הוביל לכאן. עכשיו — איפה הטבעות של ארתור ג'רום?"
+      },
+      "parent_intro": "כראמל פותח את הספר: 4 עמודים. 4 צורות. 4 ספרות. ואז — פותחים את הכספת ומוצאים את הטבעות!",
+      "steps": [
+        {
+          "number": 1,
+          "parent_instruction": "בעמוד הראשון יש ריבועים. כמה ריבועים יש?",
+          "visual_description": "A book page with various shapes: 4 squares clearly drawn among other shapes (circles, triangles). Squares are outlined in gold. Child counts only the squares. Answer: 4.",
+          "answer": 4
+        },
+        {
+          "number": 2,
+          "parent_instruction": "בעמוד השני יש משולשים. כמה משולשים?",
+          "visual_description": "A book page with shapes: 3 triangles among other shapes (rectangles, circles). Triangles outlined in silver. Count only triangles. Answer: 3.",
+          "answer": 3
+        },
+        {
+          "number": 3,
+          "parent_instruction": "בעמוד השלישי יש עיגולים. כמה עיגולים?",
+          "visual_description": "A book page with shapes: 6 circles scattered among squares and triangles. Circles outlined in blue. Count only circles. Answer: 6.",
+          "answer": 6
+        },
+        {
+          "number": 4,
+          "parent_instruction": "בעמוד הרביעי יש מלבנים. כמה מלבנים?",
+          "visual_description": "A book page with shapes: 2 rectangles clearly different from squares (longer than wide), among circles and triangles. Rectangles outlined in red. Count only rectangles. Answer: 2.",
+          "answer": 2
+        }
+      ],
+      "unlock_code": "4362",
+      "code_display": "הקוד הסודי שלך הוא: _ _ _ _",
+      "cramel_closing_dialogue": "הכספת נפתחת. שלוש טבעות — טבעת האושר, טבעת התעשייה, ושם על מגש אחד — הטבעת חסרת השם — הטבעת שלי. של רובי. בלום הסתירה אותן כאן כל הזמן. אבל אתם פיצחתם את התעלומה. 7 מפות. 7 רמזים. ועכשיו — הקוד האחרון. הכניסו אותו — ונגמור ביחד.",
+      "qr_instruction": "סרקו את הברקוד — או היכנסו ל: CramelAcademy.co.il",
+      "enter_code_instruction": "הכניסו את הקוד",
+      "mystery_clue": "זו... גברת בלום! היא הייתה כאן כל הזמן! 7 מפות, 7 רמזים — וכל אחד הצביע עליה. ועכשיו — אנחנו יודעים."
+    }
+  }
+}

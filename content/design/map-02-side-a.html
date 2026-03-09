@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=0.25">
+<title>מפה 2 — צד א׳ — גינת הקסמים</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    overflow: auto;
+    background: #2a2a2a;
+  }
+
+  body {
+    width: 4961px;
+    height: 3508px;
+    overflow: visible;
+    position: relative;
+    margin: 40px auto;
+    background-color: #F5E6C4;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    direction: rtl;
+    font-family: 'Rubik', 'Secular One', Arial, sans-serif;
+  }
+
+  /* ===== DESIGNER NOTES (not printed) ===== */
+  .designer-notes {
+    background: #E8F4FD;
+    border: 3px solid #2980B9;
+    padding: 40px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    direction: rtl;
+  }
+  .designer-notes h1 { color: #2980B9; font-size: 36px; margin-bottom: 20px; }
+  .designer-notes h2 { color: #2980B9; font-size: 28px; margin: 20px 0 10px; }
+  .designer-notes ul { margin-right: 30px; font-size: 22px; line-height: 1.8; }
+  .designer-notes p { font-size: 22px; line-height: 1.6; }
+  .color-swatch { display: inline-block; width: 40px; height: 40px; border-radius: 8px; border: 2px solid #333; vertical-align: middle; margin-left: 10px; }
+
+  /* ===== MAP BODY ===== */
+  .map-body {
+    padding: 40px 60px;
+    position: relative;
+  }
+
+  /* ===== TOP STRIP ===== */
+  .top-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 220px;
+    padding: 0 40px;
+    border-bottom: 4px solid #D4AF37;
+    margin-bottom: 30px;
+  }
+
+  /* ===== PLACEHOLDER BOXES ===== */
+  .placeholder {
+    border: 3px dashed #999;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: #555;
+    font-size: 24px;
+    font-family: Arial;
+    min-height: 200px;
+  }
+
+  /* ===== INTRO SECTION ===== */
+  .intro-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin: 20px 0 30px;
+    padding: 30px;
+    background: rgba(255,255,255,0.5);
+    border: 3px solid #8B4513;
+    border-radius: 16px;
+  }
+
+  /* ===== CHALLENGE ZONES ===== */
+  .challenges-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-right: 160px;
+  }
+
+  .challenge {
+    border: 3px solid #1B3A6B;
+    border-radius: 12px;
+    background: white;
+    padding: 30px;
+    position: relative;
+  }
+
+  .challenge-number {
+    position: absolute;
+    top: -25px; right: 30px;
+    background: #1B3A6B;
+    color: white;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; font-weight: 900;
+  }
+
+  .challenge h3 {
+    color: #1B3A6B;
+    font-size: 36px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+    font-family: 'Secular One', sans-serif;
+  }
+
+  .parent-instruction {
+    background: #FFF8E1;
+    border-right: 5px solid #F5891E;
+    padding: 15px 20px;
+    font-size: 28px;
+    color: #1B1B1B;
+    margin-bottom: 15px;
+    line-height: 1.5;
+  }
+
+  .response-area {
+    border: 2px dashed #999;
+    background: #FAFAFA;
+    min-height: 150px;
+    margin-top: 20px;
+    border-radius: 8px;
+  }
+
+  /* ===== TRACE CHALLENGES ===== */
+  .trace-number {
+    font-size: 300px;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 4px #CCCCCC;
+    letter-spacing: -10px;
+    line-height: 1;
+    display: inline-block;
+  }
+
+  .trace-note {
+    color: #888;
+    font-size: 22px;
+    margin-top: 10px;
+  }
+
+  .cramel-commentary {
+    background: #FFF3E0;
+    border: 2px solid #F5891E;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 26px;
+    margin-top: 10px;
+  }
+
+  .practice-boxes {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .practice-box {
+    width: 470px;
+    height: 470px;
+    border: 2px dashed #ccc;
+    background: #fafafa;
+    border-radius: 8px;
+  }
+
+  /* ===== COMIC PANELS ===== */
+  .comic-panel {
+    border: 4px solid #1B3A6B;
+    border-radius: 8px;
+    background: #FFF8F0;
+    padding: 25px;
+    margin: 15px 0;
+    grid-column: 1 / -1;
+  }
+
+  .comic-header {
+    font-size: 22px;
+    color: #888;
+    margin-bottom: 15px;
+  }
+
+  .dialogue-line {
+    display: flex;
+    align-items: flex-start;
+    margin: 10px 0;
+    gap: 15px;
+  }
+
+  .speaker-name {
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .speech-bubble {
+    background: white;
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 26px;
+    flex: 1;
+    line-height: 1.4;
+  }
+
+  /* Character colors */
+  .speaker-cramel { background: #F5891E; }
+  .speaker-bloom { background: #1B3A6B; }
+  .speaker-gol { background: #8B4513; }
+  .speaker-franco { background: #2C3E50; }
+  .speaker-vish { background: #27AE60; }
+  .speaker-elel { background: #9B59B6; }
+  .speaker-sep { background: #6B8E23; }
+  .speaker-robbie { background: #E74C3C; }
+  .speaker-helena { background: #C71585; }
+  .speaker-mila { background: #D4AF37; }
+
+  .bubble-cramel { border-color: #F5891E; }
+  .bubble-bloom { border-color: #1B3A6B; }
+  .bubble-gol { border-color: #8B4513; }
+  .bubble-franco { border-color: #2C3E50; }
+  .bubble-vish { border-color: #27AE60; }
+  .bubble-elel { border-color: #9B59B6; }
+  .bubble-sep { border-color: #6B8E23; }
+  .bubble-robbie { border-color: #E74C3C; }
+  .bubble-helena { border-color: #C71585; }
+  .bubble-mila { border-color: #D4AF37; }
+
+  /* ===== ADVENTURE PATH ===== */
+  .adventure-path {
+    position: absolute;
+    left: 100px;
+    top: 0;
+    bottom: 0;
+    border-left: 6px dashed #D4AF37;
+  }
+
+  .path-stop {
+    position: absolute;
+    left: 75px;
+    width: 50px; height: 50px;
+    background: #1B3A6B;
+    border-radius: 50%;
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: bold;
+  }
+
+  /* ===== MISSION LETTER ===== */
+  .mission-letter {
+    background: #FFF8E1;
+    border: 3px solid #D4AF37;
+    border-radius: 16px;
+    padding: 30px 40px;
+    margin: 20px 0;
+    max-width: 2200px;
+  }
+  .mission-letter h3 {
+    color: #8B4513;
+    font-size: 32px;
+    margin-bottom: 15px;
+    font-family: 'Secular One', sans-serif;
+  }
+  .mission-letter p {
+    font-size: 26px;
+    line-height: 1.7;
+    color: #1B1B1B;
+  }
+  .mission-letter .signature {
+    font-size: 28px;
+    font-weight: 700;
+    color: #F5891E;
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- DESIGNER NOTES — NOT PRINTED — FOR DESIGNER ONLY             -->
+<!-- ============================================================ -->
+<div class="designer-notes">
+  <h1>הנחיות למעצב — אנא קרא לפני התחלה</h1>
+  <p style="color: red; font-weight: bold;">חלק זה לא מופיע במפה המודפסת — למעצב בלבד</p>
+
+  <h2>מפרט הדפסה</h2>
+  <ul>
+    <li>גודל: A3 לנדסקייפ, 420mm x 297mm</li>
+    <li>רזולוציה: 300dpi (4961 x 3508px)</li>
+    <li>שוליים בטוחים: 5mm מכל צד</li>
+    <li>הדפסה: שני צדדים (Side A + Side B = גיליון אחד)</li>
+    <li>שימוש חד פעמי — הילד כותב, מצייר וסומן ישירות על המפה</li>
+  </ul>
+
+  <h2>פלטת צבעים</h2>
+  <ul>
+    <li><span class="color-swatch" style="background:#F5891E;"></span> כתום — Orange #F5891E</li>
+    <li><span class="color-swatch" style="background:#1B3A6B;"></span> כחול כהה — Navy #1B3A6B</li>
+    <li><span class="color-swatch" style="background:#F5E6C4;"></span> קרם/קלף — Cream #F5E6C4</li>
+    <li><span class="color-swatch" style="background:#D4AF37;"></span> זהב — Gold #D4AF37</li>
+    <li><span class="color-swatch" style="background:#8B4513;"></span> חום — Brown #8B4513</li>
+    <li><span class="color-swatch" style="background:#1B1B1B;"></span> טקסט כהה — Dark #1B1B1B</li>
+  </ul>
+
+  <h2>טיפוגרפיה</h2>
+  <ul>
+    <li>גופן ראשי: Rubik (Google Fonts) — עברית, RTL</li>
+    <li>גופן כותרות: Secular One</li>
+    <li>מספרי אתגרים: עגול ממולא כחול כהה, מספר לבן</li>
+    <li>הוראות הורה: 14–16pt, ברור וקריא</li>
+    <li>מספרים לאיתור/שרטוט: גדולים וברורים, ידידותיים לילדים. המספר 0 צריך להיות בולט במיוחד — עגול, מודגש, ידידותי.</li>
+  </ul>
+
+  <h2>אווירה כללית</h2>
+  <p>Lush greens, purples, pinks, golden sunlight. Magical sparkles on flowers and fountains. Cramel's orange pops against the greenery.</p>
+
+  <h2>אלמנטי גינה</h2>
+  <p>Enchanted garden with oversized colorful flowers, stone fountains, garden paths, butterfly clouds, topiaries, stone benches, a sundial, hanging lanterns, ivy-covered arches, magical glowing mushrooms.</p>
+
+  <h2>מראה כראמל</h2>
+  <p>White and orange cat with glasses, standing among oversized magical flowers. In margins — peeking from behind bushes, sniffing flowers, sitting on a garden bench.</p>
+
+  <h2>פאנלי קומיקס</h2>
+  <p>Rectangular bordered boxes placed between challenges. Characters among garden elements. Style: expressive, cartoonish, fun.</p>
+
+  <h2>ספ / סבסטיאן</h2>
+  <p>Friendly, slightly boring man with tools. Always fixing something. Wears overalls and a tool belt.</p>
+
+  <h2>מילה</h2>
+  <p>Warm, nurturing woman. Practical clothing. Kind smile. Often has an arm around someone or hands clasped together.</p>
+
+  <h2>רובי</h2>
+  <p>Boy with dark messy hair, curious wide eyes. Adventurous posture — leaning forward, pointing at things.</p>
+
+  <h2>שביל הרפתקה</h2>
+  <p>A cobblestone garden path winds between flower beds and fountains, with numbered stops at each challenge.</p>
+
+  <h2>לוגואים ואיורי דמויות</h2>
+  <p style="color:red; font-weight:bold;">כל הלוגואים ואיורי הדמויות מסופקים ע״י בעל המוצר (ניר). השתמש בקופסאות placeholder כפי שמוצג ב-HTML.</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- MAP CONTENT STARTS HERE                                       -->
+<!-- ============================================================ -->
+<div class="map-body">
+
+  <!-- ===== ADVENTURE PATH (left margin) ===== -->
+  <div class="adventure-path">
+    <div class="path-stop" style="top: 80px;">1</div>
+    <div class="path-stop" style="top: 260px;">2</div>
+    <div class="path-stop" style="top: 440px;">3</div>
+    <div class="path-stop" style="top: 620px;">4</div>
+    <div class="path-stop" style="top: 800px;">5</div>
+    <div class="path-stop" style="top: 980px;">6</div>
+    <div class="path-stop" style="top: 1160px;">7</div>
+    <div class="path-stop" style="top: 1340px;">8</div>
+    <div class="path-stop" style="top: 1520px;">9</div>
+    <div class="path-stop" style="top: 1700px;">10</div>
+    <div class="path-stop" style="top: 1880px;">11</div>
+    <div class="path-stop" style="top: 2060px;">12</div>
+  </div>
+
+  <!-- ===== TOP STRIP ===== -->
+  <div class="top-strip">
+    <!-- Logo right: Cramel Hebrew -->
+    <div class="placeholder" style="width: 350px; height: 180px; min-height: auto;">
+      לוגו כראמל — טקסט עברי כתום מודגש | מסופק על ידי בעל המוצר
+    </div>
+
+    <!-- Title center -->
+    <div style="text-align: center; flex: 1;">
+      <h1 style="font-family: 'Secular One', sans-serif; font-size: 72px; color: #1B3A6B; margin-bottom: 8px;">
+        מפה 2 — גינת הקסמים
+      </h1>
+      <h2 style="font-family: 'Rubik', sans-serif; font-size: 36px; color: #8B4513;">
+        הבנת אפס · צד א׳
+      </h2>
+    </div>
+
+    <!-- Logo left: CRAMEL ACADEMY -->
+    <div class="placeholder" style="width: 350px; height: 180px; min-height: auto;">
+      לוגו CRAMEL ACADEMY — צהוב/כחול/קשת | מסופק על ידי בעל המוצר
+    </div>
+  </div>
+
+  <!-- ===== INTRO: Parent Intro + Cramel ===== -->
+  <div class="intro-section">
+    <div class="placeholder" style="width: 250px; height: 250px; min-height: auto; flex-shrink: 0; border-radius: 16px;">
+      איור כראמל — חתול לבן-כתום עם משקפיים, עומד בין פרחים קסומים ענקיים, עם הבעה מזמינה | מסופק על ידי בעל המוצר
+    </div>
+    <div style="flex: 1;">
+      <p style="font-size: 30px; line-height: 1.8; color: #1B1B1B;">
+        ברוכים הבאים לגינת הקסמים של טירת ג׳רום! כראמל שמע שמישהו חשוד הסתובב כאן בלילה.<br>
+        הפעם, החוקר/ת שלנו ילמד/תלמד על מספר מיוחד מאוד — אפס. כלום. שום דבר. ריק.<br>
+        נשמע פשוט? ויש אומר שאפס הוא המספר הכי חכם שיש. בואו נגלה למה.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== MISSION LETTER ===== -->
+  <div class="mission-letter">
+    <h3>תדריך משימה</h3>
+    <p>
+      כראמל אומר: אחרי הספרייה, הגענו לגינת הקסמים. המקום הזה מלא פרחים, עצים, ופונטנות — אבל משהו מוזר קרה. מישהו ריקן את כל העציצים! בואו נחקור.
+    </p>
+    <p class="signature">— כראמל</p>
+  </div>
+
+  <!-- ===== STORY INTRO ===== -->
+  <div style="background: rgba(255,255,255,0.5); border: 2px solid #8B4513; border-radius: 12px; padding: 25px; margin-bottom: 20px; font-size: 26px; line-height: 1.7; color: #1B1B1B;">
+    כראמל מוביל את החוקר/ת לגינת הקסמים. השמש זורחת, הפרפרים עפים — אבל משהו לא בסדר. עציצים ריקים, אדניות בלי פרחים. ספ עומד עם כלי הגינה שלו ומגרד בראש. ״מישהו לקח את הפרחים,״ הוא אומר בשקט. ״אני לא יודע מי.״
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- CHALLENGES 1–12                                              -->
+  <!-- ============================================================ -->
+  <div class="challenges-grid">
+
+    <!-- ===== CHALLENGE 1: העציצים הריקים (circle) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">1</div>
+      <h3>העציצים הריקים</h3>
+      <p class="parent-instruction">הסתכלו על העציצים בגינה. בחלק יש פרחים ובחלק אין כלום. הקיפו את כל העציצים הריקים — אלה שיש בהם אפס פרחים.</p>
+      <div class="placeholder" style="min-height: 250px;">
+        איור: 6 עציצי חרס גדולים בשורה על קיר אבן בגינה.<br>
+        עציץ 1: 3 פרחים צבעוניים.<br>
+        עציץ 2: ריק לגמרי (אדמה נראית, אין פרחים).<br>
+        עציץ 3: 1 חמנייה גבוהה.<br>
+        עציץ 4: ריק לגמרי.<br>
+        עציץ 5: 2 ורדים.<br>
+        עציץ 6: ריק לגמרי.<br>
+        העציצים גדולים ומצוירים בבירור. עציצים ריקים נראים ריקים בצורה בולטת.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 2: שרטוט המספר 0 (trace) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">2</div>
+      <h3>שרטוט המספר 0</h3>
+      <p class="parent-instruction">כראמל שרט עיגול גדול על האדמה הרטובה בגינה. זה המספר 0! עקבו אחריו!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <div class="trace-number">0</div>
+          <div class="trace-note">כיוון הכתיבה: מתחילים למעלה, מעקלים שמאלה, למטה, ימינה, וחזרה למעלה לסגור את העיגול</div>
+        </div>
+        <div class="placeholder" style="width: 200px; min-height: 200px;">
+          איור: טקסטורת אדמה רטובה בגינה ברקע.<br>
+          כראמל עומד ליד המספר.<br>
+          פרחים דקורטיביים קטנים סביב הקצוות.
+        </div>
+      </div>
+
+      <div class="cramel-commentary">אפס! עיגול שלם. כלום בפנים. יפה, נכון?</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL (after challenges 1-2): כראמל + ספ ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">ספ, מה קרה לפרחים?</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-sep">ספ:</span>
+        <span class="speech-bubble bubble-sep">אני לא בטוח. אתמול היו כאן. היום — אפס. ריקנו אותם.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">מישהו ריקן את העציצים. מעניין מאוד. מעניין מאוד מאוד.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-sep">ספ:</span>
+        <span class="speech-bubble bubble-sep">אני יכול לשתול חדשים. יש לי את הכלים.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 3: ספירה לאחור עד אפס (count-write) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">3</div>
+      <h3>ספירה לאחור עד אפס</h3>
+      <p class="parent-instruction">הפרפרים עפים מהפרח! בכל שלב יש פחות פרפרים. ספרו כמה פרפרים יש בכל ציור וכתבו את המספר.</p>
+      <div class="placeholder" style="min-height: 280px;">
+        איור: 4 פרחים זהים גדולים בשורה אופקית, כל אחד בתוך מסגרת משלו.<br>
+        פרח 1: 3 פרפרים צבעוניים יושבים על עלי הכותרת.<br>
+        פרח 2: 2 פרפרים.<br>
+        פרח 3: 1 פרפר.<br>
+        פרח 4: 0 פרפרים — פרח ריק, עלי כותרת חשופים.<br>
+        מתחת לכל פרח ריבוע גדול ריק לכתיבת המספר.<br>
+        חץ בין כל פרח מראה את ההתקדמות (משמאל לימין).
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 4: כמה יש על הצלחת? (count-write) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">4</div>
+      <h3>כמה יש על הצלחת?</h3>
+      <p class="parent-instruction">מילה הכינה פיקניק בגינה! ספרו כמה פירות יש על כל צלחת וכתבו את המספר. שימו לב — על צלחת אחת אין כלום!</p>
+      <div class="placeholder" style="min-height: 280px;">
+        איור: 4 צלחות עגולות גדולות על שמיכת פיקניק משובצת.<br>
+        צלחת 1: 5 תפוחים אדומים מסודרים בבירור.<br>
+        צלחת 2: 0 פריטים — צלחת ריקה לגמרי, נקייה. אולי זבוב קטן מעל לצלחת להומור.<br>
+        צלחת 3: 2 בננות.<br>
+        צלחת 4: 4 תותים.<br>
+        ריבוע גדול ריק מתחת לכל צלחת.<br>
+        הצלחות גדולות והפריטים ניתנים לספירה בבירור. הצלחת הריקה צריכה להיראות ריקה בבירור.
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL (after challenges 3-4): כראמל + רובי ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-robbie">רובי:</span>
+        <span class="speech-bubble bubble-robbie">כראמל, לאן הפרפרים עפו?</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">הם לא אוהבים שסופרים אותם. זה ידוע על פרפרים.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-robbie">רובי:</span>
+        <span class="speech-bubble bubble-robbie">זה לא ידוע. בדיוק המצאת את זה.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">אני ממציא רק עובדות נכונות.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 5: אפס או לא אפס? (true-false) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">5</div>
+      <h3>אפס או לא אפס?</h3>
+      <p class="parent-instruction">אני אגיד משפט על כל ציור. אם נכון — הקיפו פרצוף שמח. אם לא — הקיפו פרצוף עצוב.</p>
+      <div class="placeholder" style="min-height: 300px;">
+        איור: שלוש שורות, כל אחת עם איור גינה משמאל ופרצוף שמח/עצוב גדול מימין.<br><br>
+        שורה 1: בריכת ציפורים ריקה עם אפס ציפורים. משפט: ״יש אפס ציפורים על הבריכה״<br>
+        פרצוף שמח / פרצוף עצוב (תשובה: נכון — שמח)<br><br>
+        שורה 2: שיח עם 3 פירות יער אדומים. משפט: ״יש אפס פירות על השיח״<br>
+        פרצוף שמח / פרצוף עצוב (תשובה: לא נכון — עצוב)<br><br>
+        שורה 3: ספסל גינה עם אפס חתולים יושבים עליו. משפט: ״יש אפס חתולים על הספסל״<br>
+        פרצוף שמח / פרצוף עצוב (תשובה: נכון — שמח)
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 6: שרטוט המספר 0 — גברת בלום מוחקת! (trace) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">6</div>
+      <h3>שרטוט המספר 0 — גברת בלום מוחקת!</h3>
+      <p class="parent-instruction">גברת בלום ניסתה למחוק את האפס מהשביל! שרטטו אותו שוב לפני שהוא ייעלם!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <div class="trace-number">0</div>
+          <div class="trace-note">כיוון הכתיבה: מתחילים למעלה, מעקלים שמאלה, למטה, ימינה, וחזרה למעלה</div>
+        </div>
+        <div class="placeholder" style="width: 200px; min-height: 200px;">
+          איור: כתמי מחיקה ושריטות סביב המספר כאילו מישהו ניסה למחוק אותו.<br>
+          אבני שביל גינה ברקע.
+        </div>
+      </div>
+
+      <div class="cramel-commentary">היא חושבת שאם תמחק את האפס, אף אחד לא ידע שמשהו נעלם. אבל אנחנו יודעים!</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL (after challenge 5): כראמל ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">אפס חתולים על הספסל? בושה. אני הייתי מתאים מצוין לספסל הזה.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 7: חברו את המתאים (connect) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">7</div>
+      <h3>חברו את המתאים</h3>
+      <p class="parent-instruction">חברו כל ציור למספר הנכון! משכו קו מהציור למספר.</p>
+      <div class="placeholder" style="min-height: 300px;">
+        איור: שני טורים.<br>
+        טור שמאל (ציורים בתוך מסגרות, בסדר מעורבב): ענף עץ עם 0 תפוחים (ענף חשוף), פרח עם 2 דבורים, בריכה עם 1 צפרדע, קן עם 3 ביצים, שיח עם 0 פרפרים (שיח ירוק פשוט).<br>
+        טור ימין: המספרים 0, 1, 2, 3 בעיגולים גדולים ומודגשים — רק 0 אחד.<br>
+        שני ציורי האפס (ענף חשוף ושיח פשוט) צריכים להתחבר לאותו 0 יחיד.<br>
+        זה מחזק שאפס משמעותו אותו דבר ללא קשר להקשר.<br>
+        קווים מנחים מקווקוים חלשים בין הטורים.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 8: צבעו לפי הכלל (color) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">8</div>
+      <h3>צבעו לפי הכלל</h3>
+      <p class="parent-instruction">צבעו רק את העציצים שיש בהם פרחים. את העציצים הריקים — עם אפס פרחים — השאירו לבנים!</p>
+      <div class="placeholder" style="min-height: 280px;">
+        איור: 8 עציצי פרחים מצוירים בקו מתאר בשתי שורות של 4.<br>
+        עציצים עם פרחים (לצביעה): עציץ 1 עם 1 חיננית, עציץ 3 עם 4 צבעונים, עציץ 5 עם 2 ורדים, עציץ 7 עם 3 חמניות.<br>
+        עציצים ריקים (נשארים לבנים): עציצים 2, 4, 6, 8 — ריקים בבירור, רק קו מתאר של עציץ עם אדמה.<br>
+        כל העציצים באותו גודל, פרחים בבירור בתוך העציצים.
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL (after challenges 7-8): כראמל + מילה ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-mila">מילה:</span>
+        <span class="speech-bubble bubble-mila">מי ריקן את העציצים? הם היו כל כך יפים.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">מילה, את מכירה מישהו שאוהב לקחת דברים שלא שלו?</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-mila">מילה:</span>
+        <span class="speech-bubble bubble-mila">כראמל, אל תאשים אנשים בלי הוכחות.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">אני לא מאשים. אני רק... מרמז בצורה מאוד ברורה.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 9: מה חסר בסדרה? (sequence) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">9</div>
+      <h3>מה חסר בסדרה?</h3>
+      <p class="parent-instruction">הסתכלו על הסדרה. בכל שלב יש פחות. מה בא בסוף?</p>
+      <div class="placeholder" style="min-height: 280px;">
+        איור: שלוש סדרות בשורות אופקיות.<br>
+        סדרה 1: קבוצה של 4 חיפושיות, אז 3 חיפושיות, אז 2, אז 1, אז תיבה ריקה ממוסגרת עם '?' בפנים.<br>
+        סדרה 2: 3 פטריות, 2 פטריות, 1 פטרייה, תיבה ריקה ממוסגרת עם '?'.<br>
+        סדרה 3: 2 חלזונות, 1 חלזון, תיבה ריקה ממוסגרת עם '?'.<br>
+        כל קבוצה בתוך מסגרת ברורה. חץ בין כל מסגרת מראה כיוון.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 10: שרטוט המספר 0 — על העלה (trace) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">10</div>
+      <h3>שרטוט המספר 0 — על העלה</h3>
+      <p class="parent-instruction">רובי מצא עלה ענק בגינה ושרט עליו את המספר 0. עקבו אחריו!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <div class="trace-number">0</div>
+          <div class="trace-note">כיוון הכתיבה: מתחילים למעלה, מעקלים שמאלה, למטה, ימינה, וחזרה למעלה</div>
+        </div>
+        <div class="placeholder" style="width: 200px; min-height: 200px;">
+          איור: טקסטורת עלה ירוק ענק ברקע.<br>
+          רובי עומד לידו, מצביע על העלה בגאווה.
+        </div>
+      </div>
+
+      <div class="cramel-commentary">רובי תמיד מוצא את המקומות הכי טובים לכתוב. עלה! למה לא חשבתי על זה?</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 11: ציירו אפס (draw) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">11</div>
+      <h3>ציירו אפס</h3>
+      <p class="parent-instruction">בכל ריבוע כתוב מה לצייר. שימו לב לריבוע האחרון!</p>
+      <div class="placeholder" style="min-height: 250px;">
+        איור: שלוש תיבות ריקות גדולות עם מסגרת בשורה.<br>
+        מעל תיבה 1: ״ציירו 3 פרפרים״<br>
+        מעל תיבה 2: ״ציירו 1 פרח״<br>
+        מעל תיבה 3: ״ציירו 0 ציפורים״ — התיבה הזו צריכה להישאר ריקה.<br>
+        הערה קטנה ליד תיבה 3: ״אפס זה כלום! אל תציירו שום דבר.״<br>
+        כל תיבה גדולה ומרווחת. מסגרת דקורטיבית בנושא גינה סביב הקטע.
+      </div>
+      <div style="display: flex; gap: 30px; margin-top: 20px;">
+        <div class="response-area" style="flex: 1; min-height: 200px; text-align: center; padding-top: 15px; font-size: 28px; color: #1B3A6B; font-weight: 700;">ציירו 3 פרפרים</div>
+        <div class="response-area" style="flex: 1; min-height: 200px; text-align: center; padding-top: 15px; font-size: 28px; color: #1B3A6B; font-weight: 700;">ציירו 1 פרח</div>
+        <div class="response-area" style="flex: 1; min-height: 200px; text-align: center; padding-top: 15px; font-size: 28px; color: #1B3A6B; font-weight: 700;">ציירו 0 ציפורים</div>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 12: מצאו את האפסים (find) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">12</div>
+      <h3>מצאו את האפסים</h3>
+      <p class="parent-instruction">המספר 0 מתחבא בכל הגינה! מצאו את כל האפסים המוסתרים והקיפו אותם.</p>
+      <div class="placeholder" style="min-height: 300px;">
+        איור: סצנת גינה גדולה ומפורטת. המספר 0 מוסתר במקומות שונים:<br>
+        - במרכז פרח (המרכז העגול)<br>
+        - על אבן בשביל<br>
+        - בדוגמת כנף פרפר<br>
+        - על קישוט שער גינה<br>
+        - על שפת פונטנה<br>
+        - בסיבוב של שבלול<br>
+        סה״כ: 6 אפסים מוסתרים.<br>
+        הסצנה כוללת פרחים, שיחים, פונטנה קטנה, שביל אבן, פרפרים, שער גינה.<br>
+        האפסים נראים אבל משולבים באיור.
+      </div>
+    </div>
+
+  </div><!-- end challenges-grid -->
+
+</div><!-- end map-body -->
+
+</body>
+</html>

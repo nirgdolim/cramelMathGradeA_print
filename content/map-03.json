@@ -1,0 +1,355 @@
+{
+  "map_number": 3,
+  "location_hebrew": "מטבח הטירה",
+  "math_subject": "גדול מ / קטן מ / שווה ל",
+  "unlock_code": "4263",
+  "parent_intro": "ברוכים הבאים למטבח הטירה! כאן מכינים את כל האוכל של טירת ג׳רום.\nהפעם נלמד דבר חשוב: מה יותר גדול? מה יותר קטן? ומתי שני דברים שווים?\nגול כבר ממתין במטבח. הוא אוהב אוכל. מאוד. אבל גם פרנקו הגיע — לבדוק שהכל בסדר. חד וחלק.",
+  "cramel_mission_briefing": "כראמל אומר: המטבח הוא המקום הבא בחקירה. מישהו חשוד היה כאן — ונשארו סימנים. אבל לפני שנחקור, צריך ללמוד להשוות. מה גדול? מה קטן? מה שווה? בואו!",
+  "design_notes": {
+    "color_palette": "Warm kitchen tones: copper, cream, terracotta, warm wood. Steam rising from pots. Golden light from a fireplace. Pops of color from fruits and vegetables.",
+    "cramel_appearance": "White and orange cat with glasses. In the kitchen: wearing a small chef's hat in some panels, sitting on countertops, sniffing at pots. In margins — peeking into ovens, batting at hanging utensils.",
+    "location_elements": "Large stone kitchen with hanging copper pots and pans, a big wooden table, a fireplace with cauldron, shelves of jars and bottles, a pantry door, rolling pins, bowls of fruit, a recipe cabinet with chain lock, hanging herbs and garlic.",
+    "font_for_numbers": "Large, clear, child-friendly. Comparison symbols (>, <, =) should be bold and prominent.",
+    "layout": "Side A flows around the kitchen table and countertops. Side B moves toward the pantry and the locked recipe cabinet.",
+    "map_path": "A flour-dusted trail across the kitchen floor, with numbered stops at each challenge.",
+    "comic_panels": "Rectangular bordered boxes. Characters in kitchen setting. Style: expressive, cartoonish, fun.",
+    "franco_style": "Standing tall, chest puffed out, inspecting everything. Clipboard or magnifying glass. Always looks overly serious.",
+    "cecilia_style": "Dramatic woman with Spanish flair. Expressive hand gestures. Rolling R's in speech (shown with repeated ר). Looks both scheming and emotionally wounded.",
+    "chang_style": "Castle cook. Cheerful, round-faced, wearing a full chef's outfit. Surrounded by pots and ingredients."
+  },
+  "side_a": {
+    "title": "מטבח הטירה — צד א׳",
+    "numbers_covered": [],
+    "symbols_covered": [">", "<", "="],
+    "story_intro": "כראמל פותח את דלת המטבח הכבדה. ריח של מרק חם ולחם טרי. צ׳אנג, הטבח, עומד ליד הסיר הגדול. 'מישהו נכנס למטבח בלילה,' הוא אומר. 'ולקח כפיות. מי לוקח כפיות?!'",
+    "challenges": [
+      {
+        "number": 1,
+        "name": "איפה יש יותר?",
+        "type": "circle",
+        "parent_instruction": "הסתכלו על שתי הקבוצות בכל שורה. הקיפו את הקבוצה שיש בה יותר — הקבוצה הגדולה יותר!",
+        "visual_description": "3 rows, each with two groups of kitchen objects separated by a blank space. Row 1: Left group: 3 apples, Right group: 5 apples. Row 2: Left group: 4 cookies, Right group: 2 cookies. Row 3: Left group: 1 cupcake, Right group: 6 cupcakes. Objects large, clearly separated, easy to count. Each group in a bordered area.",
+        "answer": "Right (5 apples), Left (4 cookies), Right (6 cupcakes)",
+        "comic_panel": {
+          "characters": ["כראמל", "פרנקו"],
+          "dialogue": [
+            {"speaker": "פרנקו", "text": "אני מבצע ביקורת במטבח. הכל צריך להיות בסדר. חד וחלק."},
+            {"speaker": "כראמל", "text": "ביקורת? אתה בודק אם יש מספיק עוגיות?"},
+            {"speaker": "פרנקו", "text": "אני בודק שהכל שווה, מסודר, ומדויק. חד וחלק."},
+            {"speaker": "כראמל", "text": "...אז כן. עוגיות."}
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "name": "שרטוט הסימן >",
+        "type": "trace",
+        "parent_instruction": "זה הסימן 'גדול מ': >. הוא נפתח לצד הגדול! שרטטו אותו!",
+        "visual_description": "A large dotted outline of the > symbol (at least 8cm tall). Two lines meeting at a point on the right. Directional arrows showing strokes: top line goes from top-left to middle-right, bottom line goes from middle-right to bottom-left. Cramel says: 'הסימן הזה כמו פה פתוח. הוא תמיד פתוח לצד שיש בו יותר!' A small example beside: 5 > 3 with 5 apples and 3 apples. 3 practice boxes beside.",
+        "answer": "Child traces the > symbol"
+      },
+      {
+        "number": 3,
+        "name": "התנין הרעב",
+        "type": "true-false",
+        "parent_instruction": "התנין הרעב תמיד פותח את הפה לצד שיש בו יותר אוכל! הסתכלו על הציור — התנין פתח את הפה נכון? אם כן — הקיפו פרצוף שמח. אם לא — הקיפו פרצוף עצוב.",
+        "visual_description": "4 rows. Each row has two groups of food items with a cartoon alligator/crocodile mouth (the > or < symbol drawn as an alligator) between them, plus happy/sad faces on the right. Row 1: 6 strawberries [alligator faces left, mouth open to 6] 2 strawberries — CORRECT. Row 2: 3 bananas [alligator faces right, mouth open to 3] 5 bananas — WRONG (mouth should face 5). Row 3: 4 oranges [alligator faces left, mouth open to 4] 1 orange — CORRECT. Row 4: 2 grapes [alligator faces left, mouth open to 2] 7 grapes — WRONG (mouth should face 7). Alligator is cute and cartoonish with big eyes.",
+        "answer": "Happy, Sad, Happy, Sad",
+        "comic_panel": {
+          "characters": ["כראמל", "צ׳אנג"],
+          "dialogue": [
+            {"speaker": "צ׳אנג", "text": "למה יש תנין במטבח שלי?!"},
+            {"speaker": "כראמל", "text": "זה לא תנין אמיתי, צ׳אנג. זה סימן. גדול מ, קטן מ."},
+            {"speaker": "צ׳אנג", "text": "אה. אז הוא לא יאכל את המרק שלי?"},
+            {"speaker": "כראמל", "text": "הוא אוכל רק מספרים. את המרק שלך — גול יאכל."}
+          ]
+        }
+      },
+      {
+        "number": 4,
+        "name": "שרטוט הסימן <",
+        "type": "trace",
+        "parent_instruction": "עכשיו הסימן 'קטן מ': <. הוא נפתח לצד הגדול — כמו >! שרטטו!",
+        "visual_description": "A large dotted outline of the < symbol (at least 8cm tall). Two lines meeting at a point on the left. Directional arrows. Cramel says: 'שימו לב! < ו-> הם אותו סימן, רק הפוך. תמיד פתוחים לצד הגדול!' A small example beside: 2 < 5 with 2 cookies and 5 cookies. 3 practice boxes beside.",
+        "answer": "Child traces the < symbol"
+      },
+      {
+        "number": 5,
+        "name": "מי קטן יותר?",
+        "type": "circle",
+        "parent_instruction": "הפעם הקיפו את הקבוצה שיש בה פחות — הקבוצה הקטנה יותר!",
+        "visual_description": "3 rows, each with two groups of kitchen objects. Row 1: Left: 5 spoons, Right: 2 spoons. Row 2: Left: 1 pot, Right: 4 pots. Row 3: Left: 3 cups, Right: 3 cups (EQUAL — trick question, neither is smaller!). A note for the parent near Row 3: 'מה קורה כשהם שווים? אי אפשר לבחור!' Objects large and clear.",
+        "answer": "Right (2 spoons), Left (1 pot), Neither — they are equal (3=3)",
+        "comic_panel": {
+          "characters": ["כראמל"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "רגע — מה אם שתי הקבוצות שוות? אז אף אחד לא גדול יותר ואף אחד לא קטן יותר. יש לזה שם — שווה!"}
+          ]
+        }
+      },
+      {
+        "number": 6,
+        "name": "שרטוט הסימן =",
+        "type": "trace",
+        "parent_instruction": "הסימן 'שווה ל': =. שני קווים ישרים ומקבילים. שרטטו!",
+        "visual_description": "A large dotted outline of the = symbol (at least 8cm tall). Two parallel horizontal lines. Directional arrows: both lines go from left to right. Cramel says: 'שווה! שני קווים. אף אחד לא גדול יותר. אף אחד לא קטן יותר. שלום ושוויון.' A small example beside: 4 = 4 with 4 cherries on each side. 3 practice boxes beside.",
+        "answer": "Child traces the = symbol"
+      },
+      {
+        "number": 7,
+        "name": "שימו את הסימן הנכון",
+        "type": "circle",
+        "parent_instruction": "בכל שורה יש שתי קבוצות. באמצע יש שלושה סימנים: >, <, =. הקיפו את הסימן הנכון!",
+        "visual_description": "4 rows. Each row: left group of objects, then three symbols in circles (>, <, =) in the middle, then right group. Row 1: 5 rolling pins vs. 2 rolling pins. Row 2: 3 eggs vs. 3 eggs. Row 3: 1 carrot vs. 4 carrots. Row 4: 6 cherries vs. 6 cherries. Objects clearly drawn and countable. The three symbol options are large, bold, in separate bordered circles.",
+        "answer": ">, =, <, ="
+      },
+      {
+        "number": 8,
+        "name": "המאזניים של צ׳אנג",
+        "type": "count-write",
+        "parent_instruction": "צ׳אנג שם דברים על המאזניים! ספרו כמה יש בכל צד, כתבו את המספרים — ואז כתבו את הסימן הנכון באמצע: >, < או =.",
+        "visual_description": "3 balance scale illustrations. Scale 1: Left pan has 4 tomatoes, right pan has 2 tomatoes — left side is lower (heavier). Scale 2: Left pan has 3 onions, right pan has 3 onions — perfectly balanced. Scale 3: Left pan has 1 pepper, right pan has 5 peppers — right side is lower (heavier). Each scale has an empty square on the left, a blank circle in the middle (for >, < or =), and an empty square on the right. Scales are large with clear items. A small note: 'אם המאזניים ישרות — הצדדים שווים!'",
+        "answer": "4 > 2, 3 = 3, 1 < 5",
+        "comic_panel": {
+          "characters": ["כראמל", "פרנקו"],
+          "dialogue": [
+            {"speaker": "פרנקו", "text": "בדקתי את המאזניים. מכוילות. חד וחלק."},
+            {"speaker": "כראמל", "text": "אתה יודע לכייל מאזניים?"},
+            {"speaker": "פרנקו", "text": "לא. אבל אמרתי את זה בביטחון. חד וחלק."},
+            {"speaker": "כראמל", "text": "כנראה שזה מספיק."}
+          ]
+        }
+      },
+      {
+        "number": 9,
+        "name": "צבעו את הקבוצה הגדולה",
+        "type": "color",
+        "parent_instruction": "בכל שורה יש שתי קבוצות. צבעו רק את הקבוצה הגדולה יותר! אם הן שוות — צבעו את שתיהן!",
+        "visual_description": "3 rows of outlined kitchen objects in pairs. Row 1: Left: 2 outlined cups, Right: 5 outlined cups. Row 2: Left: 4 outlined plates, Right: 4 outlined plates (equal — color both). Row 3: Left: 6 outlined forks, Right: 3 outlined forks. Objects are large outlines ready for coloring. A small legend: 'שוות? צבעו את שתי הקבוצות!'",
+        "answer": "Color right (5 cups), Color both (4=4 plates), Color left (6 forks)"
+      },
+      {
+        "number": 10,
+        "name": "חברו את המתאים",
+        "type": "connect",
+        "parent_instruction": "חברו כל זוג מספרים לסימן הנכון! משכו קו.",
+        "visual_description": "Left column: 4 pairs of numbers in bordered boxes — '5 __ 3', '2 __ 2', '1 __ 4', '6 __ 3'. Right column (scrambled): the symbols >, <, =, > in large bold circles. Faint guide lines between columns. Numbers are large and bold.",
+        "answer": "5__3 -> >, 2__2 -> =, 1__4 -> <, 6__3 -> >"
+      },
+      {
+        "number": 11,
+        "name": "נכון או לא?",
+        "type": "true-false",
+        "parent_instruction": "אני אגיד משפט. הסתכלו על הציור. אם המשפט נכון — הקיפו פרצוף שמח. אם לא — פרצוף עצוב.",
+        "visual_description": "Three rows. Row 1: 6 cookies on left, > symbol, 2 cookies on right. Happy/sad faces. Row 2: 3 apples on left, = symbol, 5 apples on right. Happy/sad faces. Row 3: 1 banana on left, < symbol, 4 bananas on right. Happy/sad faces. Objects and symbols large and clear.",
+        "statements": [
+          {"text": "6 עוגיות גדול מ-2 עוגיות", "answer": true},
+          {"text": "3 תפוחים שווה ל-5 תפוחים", "answer": false},
+          {"text": "בננה אחת קטנה מ-4 בננות", "answer": true}
+        ],
+        "answer": "TRUE, FALSE, TRUE",
+        "comic_panel": {
+          "characters": ["כראמל", "גול"],
+          "dialogue": [
+            {"speaker": "גול", "text": "כראמל, שאלה: אם לי יש 3 עוגיות ולפרנקו יש 1 — מי יותר גדול?"},
+            {"speaker": "כראמל", "text": "אתה, גול. 3 גדול מ-1."},
+            {"speaker": "גול", "text": "ידעתי! אז מגיע לי לאכול גם את שלו, כי אני יותר גדול."},
+            {"speaker": "כראמל", "text": "...זה לא איך שזה עובד."}
+          ]
+        }
+      },
+      {
+        "number": 12,
+        "name": "ציירו כדי להשוות",
+        "type": "draw",
+        "parent_instruction": "בכל שורה יש קבוצה אחת מצוירת וסימן. ציירו בקבוצה השנייה כדי שהסימן יהיה נכון!",
+        "visual_description": "3 rows. Row 1: 3 drawn stars on left, > symbol in middle, empty box on right — child must draw FEWER than 3 (e.g., 1 or 2). Row 2: 2 drawn hearts on left, = symbol in middle, empty box on right — child must draw exactly 2. Row 3: 1 drawn circle on left, < symbol in middle, empty box on right — child must draw MORE than 1 (e.g., 3, 4, 5). Boxes are large and roomy. A note: 'ציירו מה שבא לכם — כוכבים, לבבות, עיגולים!'",
+        "answer": "Right box has fewer than 3, exactly 2, more than 1 (respectively)"
+      }
+    ]
+  },
+  "side_b": {
+    "title": "מטבח הטירה — צד ב׳",
+    "numbers_covered": [],
+    "symbols_covered": [">", "<", "="],
+    "story_intro": "החוקר/ת נכנס/ת לחלק הפנימי של המטבח. כאן יש מזווה גדולה, צנצנות, ומדפים גבוהים. פרנקו עומד ליד ארון עם שרשרת. 'הארון הזה נעול,' הוא אומר. 'חד וחלק.'",
+    "challenges": [
+      {
+        "number": 13,
+        "name": "מי אכל יותר?",
+        "type": "count-write",
+        "parent_instruction": "כל דמות אכלה עוגיות! ספרו כמה כל אחד אכל. כתבו את המספר ואז הקיפו את מי שאכל יותר.",
+        "visual_description": "3 character panels side by side. Panel 1: Gol with 7 cookie crumbs on his plate. Panel 2: Franco with 3 cookie crumbs on his plate. Panel 3: Cramel with 5 cookie crumbs on his plate. Below each: empty square for writing the number. Below all three: instruction to circle the character who ate the most. Crumbs are large and clearly countable.",
+        "answer": "7, 3, 5 — Circle Gol (7 is greatest)",
+        "comic_panel": {
+          "characters": ["כראמל", "גול"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "גול, אתה אכלת 7 עוגיות?!"},
+            {"speaker": "גול", "text": "7? לא. אכלתי 8. אחת נפלה על הרצפה. אז היא לא נספרת."},
+            {"speaker": "כראמל", "text": "היא כן נספרת."},
+            {"speaker": "גול", "text": "לא אם אכלתי אותה מהרצפה. אז היא עוגיית רצפה. קטגוריה אחרת."}
+          ]
+        }
+      },
+      {
+        "number": 14,
+        "name": "שרטוט > שוב",
+        "type": "trace",
+        "parent_instruction": "פרנקו כתב את הסימן > על הלוח של המטבח. עקבו אחריו!",
+        "visual_description": "A large dotted outline of the > symbol (at least 8cm tall). Kitchen chalkboard texture in background. Franco stands beside it looking proud and official. Cramel says: 'פרנקו אומר שהסימן הזה חד וחלק. כמוהו. אי אפשר להתווכח.' 3 practice boxes beside.",
+        "answer": "Child traces the > symbol"
+      },
+      {
+        "number": 15,
+        "name": "מלאו את הסימן",
+        "type": "count-write",
+        "parent_instruction": "ספרו את החפצים בכל צד. כתבו את המספרים בריבועים. אחר כך — כתבו את הסימן הנכון באמצע: >, < או =.",
+        "visual_description": "4 rows. Each row: group of kitchen items on left, empty square, blank circle for symbol, empty square, group on right. Row 1: 4 spoons vs. 7 spoons. Row 2: 5 plates vs. 5 plates. Row 3: 8 cherries vs. 3 cherries. Row 4: 2 cups vs. 6 cups. Objects clearly drawn. The blank circles in the middle are large enough for a child to write >, <, or =.",
+        "answer": "4 < 7, 5 = 5, 8 > 3, 2 < 6"
+      },
+      {
+        "number": 16,
+        "name": "שרטוט < שוב",
+        "type": "trace",
+        "parent_instruction": "צ׳אנג כתב את הסימן < ליד רשימת הרכיבים. עקבו אחריו!",
+        "visual_description": "A large dotted outline of the < symbol (at least 8cm tall). Kitchen recipe board texture in background with handwritten recipe text. Chang stands beside it holding a wooden spoon, pointing at the symbol proudly. Cramel says: 'צ׳אנג כותב הכל על הלוח — מתכונים, סימנים, תזכורות לגול שלא לאכול הכל. כמובן.' 3 practice boxes beside.",
+        "answer": "Child traces the < symbol"
+      },
+      {
+        "number": 17,
+        "name": "מצאו את הטעויות",
+        "type": "find",
+        "parent_instruction": "גברת בלום כתבה סימנים על הצנצנות במטבח — אבל היא טעתה בכוונה! מצאו את הצנצנות שהסימן בהן לא נכון והקיפו אותן.",
+        "visual_description": "6 glass jars on a shelf, each with two groups of items inside and a comparison symbol between them. Jar 1: 5 candies > 2 candies (CORRECT). Jar 2: 3 nuts = 6 nuts (WRONG). Jar 3: 4 beans < 4 beans (WRONG — should be =). Jar 4: 1 olive < 3 olives (CORRECT). Jar 5: 7 raisins < 2 raisins (WRONG). Jar 6: 5 lentils = 5 lentils (CORRECT). Jars are large, items clearly visible inside.",
+        "answer": "Circle jars 2, 3, 5 (incorrect symbols)",
+        "comic_panel": {
+          "characters": ["כראמל", "גברת בלום"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "גברת בלום, למה שינית את הסימנים על הצנצנות?"},
+            {"speaker": "גברת בלום", "text": "מה זה השטויות האלה?! אני לא שיניתי כלום! אולי הסימנים פשוט... טעו."},
+            {"speaker": "כראמל", "text": "סימנים לא טועים לבד."},
+            {"speaker": "גברת בלום", "text": "במטבח שלי — הכל אפשרי."}
+          ]
+        }
+      },
+      {
+        "number": 18,
+        "name": "שרטוט = שוב",
+        "type": "trace",
+        "parent_instruction": "צ׳אנג כתב את הסימן = על הלוח ליד המתכונים. עקבו אחריו!",
+        "visual_description": "A large dotted outline of the = symbol (at least 8cm tall). Recipe board texture in background with faded recipe text. Chang stands nearby with a wooden spoon. Cramel says: 'שווה! כמו שני צדדים של מטבח מסודר. צ׳אנג אוהב סדר. גול — פחות.' 3 practice boxes beside.",
+        "answer": "Child traces the = symbol"
+      },
+      {
+        "number": 19,
+        "name": "סדרו את הצלחות",
+        "type": "sequence",
+        "parent_instruction": "על כל צלחת יש כמות שונה של עוגיות. סדרו את הצלחות מהקטנה לגדולה — כתבו את המספרים בסדר עולה.",
+        "visual_description": "5 plates scattered (not in order) on a table. Plate A: 5 cookies. Plate B: 1 cookie. Plate C: 3 cookies. Plate D: 7 cookies. Plate E: 4 cookies. Below: 5 empty boxes in a row with arrows between them going left to right, labeled 'מהקטנה לגדולה'. Cookies are large and countable.",
+        "answer": "1, 3, 4, 5, 7",
+        "comic_panel": {
+          "characters": ["כראמל", "פרנקו"],
+          "dialogue": [
+            {"speaker": "פרנקו", "text": "בדקתי את ארון המתכונים. נעול בשרשרת. חד וחלק."},
+            {"speaker": "כראמל", "text": "מי נעל אותו?"},
+            {"speaker": "פרנקו", "text": "לא יודע. אבל שהוא נעול — זה ודאי. חד וחלק."},
+            {"speaker": "כראמל", "text": "פרנקו, אתה יודע משהו מלבד מה שאתה רואה?"},
+            {"speaker": "פרנקו", "text": "אני רואה הכל. חד וחלק."}
+          ]
+        }
+      },
+      {
+        "number": 20,
+        "name": "נכון או לא? סימנים",
+        "type": "true-false",
+        "parent_instruction": "אני אגיד משפט. הסתכלו על הציור. נכון — פרצוף שמח. לא נכון — פרצוף עצוב.",
+        "visual_description": "Four rows. Row 1: 3 pots on left, > symbol, 1 pot on right. Happy/sad faces. Row 2: 5 plates on left, = symbol, 5 plates on right. Happy/sad faces. Row 3: 4 bowls on left, > symbol, 8 bowls on right. Happy/sad faces. Row 4: 2 cups on left, < symbol, 2 cups on right. Happy/sad faces.",
+        "statements": [
+          {"text": "3 סירים גדול מ-1 סיר", "answer": true},
+          {"text": "5 צלחות שווה ל-5 צלחות", "answer": true},
+          {"text": "4 קערות גדול מ-8 קערות", "answer": false},
+          {"text": "2 כוסות קטן מ-2 כוסות", "answer": false}
+        ],
+        "answer": "TRUE, TRUE, FALSE, FALSE"
+      },
+      {
+        "number": 21,
+        "name": "צבעו את הצד הגדול",
+        "type": "color",
+        "parent_instruction": "בכל שורה יש שתי קבוצות של כוכבים. צבעו רק את הקבוצה הגדולה יותר! אם שתי הקבוצות שוות — צבעו את שתיהן!",
+        "visual_description": "3 rows, each with two groups of outlined stars separated by a blank circle (for the symbol). Row 1: Left: 5 outlined stars, Right: 2 outlined stars. Color the left group (5>2). Write > in circle. Row 2: Left: 3 outlined stars, Right: 3 outlined stars. Color both groups (3=3). Write = in circle. Row 3: Left: 1 outlined star, Right: 4 outlined stars. Color the right group (1<4). Write < in circle. Stars are large. A small legend: 'צבעו את הצד הגדול. שווים? צבעו שניהם!'",
+        "answer": "Color left (5>2), Color both (3=3), Color right (1<4). Symbols: >, =, <"
+      },
+      {
+        "number": 22,
+        "name": "מי גדול יותר?",
+        "type": "connect",
+        "parent_instruction": "חברו כל זוג קבוצות לסימן הנכון: >, <, או =.",
+        "visual_description": "Left column: 4 rows of paired food illustrations. Pair 1: 6 grapes vs. 2 grapes. Pair 2: 4 carrots vs. 4 carrots. Pair 3: 1 tomato vs. 5 tomatoes. Pair 4: 3 peppers vs. 3 peppers. Right column: symbols >, <, = (with = appearing twice since two pairs are equal). Faint guide lines.",
+        "answer": "6 vs 2 -> >, 4 vs 4 -> =, 1 vs 5 -> <, 3 vs 3 -> ="
+      },
+      {
+        "number": 23,
+        "name": "מצאו את הסימנים",
+        "type": "find",
+        "parent_instruction": "הסימנים >, < ו-= מתחבאים במטבח! מצאו את כולם והקיפו!",
+        "visual_description": "A large detailed kitchen scene illustration. Hidden symbols throughout: > scratched into a wooden cutting board, < formed by two crossed spoons, = on the side of a recipe book, > in the pattern of a curtain fold, < formed by two leaning knives, = drawn in flour on the counter. Total: 6 hidden symbols (2 of each type). Scene includes countertops, hanging pots, a stove, jars, and kitchen tools. Symbols are visible but integrated into the scene.",
+        "answer": "6 hidden symbols (2x >, 2x <, 2x =) throughout the kitchen scene"
+      }
+    ],
+    "real_life_action": {
+      "title": "משימת ההשוואה של כראמל",
+      "parent_instruction": "כראמל אומר: הגיע הזמן למשימת השוואה אמיתית! ההורה מכין שתי קבוצות של חפצים קטנים (כפתורים, לגו, מטבעות, סוכריות — מה שיש). המשחק: ההורה מניח שתי קבוצות על השולחן, והחוקר/ת צריך/ה להגיד מי גדול יותר, מי קטן יותר — או שווה! אחרי שהחוקר/ת ענה/תה — ההורה מערבב ועושה קבוצות חדשות. 5 סיבובים — ואז מחליפים! הילד/ה מכין/ה קבוצות וההורה עונה.",
+      "child_task": "משווים שתי קבוצות של חפצים ואומרים: גדול מ, קטן מ, או שווה! 5 סיבובים ואז מחליפים.",
+      "parent_reward_note": "להורה: כשהחוקר/ת יסיים/תסיים את 5 הסיבובים — הגיע הזמן לפרס! הם הרוויחו אותו.",
+      "math_connection": "Reinforces comparison through hands-on grouping and counting with real objects. Switching roles builds deeper understanding — creating comparisons is harder than solving them."
+    },
+    "code_cracking_finale": {
+      "mechanism": "מנעול שרשרת על ארון המתכונים הסודי של צ׳אנג",
+      "visual_description": "A large wooden recipe cabinet against the kitchen wall, wrapped with an old iron chain and a combination lock. The cabinet has ornate carvings of spoons and forks. Steam from a nearby pot drifts past. Cramel stands on a stool trying to peek inside.",
+      "comic_panel_pre_a": {
+        "character": "גברת בלום",
+        "visual_description": "Gveret Bloom visible through the kitchen's serving window, looking in from the corridor. Her lantern light reflects off the pots. Stern, watchful expression.",
+        "speech_bubble": "מה זה השטויות האלה?! ילדים במטבח? מי נתן רשות?!"
+      },
+      "comic_panel_pre_b": {
+        "character": "כראמל",
+        "visual_description": "Cramel with one paw on the chain lock, looking back at the child with a mischievous grin.",
+        "speech_bubble": "היא שוב פה. שמתם לב שהיא תמיד מופיעה כשאנחנו קרובים למשהו חשוב? בואו נפתח את הארון — מהר!"
+      },
+      "parent_intro": "כראמל לוחש: ארון המתכונים של צ׳אנג נעול בשרשרת! מי נעל אותו? ולמה? ארבע חידות, ארבע ספרות — ונגלה מה בפנים!",
+      "steps": [
+        {
+          "number": 1,
+          "parent_instruction": "שתי קבוצות של פירות. איזו קבוצה גדולה יותר? ספרו את הפירות בקבוצה הגדולה.",
+          "visual_description": "Two clearly separated groups of fruit on the kitchen counter. Left group: 4 red apples, large and countable. Right group: 2 oranges, large and countable. Left group is visibly larger (more items). A dotted border around each group. The child must identify the bigger group (left, 4 > 2) and count those items. Answer: 4.",
+          "answer": 4
+        },
+        {
+          "number": 2,
+          "parent_instruction": "שלוש שורות של כפות. איזו שורה הכי קטנה? ספרו את הכפות בשורה הקטנה ביותר.",
+          "visual_description": "Three horizontal rows of spoons on a kitchen shelf. Row A: 5 spoons. Row B: 2 spoons. Row C: 8 spoons. Each row clearly labeled A, B, C. Row B is visibly the shortest. The child must find the smallest row (B, 2 < 5 < 8) and count those spoons. Answer: 2.",
+          "answer": 2
+        },
+        {
+          "number": 3,
+          "parent_instruction": "שתי מגשים של עוגיות. איזה מגש גדול יותר? ספרו את העוגיות על המגש הגדול.",
+          "visual_description": "Two trays side by side on the kitchen table. Left tray: 6 cookies arranged in two rows of 3, clearly countable. Right tray: 3 cookies. Left tray is visibly more loaded. The child must identify the bigger tray (left, 6 > 3) and count those cookies. Answer: 6.",
+          "answer": 6
+        },
+        {
+          "number": 4,
+          "parent_instruction": "שלוש קערות עם ירקות. איזו קערה הכי קטנה? ספרו את הירקות בקערה הקטנה ביותר.",
+          "visual_description": "Three bowls on the kitchen counter. Bowl A: 7 carrots. Bowl B: 3 onions. Bowl C: 5 tomatoes. Each bowl labeled A, B, C. Bowl B is visibly the least full. The child must find the smallest bowl (B, 3 < 5 < 7) and count those vegetables. Answer: 3.",
+          "answer": 3
+        }
+      ],
+      "unlock_code": "4263",
+      "code_display": "הקוד הסודי שלך הוא: _ _ _ _",
+      "cramel_closing_dialogue": "פצחתם את מנעול הארון! ידעתי שתצליחו. המתכון הסודי של צ׳אנג בטוח עכשיו. קדימה — הכניסו את הקוד ובואו אלי. אני מחכה בפנים.",
+      "qr_instruction": "סרקו את הברקוד — או היכנסו ל: CramelAcademy.co.il",
+      "enter_code_instruction": "הכניסו את הקוד",
+      "mystery_clue": "רגע... כראמל מסתכל על הרצפה. 'נמצאה כפית מוכתמת בפינה...' מי השתמש בכפית הזאת? ולמה היא מוכתמת בצבע סגול?"
+    }
+  }
+}

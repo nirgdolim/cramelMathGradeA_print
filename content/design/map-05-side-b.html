@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=0.25">
+<title>מפה 5 — צד ב׳ — חדר האוצרות</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { overflow: auto; background: #2a2a2a; }
+
+  body {
+    width: 4961px;
+    height: 3508px;
+    overflow: visible;
+    position: relative;
+    margin: 40px auto;
+    background-color: #FFF8E7;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    direction: rtl;
+    font-family: 'Rubik', 'Secular One', Arial, sans-serif;
+  }
+
+  .designer-notes {
+    background: #E8F4FD;
+    border: 3px solid #2980B9;
+    padding: 40px;
+    font-family: Arial, sans-serif;
+    direction: rtl;
+  }
+  .designer-notes h1 { color: #2980B9; font-size: 36px; margin-bottom: 20px; }
+  .designer-notes h2 { color: #2980B9; font-size: 28px; margin: 20px 0 10px; }
+  .designer-notes ul { margin-right: 30px; font-size: 22px; line-height: 1.8; }
+  .designer-notes p { font-size: 22px; line-height: 1.6; }
+  .color-swatch { display: inline-block; width: 40px; height: 40px; border-radius: 8px; border: 2px solid #333; vertical-align: middle; margin-left: 10px; }
+
+  .map-body { padding: 40px 60px; position: relative; }
+
+  .top-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 220px;
+    padding: 0 40px;
+    border-bottom: 4px solid #DAA520;
+    margin-bottom: 30px;
+  }
+
+  .placeholder {
+    border: 3px dashed #999;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: #555;
+    font-size: 24px;
+    font-family: Arial;
+    min-height: 200px;
+  }
+
+  .challenges-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-right: 160px;
+  }
+
+  .challenge {
+    border: 3px solid #6A0DAD;
+    border-radius: 12px;
+    background: white;
+    padding: 30px;
+    position: relative;
+  }
+
+  .challenge-number {
+    position: absolute;
+    top: -25px; right: 30px;
+    background: #6A0DAD;
+    color: white;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; font-weight: 900;
+  }
+
+  .challenge h3 {
+    color: #6A0DAD;
+    font-size: 36px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+    font-family: 'Secular One', sans-serif;
+  }
+
+  .parent-instruction {
+    background: #FFF8E1;
+    border-right: 5px solid #DAA520;
+    padding: 15px 20px;
+    font-size: 28px;
+    color: #1B1B1B;
+    margin-bottom: 15px;
+    line-height: 1.5;
+  }
+
+  .response-area {
+    border: 2px dashed #999;
+    background: #FAFAFA;
+    min-height: 150px;
+    margin-top: 20px;
+    border-radius: 8px;
+  }
+
+  .trace-number {
+    font-size: 300px;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 4px #CCCCCC;
+    line-height: 1;
+    display: inline-block;
+  }
+
+  .trace-note { color: #888; font-size: 22px; margin-top: 10px; }
+
+  .cramel-commentary {
+    background: #FFF3E0;
+    border: 2px solid #DAA520;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 26px;
+    margin-top: 10px;
+  }
+
+  .practice-boxes { display: flex; gap: 20px; margin-top: 20px; }
+
+  .practice-box {
+    width: 470px; height: 470px;
+    border: 2px dashed #ccc;
+    background: #fafafa;
+    border-radius: 8px;
+  }
+
+  .comic-panel {
+    border: 4px solid #6A0DAD;
+    border-radius: 8px;
+    background: #FFF8F0;
+    padding: 25px;
+    margin: 15px 0;
+    grid-column: 1 / -1;
+  }
+
+  .comic-header { font-size: 22px; color: #888; margin-bottom: 15px; }
+
+  .dialogue-line {
+    display: flex;
+    align-items: flex-start;
+    margin: 10px 0;
+    gap: 15px;
+  }
+
+  .speaker-name {
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .speech-bubble {
+    background: white;
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 26px;
+    flex: 1;
+    line-height: 1.4;
+  }
+
+  .speaker-cramel { background: #F5891E; }
+  .speaker-bloom  { background: #1B3A6B; }
+  .speaker-vish   { background: #27AE60; }
+  .speaker-vigo   { background: #2C2C2C; }
+  .speaker-robbie { background: #E74C3C; }
+
+  .bubble-cramel { border-color: #F5891E; }
+  .bubble-bloom  { border-color: #1B3A6B; }
+  .bubble-vish   { border-color: #27AE60; }
+  .bubble-vigo   { border-color: #2C2C2C; }
+  .bubble-robbie { border-color: #E74C3C; }
+
+  .adventure-path {
+    position: absolute;
+    left: 100px;
+    top: 0; bottom: 0;
+    border-left: 6px dashed #DAA520;
+  }
+
+  .path-stop {
+    position: absolute;
+    left: 75px;
+    width: 50px; height: 50px;
+    background: #6A0DAD;
+    border-radius: 50%;
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: bold;
+  }
+
+  /* ===== REAL-LIFE ACTION ===== */
+  .real-life-action {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #FFF8E7 0%, #FFF3CD 100%);
+    border: 4px solid #DAA520;
+    border-radius: 16px;
+    padding: 40px;
+    margin: 20px 0;
+  }
+
+  .real-life-action h3 {
+    color: #8B0000;
+    font-size: 40px;
+    margin-bottom: 20px;
+    font-family: 'Secular One', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .real-life-action .steps {
+    font-size: 28px;
+    line-height: 1.9;
+    color: #1B1B1B;
+  }
+
+  .parent-reward-note {
+    background: white;
+    border: 2px solid #DAA520;
+    border-radius: 12px;
+    padding: 20px 25px;
+    margin-top: 20px;
+    font-size: 26px;
+    color: #1B1B1B;
+    line-height: 1.6;
+  }
+
+  /* ===== FINALE ===== */
+  .finale-section {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #2C1A0A 0%, #1B0D05 100%);
+    border: 5px solid #DAA520;
+    border-radius: 20px;
+    padding: 50px;
+    margin-top: 30px;
+    color: #FFF8E7;
+  }
+
+  .finale-section h2 {
+    font-size: 60px;
+    color: #FFD700;
+    font-family: 'Secular One', sans-serif;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .finale-section h3 {
+    font-size: 36px;
+    color: #DAA520;
+    font-family: 'Secular One', sans-serif;
+    margin-bottom: 20px;
+  }
+
+  .finale-section .mechanism-visual {
+    background: rgba(218,165,32,0.15);
+    border: 3px solid #DAA520;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 30px;
+    font-size: 26px;
+    color: #FFF8E7;
+    line-height: 1.7;
+  }
+
+  .finale-pre-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .pre-panel {
+    border: 3px solid #DAA520;
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 26px;
+    color: #FFF8E7;
+    line-height: 1.5;
+  }
+
+  .pre-panel .speaker {
+    color: #FFD700;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .finale-intro {
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 25px;
+    font-size: 26px;
+    color: #FFF8E7;
+    line-height: 1.7;
+    margin-bottom: 30px;
+  }
+
+  .finale-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 30px;
+  }
+
+  .finale-step {
+    background: rgba(255,255,255,0.1);
+    border: 2px solid #DAA520;
+    border-radius: 12px;
+    padding: 25px;
+  }
+
+  .finale-step .step-number {
+    width: 80px; height: 80px;
+    background: #DAA520;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; font-weight: 900;
+    color: #1B1B1B;
+    margin-bottom: 15px;
+  }
+
+  .finale-step p {
+    font-size: 26px;
+    color: #FFF8E7;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .finale-step .step-visual {
+    background: rgba(255,255,255,0.08);
+    border: 2px dashed #DAA520;
+    border-radius: 8px;
+    padding: 20px;
+    font-size: 22px;
+    color: #DAA520;
+    min-height: 120px;
+    line-height: 1.6;
+  }
+
+  .code-box {
+    background: #1B0D05;
+    border: 5px solid #FFD700;
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    margin: 30px 0;
+  }
+
+  .code-label {
+    font-size: 36px;
+    color: #FFD700;
+    margin-bottom: 20px;
+    font-family: 'Secular One', sans-serif;
+  }
+
+  .code-digits {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .code-digit {
+    width: 150px; height: 200px;
+    border: 4px solid #FFD700;
+    border-radius: 12px;
+    background: rgba(218,165,32,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 100px;
+    color: rgba(255,215,0,0.3);
+  }
+
+  .cramel-closing {
+    background: rgba(245,137,30,0.15);
+    border: 3px solid #F5891E;
+    border-radius: 12px;
+    padding: 25px;
+    font-size: 28px;
+    color: #FFF8E7;
+    line-height: 1.7;
+    margin: 20px 0;
+  }
+
+  .qr-section {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px 0;
+  }
+
+  .qr-placeholder {
+    width: 200px; height: 200px;
+    border: 3px solid #DAA520;
+    background: rgba(218,165,32,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    color: #DAA520;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .enter-code-button {
+    background: #DAA520;
+    color: #1B0D05;
+    font-size: 40px;
+    font-weight: 900;
+    padding: 20px 50px;
+    border-radius: 50px;
+    text-align: center;
+    margin: 20px auto;
+    width: fit-content;
+    font-family: 'Secular One', sans-serif;
+  }
+
+  .mystery-clue {
+    background: rgba(255,255,255,0.06);
+    border: 2px dashed #DAA520;
+    border-radius: 12px;
+    padding: 25px;
+    font-size: 26px;
+    color: #DAA520;
+    line-height: 1.7;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<!-- DESIGNER NOTES -->
+<div class="designer-notes">
+  <h1>הנחיות למעצב — צד ב׳ — אנא קרא לפני התחלה</h1>
+  <p style="color: red; font-weight: bold;">חלק זה לא מופיע במפה המודפסת — למעצב בלבד</p>
+
+  <h2>צד ב׳ — החלק הפנימי של חדר האוצרות</h2>
+  <p>החלק הפנימי חשוך יותר, מסתורי. ציור עתיק על הקיר מסתיר ארון. ויגו יד הברזל נוכח כצל.</p>
+
+  <h2>דמויות ייחודיות לצד ב׳</h2>
+  <ul>
+    <li>ויגו יד הברזל — צל בלבד, יד ברזל נראית בפתח. לא מפחיד מדי — "סכנה מסתורית" ולא "כלב בעל חלומות רעים"</li>
+    <li>גברת בלום — מופיעה בפאנלים לפני הפינאלה, כועסת על פתיחת הציור</li>
+    <li>רובי — מופיע בפאנל ch20 כדמות שצריך להחליט אם צדקה</li>
+    <li>ויש — מעמיק את ההסבר על זוגי/אי-זוגי</li>
+  </ul>
+
+  <h2>הארון הנסתר</h2>
+  <p>ציור עתיק בתוך מסגרת זהב על הקיר — פתוח הצידה ומגלה ארון עץ כהה עם 4 חוגות אבני חן. עליו חרותות אות ראשי שם "A.J." (ארתור ג'רום). זוהר קסום מבפנים.</p>
+
+  <h2>לוגואים ואיורי דמויות</h2>
+  <p style="color:red; font-weight:bold;">כל הלוגואים ואיורי הדמויות מסופקים ע״י בעל המוצר (ניר). השתמש בקופסאות placeholder.</p>
+</div>
+
+<!-- MAP CONTENT -->
+<div class="map-body">
+
+  <!-- ADVENTURE PATH -->
+  <div class="adventure-path">
+    <div class="path-stop" style="top: 80px;">13</div>
+    <div class="path-stop" style="top: 260px;">14</div>
+    <div class="path-stop" style="top: 440px;">15</div>
+    <div class="path-stop" style="top: 620px;">16</div>
+    <div class="path-stop" style="top: 800px;">17</div>
+    <div class="path-stop" style="top: 980px;">18</div>
+    <div class="path-stop" style="top: 1160px;">19</div>
+    <div class="path-stop" style="top: 1340px;">20</div>
+    <div class="path-stop" style="top: 1520px;">21</div>
+    <div class="path-stop" style="top: 1700px;">22</div>
+    <div class="path-stop" style="top: 1880px;">23</div>
+  </div>
+
+  <!-- TOP STRIP -->
+  <div class="top-strip">
+    <div class="placeholder" style="width: 350px; height: 180px; min-height: auto;">
+      לוגו כראמל — טקסט עברי כתום מודגש | מסופק על ידי בעל המוצר
+    </div>
+    <div style="text-align: center; flex: 1;">
+      <h1 style="font-family: 'Secular One', sans-serif; font-size: 72px; color: #6A0DAD; margin-bottom: 8px;">
+        מפה 5 — חדר האוצרות
+      </h1>
+      <h2 style="font-family: 'Rubik', sans-serif; font-size: 36px; color: #8B0000;">
+        מספרים זוגיים ואי-זוגיים · צד ב׳
+      </h2>
+    </div>
+    <div class="placeholder" style="width: 350px; height: 180px; min-height: auto;">
+      לוגו CRAMEL ACADEMY — צהוב/כחול/קשת | מסופק על ידי בעל המוצר
+    </div>
+  </div>
+
+  <!-- STORY INTRO -->
+  <div style="background: rgba(255,255,255,0.5); border: 2px solid #8B0000; border-radius: 12px; padding: 25px; margin-bottom: 20px; font-size: 26px; line-height: 1.7; color: #1B1B1B;">
+    החוקר/ת נכנס/ת לחלק הפנימי של חדר האוצרות. כאן חשוך יותר, ויש לוחש: "רגע. מישהו היה כאן לפני כולם." על הקיר — ציור ישן בתוך מסגרת זהב. ויש מסתכל מקרוב. "יש משהו מאחורי הציור."
+  </div>
+
+  <!-- CHALLENGES 13–23 -->
+  <div class="challenges-grid">
+
+    <!-- CHALLENGE 13: מיין את המטבעות (color) -->
+    <div class="challenge">
+      <div class="challenge-number">13</div>
+      <h3>מיין את המטבעות</h3>
+      <p class="parent-instruction">על השולחן יש מטבעות עם מספרים. צבעו את המטבעות הזוגיות בצבע זהב ואת האי-זוגיות בצבע כסף!</p>
+      <div class="placeholder" style="min-height: 320px;">
+        10 מטבעות גדולות פזורות על בד קטיפה. כל מטבע עם מספר: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10.<br>
+        מתחת לכל מטבע: ציור קטן של מטבעות בזוגות (או זוגות + 1 לבד).<br>
+        מקרא בראש: "זוגי = צבע זהב | אי-זוגי = צבע כסף"<br>
+        תשובות: זהב: 2, 4, 6, 8, 10. כסף: 1, 3, 5, 7, 9.
+      </div>
+    </div>
+
+    <!-- CHALLENGE 14: שרטוט המספר 10 (trace) -->
+    <div class="challenge">
+      <div class="challenge-number">14</div>
+      <h3>שרטוט המספר 10</h3>
+      <p class="parent-instruction">10 — חמישה זוגות! המספר הזוגי הגדול ביותר שלנו. ויש חרט אותו על ארון התצוגה. עקבו!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <span style="font-size: 300px; font-weight: 900; color: #333; line-height: 1;">1</span>
+          <span class="trace-number">0</span>
+          <div class="trace-note">הסבר: ה-1 כבר מצויר. עקבו רק אחרי ה-0! קו מעוקל סגור.</div>
+        </div>
+        <div class="placeholder" style="width: 250px; min-height: 200px;">
+          ויש נראה מרוצה. ויטרינת תצוגה בתוך מסגרת זהב ברקע.
+        </div>
+      </div>
+
+      <div class="cramel-commentary">10! חמישה זוגות מושלמים. הכי גדול והכי זוגי.</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- CHALLENGE 15: ויגו יד הברזל (circle) -->
+    <div class="challenge">
+      <div class="challenge-number">15</div>
+      <h3>ויגו יד הברזל</h3>
+      <p class="parent-instruction">ויגו יד הברזל השאיר רמזים בחדר האוצרות! הוא כתב מספרים על הקיר. הקיפו רק את המספרים האי-זוגיים — הם מובילים לרמז!</p>
+      <div class="placeholder" style="min-height: 320px;">
+        קיר אבן כהה עם מספרים שרוטים בזוויות שונות: 1, 4, 7, 2, 9, 6, 3, 8, 5, 10.<br>
+        נראה כאילו נחרטו במהירות. בקצה הקיר: צל של יד ברזל — מסתורי אך לא מפחיד.<br>
+        מספרים אי-זוגיים (1, 7, 9, 3, 5) צריכים לסומן. תשובה: הקיפו 1, 3, 5, 7, 9.
+      </div>
+      <!-- Comic panel -->
+      <div class="comic-panel" style="margin-top: 20px;">
+        <div class="comic-header">שיחה</div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-vish">ויש:</span>
+          <span class="speech-bubble bubble-vish">ויגו יד הברזל. הוא היה כאן. הסימנים טריים.</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-cramel">כראמל:</span>
+          <span class="speech-bubble bubble-cramel">ויגו? הוא מסוכן. הוא ניסה לגנוב את היהלום הכחול.</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-vish">ויש:</span>
+          <span class="speech-bubble bubble-vish">הוא כתב רק מספרים על הקיר. אי-זוגיים. מעניין. למה רק אי-זוגיים?</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-cramel">כראמל:</span>
+          <span class="speech-bubble bubble-cramel">כי ויגו תמיד עושה דברים לא שלמים. כמו אי-זוגי — תמיד נשאר אחד בודד. כמוהו.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHALLENGE 16: חברו את הנקודות — זוגיים בלבד (connect) -->
+    <div class="challenge">
+      <div class="challenge-number">16</div>
+      <h3>חברו את הנקודות — זוגיים בלבד</h3>
+      <p class="parent-instruction">חברו את הנקודות — אבל רק את המספרים הזוגיים! דלגו על האי-זוגיים וגלו מה מסתתר!</p>
+      <div class="placeholder" style="min-height: 320px;">
+        נקודות ממוספרות 1 עד 10 פזורות על הדף על רקע חדר האוצרות.<br>
+        כל המספרים מודפסים בבירור. מספרים אי-זוגיים (1, 3, 5, 7, 9) בגוון אפור בהיר — רמז לדלג עליהם.<br>
+        חיבור הנקודות הזוגיות (2 → 4 → 6 → 8 → 10) יוצר צורת יהלום/אבן חן.<br>
+        חץ קטן ליד נקודה 2: "התחילו כאן! רק זוגיים!"
+      </div>
+    </div>
+
+    <!-- CHALLENGE 17: נכון או לא? זוגי ואי-זוגי 2 (true-false) -->
+    <div class="challenge">
+      <div class="challenge-number">17</div>
+      <h3>נכון או לא? זוגי ואי-זוגי 2</h3>
+      <p class="parent-instruction">אני אגיד משפט. נכון — פרצוף שמח. לא — פרצוף עצוב.</p>
+      <div class="placeholder" style="min-height: 320px;">
+        4 שורות:<br><br>
+        שורה 1: 10 אבני חן — 5 זוגות. משפט: "10 זה אי-זוגי". תשובה: עצוב ✗<br>
+        שורה 2: 1 כתר לבד. משפט: "1 זה אי-זוגי". תשובה: שמח ✓<br>
+        שורה 3: 6 מטבעות — 3 זוגות. משפט: "6 זה זוגי". תשובה: שמח ✓<br>
+        שורה 4: 8 טבעות — 4 זוגות. משפט: "8 זה אי-זוגי". תשובה: עצוב ✗<br><br>
+        הזיווגים מוצגים בבירור בכל שורה.
+      </div>
+      <!-- Comic panel — Cramel + Vigo shadow -->
+      <div class="comic-panel" style="margin-top: 20px;">
+        <div class="comic-header">שיחה</div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-cramel">כראמל:</span>
+          <span class="speech-bubble bubble-cramel">נשמע רעש. מישהו בחדר. רגע...</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-vigo">ויגו:</span>
+          <span class="speech-bubble bubble-vigo">...אוצרות שייכים למי שיודע לספור אותם.</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-cramel">כראמל:</span>
+          <span class="speech-bubble bubble-cramel">צל חשוך מופיע ואז נעלם. כראמל לוחש: "אל תפחדו. נמשיך — בשקט."</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHALLENGE 18: ספרו את האוצרות (count-write) -->
+    <div class="challenge">
+      <div class="challenge-number">18</div>
+      <h3>ספרו את האוצרות</h3>
+      <p class="parent-instruction">ספרו את האוצרות בכל תיבה. כתבו את המספר. סמנו ז (זוגי) או א (אי-זוגי) — ואז כתבו: אם זוגי, כמה זוגות? אם אי-זוגי, כמה זוגות ועוד כמה?</p>
+      <div class="placeholder" style="min-height: 320px;">
+        3 תיבות אוצר פתוחות:<br><br>
+        תיבה 1: 8 מטבעות זהב — 4 זוגות מסודרים. ריבוע למספר + ז/א + מקום לזוגות.<br>
+        תיבה 2: 7 אבני חן כסף — 3 זוגות + 1 לבד. ריבוע + ז/א + מקום.<br>
+        תיבה 3: 4 טבעות אדומות — 2 זוגות. ריבוע + ז/א + מקום.<br><br>
+        חפצים מסודרים בבירור בזוגות.
+      </div>
+    </div>
+
+    <!-- CHALLENGE 19: שרטוט המספר 0 (trace) -->
+    <div class="challenge">
+      <div class="challenge-number">19</div>
+      <h3>שרטוט המספר 0 — זוגי!</h3>
+      <p class="parent-instruction">ויש אומר: "גם 0 הוא זוגי! אפס זוגות — אבל אין שאריות. אז הוא זוגי." שרטטו אותו!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <div class="trace-number">0</div>
+          <div class="trace-note">כיוון הכתיבה: עיגול סגור — מימין למעלה, ימינה, למטה, שמאלה, ולמעלה</div>
+        </div>
+        <div class="placeholder" style="width: 250px; min-height: 200px;">
+          תיבת אוצר ריקה לגמרי בתוכה — מחברת את המושג "אפס" לרעיון זוגי.<br>
+          ויש מרים אפס אצבעות בנחישות.
+        </div>
+      </div>
+
+      <div class="cramel-commentary">ויש אומר שאפס הוא זוגי. אני מאמין לו כי הוא תמיד צודק. וכי מפחיד להתווכח איתו.</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- CHALLENGE 20: מי ראה נכון? (circle) -->
+    <div class="challenge">
+      <div class="challenge-number">20</div>
+      <h3>מי ראה נכון?</h3>
+      <p class="parent-instruction">כל דמות אומרת משהו על מספר. הקיפו רק את הדמויות שצדקו!</p>
+      <div class="placeholder" style="min-height: 320px;">
+        רשת 2×2 של פאנלים עם דמויות:<br><br>
+        פאנל 1: ויש — "2 זה זוגי" + 2 אבני חן בזוג. נכון ✓<br>
+        פאנל 2: כראמל — "5 זה זוגי" + 5 מטבעות (2 זוגות + 1). לא נכון ✗<br>
+        פאנל 3: רינגו מרים 4 מפתחות — "4 זה אי-זוגי". לא נכון ✗<br>
+        פאנל 4: רובי — 3 מגנים (זוג + 1) — "3 זה אי-זוגי". נכון ✓<br><br>
+        הדמויות וחפציהם מצוירים בבירור.
+      </div>
+    </div>
+
+    <!-- CHALLENGE 21: מלאו את הטבלה (count-write) -->
+    <div class="challenge">
+      <div class="challenge-number">21</div>
+      <h3>מלאו את הטבלה</h3>
+      <p class="parent-instruction">בטבלה יש מספרים. בכל שורה — כתבו אם המספר זוגי או אי-זוגי, וציירו את הזוגות!</p>
+      <div class="placeholder" style="min-height: 320px;">
+        טבלה עם 5 שורות ו-3 עמודות. כותרות: "מספר", "זוגי/אי-זוגי", "ציירו זוגות".<br><br>
+        שורה 1: 3 | [ריק] | [שטח ציור]<br>
+        שורה 2: 8 | [ריק] | [שטח ציור]<br>
+        שורה 3: 1 | [ריק] | [שטח ציור]<br>
+        שורה 4: 6 | [ריק] | [שטח ציור]<br>
+        שורה 5: 5 | [ריק] | [שטח ציור]<br><br>
+        שטח ציור גדול מספיק לציור זוגות. גבול זהב לטבלה.
+      </div>
+    </div>
+
+    <!-- CHALLENGE 22: חברו מספר לקבוצה (connect) -->
+    <div class="challenge">
+      <div class="challenge-number">22</div>
+      <h3>חברו מספר לקבוצה</h3>
+      <p class="parent-instruction">חברו כל מספר לקבוצה שמתאימה לו — זוגיים או אי-זוגיים!</p>
+      <div class="placeholder" style="min-height: 320px;">
+        טור שמאל: מספרים 6, 7, 8, 9, 10 בעיגולים גדולים, כל אחד עם ציור קטן מסודר בזוגות.<br>
+        טור ימין: שתי תיבות אוצר — "תיבת הזוגיים" (זהובה) ו"תיבת האי-זוגיים" (כסופה).<br>
+        קווים מנחים חלושים. תשובות: 6, 8, 10 → זוגיים. 7, 9 → אי-זוגיים.
+      </div>
+    </div>
+
+    <!-- CHALLENGE 23: מצאו את הסימנים הזוגיים (find) -->
+    <div class="challenge" style="grid-column: 1 / -1;">
+      <div class="challenge-number">23</div>
+      <h3>מצאו את הסימנים הזוגיים</h3>
+      <p class="parent-instruction">בציור הגדול מוסתרים 6 מספרים. מצאו את כולם — והקיפו רק את הזוגיים!</p>
+      <div class="placeholder" style="min-height: 350px;">
+        סצנה גדולה ומפורטת של חדר האוצרות. 6 מספרים מוסתרים בפריטים:<br>
+        3 על אבן יהלום בכתר | 8 על מגן זהב | 5 חרות על ידית חרב | 2 על טבעת | 4 על גביע | 7 על אבן מפתח.<br>
+        הסצנה עשירה בפרטי אוצרות. המספרים נראים אך משולבים בציור.<br>
+        הילד מוצא את כל ה-6 ומקיף רק את הזוגיים: 2, 4, 8.
+      </div>
+    </div>
+
+    <!-- REAL-LIFE ACTION -->
+    <div class="real-life-action">
+      <h3>🧤 משימת הזוגות של כראמל</h3>
+      <div class="steps">
+        <p><strong>כראמל אומר:</strong> הגיע הזמן למשימת זוגות! תביאו חפצים מהבית שבאים בזוגות — נעליים, גרביים, כפפות, כל דבר שיש לו חבר!</p>
+        <p>ההורה מערבב: "הנה 6 גרביים. זה זוגי?" "הנה 5 כפתורים. זה זוגי?"</p>
+        <p>הילד/ה מסדר/ת אותם בזוגות ובודק/ת: נשאר אחד? <strong>אי-זוגי!</strong> כולם בזוגות? <strong>זוגי!</strong></p>
+        <p>5 סיבובים — ואז הילד/ה בוחר/ת את המספרים לבדיקה!</p>
+      </div>
+      <div class="parent-reward-note">
+        <strong>להורה:</strong> חוקר/ת אמיתי/ת! עשיתם את משימת הזוגות. אני, כראמל, מורה לכם להעניק פרס מיידי. הם הרוויחו את זה — חד ובלתי ניתן לערעור.
+      </div>
+    </div>
+
+    <!-- CODE-CRACKING FINALE -->
+    <div class="finale-section">
+      <h2>הארון הנסתר של ארתור ג׳רום</h2>
+      <div style="text-align: center; font-size: 28px; color: #DAA520; margin-bottom: 30px;">פצחו את הקוד כדי לפתוח את הארון!</div>
+
+      <!-- Mechanism visual -->
+      <div class="mechanism-visual">
+        <div class="placeholder" style="min-height: 200px; background: rgba(0,0,0,0.3); border-color: #DAA520; color: #FFF8E7;">
+          ציור הארון הנסתר: ציור עתיק בתוך מסגרת זהב על קיר האבן — פתוח הצידה כדלת.<br>
+          מאחוריו: ארון עץ כהה עם 4 חוגות אבני חן מסתובבות (0-9 בכל אחת).<br>
+          על הארון: ראשי תיבות "A.J." חרותות. זוהר קסום מסנוור מבעד לסדקים.<br>
+          כראמל עומד מולו, עיניו פעורות לרווחה.
+        </div>
+      </div>
+
+      <!-- Pre-finale panels -->
+      <div class="finale-pre-panels">
+        <div class="pre-panel">
+          <div class="speaker">גברת בלום:</div>
+          מה זה השטויות האלה?! מי פתח את הציור?! הארון הזה אסור לגעת בו!<br>
+          <em style="color: #DAA520; font-size: 22px;">[ויזואל: בלום עומדת בדלת, זרועות שלובות, מפתחות מצלצלים, צלה מתפשט]</em>
+        </div>
+        <div class="pre-panel">
+          <div class="speaker">כראמל:</div>
+          אסור? מעניין. למה אסור, גברת בלום? מה את מסתירה? בואו נפתח את הארון — עכשיו!<br>
+          <em style="color: #DAA520; font-size: 22px;">[ויזואל: כראמל עומד בגאווה מול הארון, זנב זקוף, הבעה נחושה]</em>
+        </div>
+      </div>
+
+      <!-- Parent intro -->
+      <div class="finale-intro">
+        כראמל לוחש: הארון הנסתר של ארתור ג׳רום! מאחורי הציור! ויש אומר שהקוד קשור לזוגי ואי-זוגי. ארבע חידות, ארבע ספרות. חשבו — ופצחו!
+      </div>
+
+      <!-- Steps -->
+      <div class="finale-steps">
+
+        <div class="finale-step">
+          <div class="step-number">1</div>
+          <p>הסתכלו על אבני החן. מה המספר הזוגי הכי גדול בשורה?</p>
+          <div class="step-visual">
+            שורה של 5 אבני חן על מדף קטיפה, על כל אחת מספר:<br>
+            1 (אודם אדום) | 6 (אזמרגד ירוק) | 3 (ספיר כחול) | 4 (יהלום לבן) | 5 (אמטיסט סגול)<br>
+            שאלה: "מה המספר הזוגי הכי גדול בשורה?"<br>
+            <strong style="color: #FFD700;">תשובה: 6</strong>
+          </div>
+        </div>
+
+        <div class="finale-step">
+          <div class="step-number">2</div>
+          <p>מה המספר האי-זוגי הכי קטן שמופיע על המטבעות?</p>
+          <div class="step-visual">
+            5 מטבעות זהב על כרית קטיפה. מספרים: 7, 3, 9, 5, 8<br>
+            שאלה: "מה המספר האי-זוגי הכי קטן?"<br>
+            <strong style="color: #FFD700;">תשובה: 3</strong>
+          </div>
+        </div>
+
+        <div class="finale-step">
+          <div class="step-number">3</div>
+          <p>כמה תיבות אוצר פתוחות יש? ספרו רק את הפתוחות!</p>
+          <div class="step-visual">
+            מדף עם תיבות אוצר: 4 פתוחות (מכסה למעלה, אוצרות נוצצים) + 2 סגורות (מנעול עליהן).<br>
+            סה״כ 6 תיבות — אבל ספרו רק הפתוחות!<br>
+            <strong style="color: #FFD700;">תשובה: 4</strong>
+          </div>
+        </div>
+
+        <div class="finale-step">
+          <div class="step-number">4</div>
+          <p>ספרו את הכתרים על המדף — זה מספר זוגי או אי-זוגי? כתבו את המספר.</p>
+          <div class="step-visual">
+            מדף תצוגה עם בדיוק 2 כתרים מלכותיים, בולטים וברורים. שאר הפריטים על המדף (אבני חן, מטבעות) — לא לספור אותם!<br>
+            שאלה: "2 — זוגי או אי-זוגי?"<br>
+            <strong style="color: #FFD700;">תשובה: 2</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Code box -->
+      <div class="code-box">
+        <div class="code-label">הקוד הסודי שלך הוא:</div>
+        <div class="code-digits">
+          <div class="code-digit">_</div>
+          <div class="code-digit">_</div>
+          <div class="code-digit">_</div>
+          <div class="code-digit">_</div>
+        </div>
+      </div>
+
+      <!-- Cramel closing -->
+      <div class="cramel-closing">
+        כראמל: הארון הנסתר נפתח! ארתור ג׳רום היה גאה בכם. עכשיו אנחנו יודעים מי זוגי ומי לא — ואנחנו צעד אחד קרוב יותר לגנב. קדימה — הכניסו את הקוד ובואו אלי. אני מחכה בפנים.
+      </div>
+
+      <!-- QR + URL -->
+      <div class="qr-section">
+        <div class="qr-placeholder">
+          QR CODE<br>Placeholder<br>(יסופק ע״י בעל המוצר)
+        </div>
+        <div style="font-size: 28px; color: #FFF8E7; line-height: 1.7;">
+          <strong style="color: #FFD700;">סרקו את הברקוד</strong><br>
+          — או היכנסו ל:<br>
+          <span style="font-size: 36px; color: #FFD700; font-weight: 900;">CramelAcademy.co.il</span>
+        </div>
+      </div>
+
+      <!-- Enter code button -->
+      <div class="enter-code-button">הכניסו את הקוד</div>
+
+      <!-- Mystery clue -->
+      <div class="mystery-clue">
+        רגע... כראמל מסתכל מתחת לארון.<br>
+        "נמצאה כפפה שחורה קטנה..."<br>
+        כפפה <strong>אחת</strong>. זה זוגי או אי-זוגי?<br>
+        מי מסתובב בטירה עם כפפה אחת חסרה?
+      </div>
+
+    </div><!-- end finale-section -->
+
+  </div><!-- end challenges-grid -->
+
+</div><!-- end map-body -->
+
+</body>
+</html>

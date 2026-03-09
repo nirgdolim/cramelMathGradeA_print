@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=0.25">
+<title>מפה 6 — צד ב׳ — מנהרת הסוד</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { overflow: auto; background: #1a1a1a; }
+
+  body {
+    width: 4961px;
+    height: 3508px;
+    overflow: visible;
+    position: relative;
+    margin: 40px auto;
+    background-color: #FFF8E7;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+    direction: rtl;
+    font-family: 'Rubik', 'Secular One', Arial, sans-serif;
+  }
+
+  /* ===== DESIGNER NOTES (not printed) ===== */
+  .designer-notes {
+    background: #E8F4FD;
+    border: 3px solid #2980B9;
+    padding: 40px;
+    font-family: Arial, sans-serif;
+    direction: rtl;
+  }
+  .designer-notes h1 { color: #2980B9; font-size: 36px; margin-bottom: 20px; }
+  .designer-notes h2 { color: #2980B9; font-size: 28px; margin: 20px 0 10px; }
+  .designer-notes ul { margin-right: 30px; font-size: 22px; line-height: 1.8; }
+  .designer-notes p { font-size: 22px; line-height: 1.6; }
+  .color-swatch { display: inline-block; width: 40px; height: 40px; border-radius: 8px; border: 2px solid #333; vertical-align: middle; margin-left: 10px; }
+
+  /* ===== MAP BODY ===== */
+  .map-body {
+    padding: 40px 60px;
+    position: relative;
+    background: linear-gradient(180deg, #2C2218 0%, #3D2E1A 6%, #FFF8E7 6%);
+  }
+
+  .tunnel-arch {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 140px;
+    background: linear-gradient(180deg, #1C1208 0%, #3D2E1A 60%, transparent 100%);
+    pointer-events: none;
+  }
+
+  /* ===== TOP STRIP ===== */
+  .top-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 220px;
+    padding: 0 40px;
+    border-bottom: 5px solid #E8941A;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #3D2E1A 0%, #5A4A2A 50%, #3D2E1A 100%);
+    border-radius: 0 0 20px 20px;
+  }
+
+  /* ===== PLACEHOLDER ===== */
+  .placeholder {
+    border: 3px dashed #8B6914;
+    background: rgba(255,248,231,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: #5A3A00;
+    font-size: 22px;
+    font-family: Arial;
+    min-height: 200px;
+  }
+
+  /* ===== CHALLENGES GRID ===== */
+  .challenges-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-right: 160px;
+  }
+
+  .challenge {
+    border: 3px solid #4A6741;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.92);
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .challenge-number {
+    position: absolute;
+    top: -25px; right: 30px;
+    background: linear-gradient(135deg, #5A5A5A, #3D3D3D);
+    color: #FFB347;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; font-weight: 900;
+    border: 4px solid #E8941A;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  .challenge h3 {
+    color: #3D3D3D;
+    font-size: 36px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+    font-family: 'Secular One', sans-serif;
+    border-bottom: 2px solid #E8941A;
+    padding-bottom: 8px;
+  }
+
+  .parent-instruction {
+    background: linear-gradient(135deg, rgba(232,148,26,0.1), rgba(255,179,71,0.08));
+    border-right: 5px solid #E8941A;
+    padding: 15px 20px;
+    font-size: 28px;
+    color: #1B1B1B;
+    margin-bottom: 15px;
+    line-height: 1.5;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .response-area {
+    border: 2px dashed #8B6914;
+    background: rgba(255,248,231,0.5);
+    min-height: 150px;
+    margin-top: 20px;
+    border-radius: 8px;
+  }
+
+  /* ===== NUMBER LINE ===== */
+  .number-line-container {
+    margin: 15px 0;
+    padding: 15px;
+    background: rgba(61,46,26,0.06);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .number-line {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 20px 10px;
+    direction: ltr;
+  }
+
+  .number-line::before {
+    content: '';
+    position: absolute;
+    left: 10px; right: 10px;
+    top: 50%;
+    height: 4px;
+    background: linear-gradient(90deg, #5A5A5A, #E8941A, #5A5A5A);
+    z-index: 0;
+  }
+
+  .nl-number {
+    position: relative; z-index: 1;
+    min-width: 52px;
+    text-align: center;
+    font-size: 26px; font-weight: 900;
+    color: #3D3D3D;
+    flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+
+  .nl-number-sm {
+    min-width: 40px;
+    font-size: 20px;
+  }
+
+  .nl-dot { width: 14px; height: 14px; background: #E8941A; border-radius: 50%; border: 2px solid #5A5A5A; }
+  .nl-dot-gray { width: 14px; height: 14px; background: #ccc; border-radius: 50%; border: 2px solid #999; }
+  .nl-dot-blue { width: 16px; height: 16px; background: #2980B9; border-radius: 50%; }
+  .nl-dot-red  { width: 16px; height: 16px; background: #E74C3C; border-radius: 50%; }
+  .nl-dot-open { width: 16px; height: 16px; border: 3px solid #E8941A; border-radius: 50%; background: #FFF8E7; }
+
+  .nl-blank {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 36px;
+    border: 2px solid #8B6914; background: #FFF8E7;
+    border-radius: 6px; font-size: 22px; font-weight: bold; color: #888;
+  }
+
+  /* ===== TRACE LINE ===== */
+  .trace-line-container {
+    margin: 20px 0; padding: 25px 20px 15px;
+    background: linear-gradient(180deg, rgba(74,103,65,0.08), rgba(61,46,26,0.05));
+    border: 2px solid rgba(139,105,20,0.3); border-radius: 8px;
+  }
+
+  .trace-line {
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative; padding: 20px 0; direction: ltr;
+  }
+  .trace-line::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 50%;
+    height: 3px; border-top: 3px dashed #8B6914;
+  }
+  .trace-point {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .trace-dot { width: 18px; height: 18px; background: #4A6741; border-radius: 50%; border: 2px solid #3D3D3D; }
+  .trace-label { font-size: 28px; font-weight: 900; color: #3D3D3D; }
+
+  .cramel-commentary {
+    background: linear-gradient(135deg, rgba(245,137,30,0.1), rgba(232,148,26,0.08));
+    border: 2px solid #E8941A; border-radius: 10px;
+    padding: 15px; font-size: 26px; margin-top: 10px; color: #5A3A00;
+  }
+
+  .practice-boxes { display: flex; gap: 20px; margin-top: 20px; }
+  .practice-box {
+    width: 470px; height: 470px;
+    border: 2px dashed #8B6914;
+    background: rgba(255,248,231,0.5); border-radius: 8px;
+  }
+
+  /* ===== JUMP EXERCISE ===== */
+  .jump-exercise {
+    display: flex; align-items: center; gap: 20px;
+    margin: 12px 0; padding: 15px;
+    background: rgba(74,103,65,0.06); border-radius: 8px;
+    border: 1px solid rgba(74,103,65,0.2);
+  }
+  .jump-start {
+    position: relative; z-index: 2;
+    background: #E8941A; color: white;
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 900; flex-shrink: 0;
+  }
+  .jump-answer-box {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 60px; height: 60px;
+    border: 3px solid #E8941A; background: #FFF8E7;
+    border-radius: 8px; font-size: 28px; font-weight: bold; color: #5A3A00;
+  }
+
+  /* ===== NEIGHBORS ===== */
+  .neighbor-row {
+    display: flex; align-items: center; gap: 20px;
+    margin: 12px 0; padding: 15px;
+    background: rgba(74,103,65,0.05); border-radius: 8px;
+    border: 1px solid rgba(74,103,65,0.15);
+  }
+  .neighbor-box {
+    width: 70px; height: 70px;
+    border: 3px solid #8B6914; background: #FFF8E7; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: bold; color: #aaa;
+  }
+  .center-num {
+    font-size: 42px; font-weight: 900; color: #E8941A;
+    min-width: 80px; text-align: center;
+    background: rgba(232,148,26,0.12);
+    border-radius: 50%; padding: 10px;
+  }
+
+  /* ===== COLOR CHALLENGE ===== */
+  .color-nl-container {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin: 15px 0; direction: ltr; justify-content: flex-start;
+  }
+  .color-circle {
+    width: 70px; height: 70px; border-radius: 50%;
+    border: 3px solid #3D3D3D;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 900; color: #3D3D3D;
+    background: white;
+  }
+  .color-legend {
+    display: flex; gap: 25px; margin: 12px 0; font-size: 24px; font-weight: bold;
+  }
+  .legend-item { display: flex; align-items: center; gap: 10px; }
+  .legend-dot { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #333; }
+
+  /* ===== TRUE-FALSE ===== */
+  .tf-row {
+    display: flex; align-items: center; gap: 15px;
+    margin: 10px 0; padding: 12px 15px;
+    background: rgba(255,248,231,0.6); border-radius: 8px;
+    border: 1px solid rgba(139,105,20,0.2);
+  }
+  .tf-statement { flex: 1; font-size: 26px; font-weight: 700; color: #3D3D3D; }
+  .tf-choice { display: flex; gap: 20px; }
+  .tf-face {
+    width: 60px; height: 60px; border-radius: 50%;
+    border: 3px solid #ccc; display: flex; align-items: center; justify-content: center;
+    font-size: 32px; background: #f9f9f9;
+  }
+
+  /* ===== SEQUENCE ROW ===== */
+  .sequence-row {
+    display: flex; align-items: center; gap: 12px;
+    margin: 12px 0; padding: 15px;
+    background: rgba(74,103,65,0.05); border-radius: 8px;
+    border: 1px solid rgba(74,103,65,0.15); direction: ltr;
+  }
+  .seq-num { font-size: 34px; font-weight: 900; color: #3D3D3D; min-width: 50px; text-align: center; }
+  .seq-arrow { color: #E8941A; font-size: 28px; font-weight: bold; }
+  .seq-blank {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 70px; height: 56px;
+    border: 3px solid #E8941A; background: #FFF8E7;
+    border-radius: 8px; font-size: 28px; color: #aaa;
+  }
+
+  /* ===== CONNECT ===== */
+  .connect-number-circle {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, #5A5A5A, #3D3D3D);
+    color: #FFB347;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; font-weight: 900; border: 3px solid #E8941A;
+  }
+
+  /* ===== COMIC PANEL ===== */
+  .comic-panel {
+    border: 4px solid #5A5A5A; border-radius: 8px;
+    background: linear-gradient(135deg, rgba(61,46,26,0.08), rgba(255,248,231,0.9));
+    padding: 25px; margin: 15px 0;
+    grid-column: 1 / -1;
+  }
+  .comic-header {
+    font-size: 22px; color: #8B6914; margin-bottom: 15px;
+    font-weight: bold; border-bottom: 1px solid rgba(139,105,20,0.3); padding-bottom: 8px;
+  }
+  .dialogue-line { display: flex; align-items: flex-start; margin: 10px 0; gap: 15px; }
+  .speaker-name {
+    color: white; padding: 5px 12px; border-radius: 20px;
+    font-size: 22px; font-weight: bold; white-space: nowrap;
+  }
+  .speech-bubble {
+    background: white; border: 2px solid #ccc; border-radius: 12px;
+    padding: 10px 18px; font-size: 26px; flex: 1; line-height: 1.4;
+  }
+  .speaker-cramel  { background: #F5891E; }
+  .speaker-sep     { background: #8B6914; }
+  .speaker-barbara { background: #4A235A; }
+  .speaker-bloom   { background: #1B3A6B; }
+  .bubble-cramel   { border-color: #F5891E; }
+  .bubble-sep      { border-color: #8B6914; }
+  .bubble-barbara  { border-color: #4A235A; }
+  .bubble-bloom    { border-color: #1B3A6B; }
+
+  /* ===== ADVENTURE PATH ===== */
+  .adventure-path {
+    position: absolute; left: 100px; top: 280px; bottom: 40px;
+    width: 6px;
+    background: repeating-linear-gradient(180deg, #E8941A 0px, #E8941A 16px, transparent 16px, transparent 24px);
+  }
+  .path-stop {
+    position: absolute; left: -22px;
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, #5A5A5A, #3D3D3D);
+    border-radius: 50%; color: #FFB347;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: bold; border: 2px solid #E8941A;
+  }
+
+  /* ===== TUNNEL SCENE ===== */
+  .tunnel-scene {
+    background: linear-gradient(135deg, #1C1208 0%, #2C2010 30%, #3D2E1A 60%, #2C2010 100%);
+    border-radius: 12px; border: 4px solid #5A5A5A;
+    padding: 30px; position: relative; min-height: 300px; margin: 15px 0;
+  }
+  .hidden-card {
+    position: absolute; background: #FFF8E7;
+    border: 2px solid #8B6914; border-radius: 6px; padding: 6px 12px;
+    font-size: 26px; font-weight: 900; color: #3D3D3D;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+  }
+  .torch-icon { position: absolute; font-size: 40px; color: #FFB347; text-shadow: 0 0 20px rgba(232,148,26,0.8); }
+
+  /* ===== FINALE / IRON WHEEL ===== */
+  .finale-section {
+    background: linear-gradient(135deg, #1C1208 0%, #2C1A08 50%, #1C1208 100%);
+    border: 6px solid #5A5A5A; border-radius: 20px;
+    padding: 50px; margin-top: 40px; position: relative;
+  }
+  .finale-title {
+    font-family: 'Secular One', sans-serif;
+    font-size: 64px; color: #FFB347;
+    text-align: center; margin-bottom: 30px;
+    text-shadow: 2px 2px 12px rgba(232,148,26,0.5);
+  }
+  .wheel-visual {
+    width: 300px; height: 300px; border-radius: 50%;
+    border: 10px solid #5A5A5A;
+    background: radial-gradient(circle, #3D3D3D 40%, #2C2C2C 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; margin: 0 auto 30px;
+    box-shadow: 0 0 30px rgba(232,148,26,0.3), inset 0 0 20px rgba(0,0,0,0.5);
+  }
+  .wheel-spoke {
+    position: absolute; width: 100%; height: 4px;
+    background: #8B6914; top: 50%; left: 0; transform-origin: center;
+  }
+  .wheel-center {
+    position: relative; z-index: 2;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #5A5A5A; border: 4px solid #E8941A;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; color: #FFB347;
+  }
+  .finale-step {
+    background: rgba(255,248,231,0.1); border: 2px solid #E8941A;
+    border-radius: 12px; padding: 25px; margin: 15px 0;
+  }
+  .finale-step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #E8941A; color: white;
+    font-size: 30px; font-weight: 900; margin-bottom: 10px;
+  }
+  .finale-step p { font-size: 28px; color: #FFF8E7; line-height: 1.6; margin-bottom: 10px; }
+
+  .code-box {
+    display: flex; gap: 20px; justify-content: center;
+    margin: 30px 0;
+  }
+  .code-digit {
+    width: 110px; height: 130px;
+    border: 5px solid #E8941A; border-radius: 12px;
+    background: rgba(255,248,231,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px; font-weight: 900; color: #FFB347;
+    box-shadow: 0 0 20px rgba(232,148,26,0.3);
+  }
+
+  .cramel-closing {
+    background: rgba(245,137,30,0.15); border: 3px solid #F5891E;
+    border-radius: 16px; padding: 30px; margin: 30px 0;
+    font-size: 30px; color: #FFF8E7; line-height: 1.7; text-align: center;
+    font-style: italic;
+  }
+
+  .qr-section {
+    display: flex; align-items: center; gap: 40px;
+    background: rgba(255,248,231,0.1); border: 3px solid #8B6914;
+    border-radius: 16px; padding: 30px; margin: 20px 0;
+  }
+  .qr-placeholder {
+    width: 200px; height: 200px;
+    border: 3px dashed #8B6914; background: rgba(255,248,231,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: #FFF8E7; text-align: center; flex-shrink: 0;
+  }
+  .qr-url { font-size: 36px; font-weight: 900; color: #FFB347; margin: 10px 0; }
+  .enter-code-label {
+    font-size: 42px; font-weight: 900; color: #FFB347;
+    text-align: center; margin-top: 20px;
+    text-shadow: 0 0 12px rgba(232,148,26,0.5);
+  }
+
+  .mystery-clue {
+    background: rgba(74,103,65,0.2); border: 2px solid #4A6741;
+    border-radius: 12px; padding: 25px; margin-top: 25px;
+    font-size: 26px; color: #AAD4A0; line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* ===== REAL LIFE ACTION ===== */
+  .real-life-section {
+    background: linear-gradient(135deg, rgba(74,103,65,0.15), rgba(61,46,26,0.1));
+    border: 5px solid #4A6741; border-radius: 20px;
+    padding: 40px; margin: 30px 0;
+  }
+  .real-life-title {
+    font-family: 'Secular One', sans-serif;
+    font-size: 48px; color: #4A6741; margin-bottom: 20px;
+    border-bottom: 3px solid #4A6741; padding-bottom: 12px;
+  }
+  .parent-reward {
+    background: rgba(232,148,26,0.1); border: 3px solid #E8941A;
+    border-radius: 12px; padding: 20px; margin-top: 20px;
+    font-size: 26px; color: #5A3A00; line-height: 1.6;
+  }
+
+  /* ===== CHAIN (ch23) ===== */
+  .chain-row {
+    display: flex; align-items: center; gap: 0;
+    margin: 12px 0; direction: ltr;
+  }
+  .chain-link {
+    display: flex; align-items: center; justify-content: center;
+    width: 80px; height: 60px;
+    background: linear-gradient(135deg, #5A5A5A, #3D3D3D);
+    border: 3px solid #8B6914; border-radius: 8px;
+    font-size: 28px; font-weight: 900; color: #FFB347;
+    position: relative;
+  }
+  .chain-link::after {
+    content: '—';
+    position: absolute; right: -18px; color: #8B6914; font-size: 24px;
+  }
+  .chain-link:last-child::after { display: none; }
+  .chain-blank {
+    display: flex; align-items: center; justify-content: center;
+    width: 80px; height: 60px;
+    border: 3px solid #E8941A; background: rgba(255,248,231,0.3);
+    border-radius: 8px; font-size: 28px; color: #aaa;
+    position: relative;
+  }
+  .chain-blank::after {
+    content: '—';
+    position: absolute; right: -18px; color: #8B6914; font-size: 24px;
+  }
+  .chain-blank:last-child::after { display: none; }
+
+  @media print {
+    .designer-notes { display: none !important; }
+    body { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- DESIGNER NOTES — NOT PRINTED                                 -->
+<!-- ============================================================ -->
+<div class="designer-notes">
+  <h1>הנחיות למעצב — מפה 6 צד ב׳ — מנהרת הסוד</h1>
+  <p style="color:red;font-weight:bold;">חלק זה לא מופיע במפה המודפסת — למעצב בלבד</p>
+  <h2>צד ב׳ — סיפור</h2>
+  <p>כראמל, ספ וברברה מגיעים לחלק העמוק יותר של המנהרה. על הקיר — טביעות נעל רטובות. ויגו היה כאן. ספ לוחש: "הדלת הסודית בסוף המנהרה. היא אף פעם לא הייתה פתוחה."</p>
+  <h2>גלגל הברזל העתיק — הפינאלה</h2>
+  <p>בסוף המנהרה: גלגל ברזל ענק בקיר אבן — כמו דלת צוללת או מנגנון כספת. לגלגל 4 חוגות מספרים סביב היקפו. סיבוב החוגות למספרים הנכונים ישחרר את הדלת. עתיק, מרשים, כבד-מראה. אור לפיד מנצנץ על הברזל.</p>
+  <h2>פלטת צבעים</h2>
+  <ul>
+    <li><span class="color-swatch" style="background:#5A5A5A;"></span> אפור אבן עמוק #5A5A5A</li>
+    <li><span class="color-swatch" style="background:#E8941A;"></span> ענבר לפיד #E8941A</li>
+    <li><span class="color-swatch" style="background:#4A6741;"></span> ירוק טחב #4A6741</li>
+    <li><span class="color-swatch" style="background:#8B6914;"></span> חום אבק #8B6914</li>
+    <li><span class="color-swatch" style="background:#FFB347;"></span> כתום פנס #FFB347</li>
+    <li><span class="color-swatch" style="background:#F5891E;"></span> כתום כראמל #F5891E</li>
+    <li><span class="color-swatch" style="background:#8B6914;"></span> חום ספ #8B6914</li>
+    <li><span class="color-swatch" style="background:#4A235A;"></span> סגול ברברה #4A235A</li>
+  </ul>
+  <h2>אזהרות</h2>
+  <ul>
+    <li>אין להשתמש במילה "חדר בריחה" בשום מקום</li>
+    <li>אין אמוג׳י בכותרות פאנלי קומיקס</li>
+    <li>לוגואים ואיורים מסופקים ע״י בעל המוצר (ניר)</li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- MAP CONTENT STARTS HERE                                       -->
+<!-- ============================================================ -->
+<div class="map-body">
+
+  <div class="tunnel-arch"></div>
+
+  <!-- Adventure path -->
+  <div class="adventure-path">
+    <div class="path-stop" style="top: 80px;">13</div>
+    <div class="path-stop" style="top: 260px;">14</div>
+    <div class="path-stop" style="top: 440px;">15</div>
+    <div class="path-stop" style="top: 620px;">16</div>
+    <div class="path-stop" style="top: 800px;">17</div>
+    <div class="path-stop" style="top: 980px;">18</div>
+    <div class="path-stop" style="top: 1160px;">19</div>
+    <div class="path-stop" style="top: 1340px;">20</div>
+    <div class="path-stop" style="top: 1520px;">21</div>
+    <div class="path-stop" style="top: 1700px;">22</div>
+    <div class="path-stop" style="top: 1880px;">23</div>
+  </div>
+
+  <!-- TOP STRIP -->
+  <div class="top-strip">
+    <div class="placeholder" style="width:350px;height:180px;min-height:auto;background:rgba(255,248,231,0.15);border-color:#E8941A;color:#FFF8E7;">
+      לוגו כראמל | מסופק ע״י בעל המוצר
+    </div>
+    <div style="text-align:center;flex:1;">
+      <h1 style="font-family:'Secular One',sans-serif;font-size:72px;color:#FFB347;margin-bottom:8px;text-shadow:2px 2px 8px rgba(0,0,0,0.5);">
+        מפה 6 — מנהרת הסוד
+      </h1>
+      <h2 style="font-family:'Rubik',sans-serif;font-size:36px;color:#E8941A;">
+        ציר המספרים · צד ב׳
+      </h2>
+    </div>
+    <div class="placeholder" style="width:350px;height:180px;min-height:auto;background:rgba(255,248,231,0.15);border-color:#E8941A;color:#FFF8E7;">
+      לוגו CRAMEL ACADEMY | מסופק ע״י בעל המוצר
+    </div>
+  </div>
+
+  <!-- STORY INTRO -->
+  <div style="background:rgba(61,46,26,0.06);border:2px solid #8B6914;border-radius:12px;padding:25px;margin-bottom:20px;font-size:26px;line-height:1.7;color:#1B1B1B;">
+    כראמל, ספ וברברה מגיעים לחלק העמוק יותר של המנהרה. כאן ציר המספרים ממשיך — עד 20 ואפילו מעבר. על הקיר: טביעות נעל רטובות. ויגו היה כאן. ספ לוחש: "הדלת הסודית בסוף המנהרה. היא אף פעם לא הייתה פתוחה."
+  </div>
+
+  <!-- CHALLENGES 13–23 -->
+  <div class="challenges-grid">
+
+    <!-- CH13: trace 15–20 (scratched style) -->
+    <div class="challenge">
+      <div class="challenge-number">13</div>
+      <h3>ציור ציר המספרים — עד 20</h3>
+      <p class="parent-instruction">ויגו שרט את ציר המספרים מ-15 עד 20 על קיר המנהרה. עקבו — ועכשיו אתם יודעים את כל הציר!</p>
+
+      <div class="trace-line-container" style="background:linear-gradient(135deg,rgba(44,32,16,0.12),rgba(61,46,26,0.08));border-color:rgba(90,90,90,0.4);">
+        <div style="font-size:22px;color:#5A5A5A;margin-bottom:15px;text-align:right;">קיר מנהרה — שרוט בחיפזון — עקבו:</div>
+        <div class="trace-line">
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label">15</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label">16</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label">17</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label">18</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label">19</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label">20</div></div>
+        </div>
+      </div>
+
+      <div class="cramel-commentary">כראמל: "חמש-עשרה... עשרים! הגענו לסוף! — או שזה הסוף?"</div>
+
+      <div style="font-size:26px;font-weight:bold;color:#3D3D3D;margin:15px 0 10px;">תרגלו בעצמכם — שרטטו ציר 15–20:</div>
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- CH14: neighbors + comic -->
+    <div class="challenge">
+      <div class="challenge-number">14</div>
+      <h3>מי השכן שלי?</h3>
+      <p class="parent-instruction">כל מספר יש לו שכנים: אחד לפניו ואחד אחריו! מה השכנים של כל מספר?</p>
+
+      <div class="number-line-container">
+        <div style="font-size:22px;color:#8B6914;margin-bottom:8px;">ציר עזר:</div>
+        <div class="number-line" style="padding:12px 10px;">
+          <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>0</div>
+          <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>1</div>
+          <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>2</div>
+          <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>3</div>
+          <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>4</div>
+          <div class="nl-number nl-number-sm"><div class="nl-dot"></div>5</div>
+          <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>6</div>
+          <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>7</div>
+          <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>8</div>
+          <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>9</div>
+          <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>10</div>
+        </div>
+      </div>
+
+      <div class="neighbor-row">
+        <div class="neighbor-box">__</div>
+        <div class="center-num">5</div>
+        <div class="neighbor-box">__</div>
+        <div style="font-size:20px;color:#aaa;margin-right:10px;">תשובה: 4 ו-6</div>
+      </div>
+      <div class="neighbor-row">
+        <div class="neighbor-box">__</div>
+        <div class="center-num">11</div>
+        <div class="neighbor-box">__</div>
+        <div style="font-size:20px;color:#aaa;margin-right:10px;">תשובה: 10 ו-12</div>
+      </div>
+      <div class="neighbor-row">
+        <div class="neighbor-box">__</div>
+        <div class="center-num">17</div>
+        <div class="neighbor-box">__</div>
+        <div style="font-size:20px;color:#aaa;margin-right:10px;">תשובה: 16 ו-18</div>
+      </div>
+      <div class="neighbor-row">
+        <div class="neighbor-box">__</div>
+        <div class="center-num">9</div>
+        <div class="neighbor-box">__</div>
+        <div style="font-size:20px;color:#aaa;margin-right:10px;">תשובה: 8 ו-10</div>
+      </div>
+      <div class="neighbor-row">
+        <div class="neighbor-box">__</div>
+        <div class="center-num">14</div>
+        <div class="neighbor-box">__</div>
+        <div style="font-size:20px;color:#aaa;margin-right:10px;">תשובה: 13 ו-15</div>
+      </div>
+
+      <!-- Comic ch14 -->
+      <div class="comic-panel" style="margin-top:15px;grid-column:unset;">
+        <div class="comic-header">שיחה — ברברה וכראמל</div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-barbara">ברברה:</span>
+          <span class="speech-bubble bubble-barbara">אתה יודע כמה שנים אני מנהלת את המנהרה הזאת?</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-cramel">כראמל:</span>
+          <span class="speech-bubble bubble-cramel">ספרת על ציר המספרים?</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-barbara">ברברה:</span>
+          <span class="speech-bubble bubble-barbara">שתוק.</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-cramel">כראמל:</span>
+          <span class="speech-bubble bubble-cramel">זה הרבה שנים. ז-ה נ-ר-א-ה.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CH15: color by position (blue <10, red >10, white =10) -->
+    <div class="challenge" style="grid-column:1/-1;">
+      <div class="challenge-number">15</div>
+      <h3>צבעו לפי המיקום</h3>
+      <p class="parent-instruction">צבעו את כל המספרים שגדולים מ-10 באדום — ואת כל המספרים שקטנים מ-10 בכחול. מה עושים עם 10?</p>
+
+      <div class="color-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#2980B9;"></div><span style="font-size:26px;font-weight:bold;color:#2980B9;">קטן מ-10 = כחול</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:#E74C3C;"></div><span style="font-size:26px;font-weight:bold;color:#E74C3C;">גדול מ-10 = אדום</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:white;border:2px solid #3D3D3D;"></div><span style="font-size:26px;font-weight:bold;color:#3D3D3D;">10 = לבן — שווה!</span></div>
+      </div>
+
+      <div class="color-nl-container">
+        <div class="color-circle">0</div>
+        <div class="color-circle">1</div>
+        <div class="color-circle">2</div>
+        <div class="color-circle">3</div>
+        <div class="color-circle">4</div>
+        <div class="color-circle">5</div>
+        <div class="color-circle">6</div>
+        <div class="color-circle">7</div>
+        <div class="color-circle">8</div>
+        <div class="color-circle">9</div>
+        <div class="color-circle" style="border-width:5px;border-color:#E8941A;font-size:24px;position:relative;">10<div style="position:absolute;bottom:-28px;font-size:18px;font-weight:bold;color:#E8941A;white-space:nowrap;">שווה!</div></div>
+        <div class="color-circle">11</div>
+        <div class="color-circle">12</div>
+        <div class="color-circle">13</div>
+        <div class="color-circle">14</div>
+        <div class="color-circle">15</div>
+        <div class="color-circle">16</div>
+        <div class="color-circle">17</div>
+        <div class="color-circle">18</div>
+        <div class="color-circle">19</div>
+        <div class="color-circle">20</div>
+      </div>
+
+      <div class="placeholder" style="min-height:80px;margin-top:30px;">
+        איור: כראמל עומד על מספר 10 ומצביע לשני הכיוונים — שמאל=כחול, ימין=אדום.
+      </div>
+      <div style="font-size:20px;color:#aaa;margin-top:8px;">תשובות: כחול: 0–9 | לבן: 10 | אדום: 11–20</div>
+    </div>
+
+    <!-- CH16: trace complete 0–20 on pipe texture -->
+    <div class="challenge" style="grid-column:1/-1;">
+      <div class="challenge-number">16</div>
+      <h3>שרטוט — ציר הצינורות של ספ</h3>
+      <p class="parent-instruction">ספ מצא צינור עם ציר מספרים עליו — מ-0 עד 20 בשלמותו! עקבו אחרי הציר כולו.</p>
+
+      <div class="placeholder" style="min-height:80px;margin-bottom:15px;">
+        איור: ספ מצביע בגאווה על צינור ישן שעליו חקוק ציר המספרים. כראמל אומר: "אפס עד עשרים. כל הציר. כראמל מרוצה."
+      </div>
+
+      <div class="trace-line-container" style="background:linear-gradient(135deg,rgba(90,90,90,0.1),rgba(61,61,61,0.06));border-color:rgba(90,90,90,0.4);">
+        <div style="font-size:22px;color:#5A5A5A;margin-bottom:10px;text-align:right;">צינור — עקבו על כל הציר מ-0 עד 20:</div>
+        <div class="trace-line">
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">0</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">1</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">2</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">3</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">4</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">5</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">6</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">7</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">8</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">9</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#E8941A;"></div><div class="trace-label" style="font-size:22px;color:#E8941A;">10</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">11</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">12</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">13</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">14</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">15</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">16</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">17</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">18</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">19</div></div>
+          <div class="trace-point"><div class="trace-dot" style="background:#5A5A5A;"></div><div class="trace-label" style="font-size:22px;">20</div></div>
+        </div>
+      </div>
+      <div style="font-size:26px;font-weight:bold;color:#3D3D3D;margin:15px 0 10px;">שרטטו מחדש בעצמכם — ציר מלא 0–20:</div>
+      <div class="response-area" style="min-height:180px;"></div>
+    </div>
+
+    <!-- CH17: count-write how many jumps + comic -->
+    <div class="challenge">
+      <div class="challenge-number">17</div>
+      <h3>כמה קפיצות?</h3>
+      <p class="parent-instruction">כראמל רוצה לעבור ממספר אחד לאחר. כמה קפיצות צריך לעשות?</p>
+
+      <div class="placeholder" style="min-height:80px;margin-bottom:10px;">
+        איור: כראמל סופר קפיצות על ציר המספרים, מסמן עם טפרים.
+      </div>
+
+      <!-- Row 1: 3 to 9 = 6 -->
+      <div class="jump-exercise">
+        <div style="font-size:24px;font-weight:bold;color:#3D3D3D;min-width:150px;text-align:right;">מ-3 עד 9:</div>
+        <div style="flex:1;display:flex;align-items:center;gap:10px;direction:ltr;">
+          <div class="jump-start">3</div>
+          <div style="font-size:22px;color:#4A6741;">&#8594; ? קפיצות &#8594;</div>
+          <div class="jump-start" style="background:#4A6741;">9</div>
+        </div>
+        <div class="jump-answer-box">__</div>
+      </div>
+      <div style="font-size:20px;color:#aaa;margin-right:10px;margin-bottom:8px;">תשובה: 6</div>
+
+      <!-- Row 2: 15 to 10 = 5 -->
+      <div class="jump-exercise">
+        <div style="font-size:24px;font-weight:bold;color:#3D3D3D;min-width:150px;text-align:right;">מ-15 עד 10:</div>
+        <div style="flex:1;display:flex;align-items:center;gap:10px;direction:ltr;">
+          <div class="jump-start" style="background:#4A6741;">15</div>
+          <div style="font-size:22px;color:#E74C3C;">&#8592; ? קפיצות &#8592;</div>
+          <div class="jump-start">10</div>
+        </div>
+        <div class="jump-answer-box">__</div>
+      </div>
+      <div style="font-size:20px;color:#aaa;margin-right:10px;margin-bottom:8px;">תשובה: 5</div>
+
+      <!-- Row 3: 7 to 14 = 7 -->
+      <div class="jump-exercise">
+        <div style="font-size:24px;font-weight:bold;color:#3D3D3D;min-width:150px;text-align:right;">מ-7 עד 14:</div>
+        <div style="flex:1;display:flex;align-items:center;gap:10px;direction:ltr;">
+          <div class="jump-start">7</div>
+          <div style="font-size:22px;color:#4A6741;">&#8594; ? קפיצות &#8594;</div>
+          <div class="jump-start" style="background:#4A6741;">14</div>
+        </div>
+        <div class="jump-answer-box">__</div>
+      </div>
+      <div style="font-size:20px;color:#aaa;margin-right:10px;margin-bottom:8px;">תשובה: 7</div>
+
+      <!-- Row 4: 20 to 13 = 7 -->
+      <div class="jump-exercise">
+        <div style="font-size:24px;font-weight:bold;color:#3D3D3D;min-width:150px;text-align:right;">מ-20 עד 13:</div>
+        <div style="flex:1;display:flex;align-items:center;gap:10px;direction:ltr;">
+          <div class="jump-start" style="background:#4A6741;">20</div>
+          <div style="font-size:22px;color:#E74C3C;">&#8592; ? קפיצות &#8592;</div>
+          <div class="jump-start">13</div>
+        </div>
+        <div class="jump-answer-box">__</div>
+      </div>
+      <div style="font-size:20px;color:#aaa;margin-right:10px;">תשובה: 7</div>
+
+      <!-- Comic ch17 -->
+      <div class="comic-panel" style="margin-top:15px;grid-column:unset;">
+        <div class="comic-header">שיחה — כראמל וספ</div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-cramel">כראמל:</span>
+          <span class="speech-bubble bubble-cramel">ספ, כמה צינורות יש במנהרה הזאת?</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-sep">ספ:</span>
+          <span class="speech-bubble bubble-sep">שלושה-עשר. סימנתי אותם על ציר המספרים.</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-cramel">כראמל:</span>
+          <span class="speech-bubble bubble-cramel">ציר המספרים שימש אותך לסימון צינורות?</span>
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-sep">ספ:</span>
+          <span class="speech-bubble bubble-sep">ולנווט. ולזמן ההפסקה. הוא שימושי מאוד.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CH18: sequence — what's between -->
+    <div class="challenge">
+      <div class="challenge-number">18</div>
+      <h3>מה בין המספרים?</h3>
+      <p class="parent-instruction">בכל שורה יש שני מספרים. כמה מספרים יש ביניהם? רשמו אותם!</p>
+
+      <div class="placeholder" style="min-height:80px;margin-bottom:10px;">
+        איור: ציר המספרים על הרצפה, כראמל מראה על הפער בין שני מספרים.
+      </div>
+
+      <!-- Row 1: 3 and 7 → 4,5,6 -->
+      <div style="margin:12px 0;padding:15px;background:rgba(74,103,65,0.06);border-radius:8px;border:1px solid rgba(74,103,65,0.2);">
+        <div style="font-size:24px;font-weight:bold;color:#3D3D3D;margin-bottom:10px;">בין 3 ל-7:</div>
+        <div style="display:flex;align-items:center;gap:12px;direction:ltr;">
+          <div style="font-size:32px;font-weight:900;color:#E8941A;border:3px solid #E8941A;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;">3</div>
+          <div class="nl-blank"></div>
+          <div class="nl-blank"></div>
+          <div class="nl-blank"></div>
+          <div style="font-size:32px;font-weight:900;color:#E8941A;border:3px solid #E8941A;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;">7</div>
+        </div>
+        <div style="font-size:20px;color:#aaa;margin-top:8px;">תשובה: 4, 5, 6</div>
+      </div>
+
+      <!-- Row 2: 12 and 16 → 13,14,15 -->
+      <div style="margin:12px 0;padding:15px;background:rgba(74,103,65,0.06);border-radius:8px;border:1px solid rgba(74,103,65,0.2);">
+        <div style="font-size:24px;font-weight:bold;color:#3D3D3D;margin-bottom:10px;">בין 12 ל-16:</div>
+        <div style="display:flex;align-items:center;gap:12px;direction:ltr;">
+          <div style="font-size:28px;font-weight:900;color:#E8941A;border:3px solid #E8941A;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;">12</div>
+          <div class="nl-blank"></div>
+          <div class="nl-blank"></div>
+          <div class="nl-blank"></div>
+          <div style="font-size:28px;font-weight:900;color:#E8941A;border:3px solid #E8941A;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;">16</div>
+        </div>
+        <div style="font-size:20px;color:#aaa;margin-top:8px;">תשובה: 13, 14, 15</div>
+      </div>
+
+      <!-- Row 3: 8 and 11 → 9,10 -->
+      <div style="margin:12px 0;padding:15px;background:rgba(74,103,65,0.06);border-radius:8px;border:1px solid rgba(74,103,65,0.2);">
+        <div style="font-size:24px;font-weight:bold;color:#3D3D3D;margin-bottom:10px;">בין 8 ל-11:</div>
+        <div style="display:flex;align-items:center;gap:12px;direction:ltr;">
+          <div style="font-size:32px;font-weight:900;color:#E8941A;border:3px solid #E8941A;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;">8</div>
+          <div class="nl-blank"></div>
+          <div class="nl-blank"></div>
+          <div style="font-size:28px;font-weight:900;color:#E8941A;border:3px solid #E8941A;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;">11</div>
+        </div>
+        <div style="font-size:20px;color:#aaa;margin-top:8px;">תשובה: 9, 10</div>
+      </div>
+    </div>
+
+    <!-- CH19: find — Vigo's numbers on wall -->
+    <div class="challenge" style="grid-column:1/-1;">
+      <div class="challenge-number">19</div>
+      <h3>ויגו עקב את הציר</h3>
+      <p class="parent-instruction">ויגו עבר דרך המנהרה וסימן 6 מספרים על הקיר! מצאו אותם — ואז סדרו אותם על ציר המספרים מהקטן לגדול.</p>
+
+      <div class="tunnel-scene">
+        <div class="torch-icon" style="top:25px;right:50px;">&#128293;</div>
+        <div class="torch-icon" style="top:25px;left:50px;">&#128293;</div>
+        <div style="color:#FFB347;font-size:22px;margin-bottom:20px;text-align:center;font-weight:bold;">חפשו את המספרים שויגו שרט על הקיר!</div>
+
+        <div class="hidden-card" style="top:55px;right:120px;">14<br><span style="font-size:15px;color:#888;">ליד סוגר לפיד</span></div>
+        <div class="hidden-card" style="bottom:100px;right:200px;">6<br><span style="font-size:15px;color:#888;">בטלאי טחב</span></div>
+        <div class="hidden-card" style="top:50px;left:280px;">19<br><span style="font-size:15px;color:#888;">מעל דלת</span></div>
+        <div class="hidden-card" style="bottom:60px;left:80px;">3<br><span style="font-size:15px;color:#888;">על אבן הרצפה</span></div>
+        <div class="hidden-card" style="top:140px;left:500px;">11<br><span style="font-size:15px;color:#888;">ליד נטיפת מים</span></div>
+        <div class="hidden-card" style="bottom:110px;right:450px;">8<br><span style="font-size:15px;color:#888;">על קורת עץ</span></div>
+
+        <div class="placeholder" style="min-height:120px;margin-top:20px;background:rgba(28,18,8,0.6);border-color:#5A5A5A;color:#FFB347;">
+          איור מפורט: קיר מנהרה עמוקה עם 6 מספרים שרוטים על האבן — לפי המיקומים המצוינים. שרטים, טחב, לפידים ברקע. | מסופק ע״י מעצב
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <div style="font-size:26px;font-weight:bold;color:#3D3D3D;margin-bottom:10px;">עכשיו סדרו על ציר המספרים מהקטן לגדול:</div>
+        <div class="number-line-container">
+          <div class="number-line" style="flex-wrap:wrap;gap:5px;">
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>0</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>1</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>2</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-open"></div>3</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>4</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>5</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-open"></div>6</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>7</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-open"></div>8</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>9</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>10</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-open"></div>11</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>12</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>13</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-open"></div>14</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>15</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>16</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>17</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>18</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-open"></div>19</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>20</div>
+          </div>
+        </div>
+        <div style="font-size:20px;color:#aaa;margin-top:8px;">סמנו X על: 3, 6, 8, 11, 14, 19 (בסדר מהקטן לגדול)</div>
+      </div>
+    </div>
+
+    <!-- CH20: true-false jump statements -->
+    <div class="challenge">
+      <div class="challenge-number">20</div>
+      <h3>נכון או לא? — ציר הקפיצות</h3>
+      <p class="parent-instruction">אני אגיד משפט על קפיצות על ציר המספרים. נכון — פרצוף שמח. לא — פרצוף עצוב.</p>
+
+      <!-- TF 1: 4+5=9 → TRUE -->
+      <div class="tf-row">
+        <div class="tf-statement">4 ועוד 5 שווה 9</div>
+        <div class="tf-choice">
+          <div class="tf-face">&#128512;</div>
+          <div class="tf-face">&#128542;</div>
+        </div>
+      </div>
+      <div style="font-size:20px;color:#aaa;margin-bottom:8px;padding-right:15px;">תשובה: פרצוף שמח (נכון!)</div>
+
+      <!-- TF 2: 10-3=6 → FALSE (answer is 7) -->
+      <div class="tf-row">
+        <div class="tf-statement">10 פחות 3 שווה 6</div>
+        <div class="tf-choice">
+          <div class="tf-face">&#128512;</div>
+          <div class="tf-face">&#128542;</div>
+        </div>
+      </div>
+      <div style="font-size:20px;color:#aaa;margin-bottom:8px;padding-right:15px;">תשובה: פרצוף עצוב (תשובה נכונה: 7)</div>
+
+      <!-- TF 3: 7+7=14 → TRUE -->
+      <div class="tf-row">
+        <div class="tf-statement">7 ועוד 7 שווה 14</div>
+        <div class="tf-choice">
+          <div class="tf-face">&#128512;</div>
+          <div class="tf-face">&#128542;</div>
+        </div>
+      </div>
+      <div style="font-size:20px;color:#aaa;margin-bottom:8px;padding-right:15px;">תשובה: פרצוף שמח (נכון!)</div>
+
+      <!-- TF 4: 15-8=8 → FALSE (answer is 7) -->
+      <div class="tf-row">
+        <div class="tf-statement">15 פחות 8 שווה 8</div>
+        <div class="tf-choice">
+          <div class="tf-face">&#128512;</div>
+          <div class="tf-face">&#128542;</div>
+        </div>
+      </div>
+      <div style="font-size:20px;color:#aaa;padding-right:15px;">תשובה: פרצוף עצוב (תשובה נכונה: 7)</div>
+    </div>
+
+    <!-- CH21: connect equations to answers -->
+    <div class="challenge">
+      <div class="challenge-number">21</div>
+      <h3>חברו: תרגיל לתשובה</h3>
+      <p class="parent-instruction">חברו כל תרגיל לתשובה הנכונה שלו על ציר המספרים!</p>
+
+      <div style="display:flex;gap:40px;align-items:flex-start;margin-top:15px;">
+        <!-- Left: equations -->
+        <div style="flex:1;">
+          <div style="font-size:24px;font-weight:bold;color:#8B6914;margin-bottom:12px;">תרגילים:</div>
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div style="background:rgba(232,148,26,0.1);border:2px solid #E8941A;border-radius:8px;padding:15px;font-size:30px;font-weight:900;color:#3D3D3D;">6 + 4 =</div>
+            <div style="background:rgba(232,148,26,0.1);border:2px solid #E8941A;border-radius:8px;padding:15px;font-size:30px;font-weight:900;color:#3D3D3D;">13 - 3 =</div>
+            <div style="background:rgba(232,148,26,0.1);border:2px solid #E8941A;border-radius:8px;padding:15px;font-size:30px;font-weight:900;color:#3D3D3D;">8 + 5 =</div>
+            <div style="background:rgba(232,148,26,0.1);border:2px solid #E8941A;border-radius:8px;padding:15px;font-size:30px;font-weight:900;color:#3D3D3D;">16 - 6 =</div>
+          </div>
+        </div>
+        <!-- Right: answer circles -->
+        <div style="flex:1;">
+          <div style="font-size:24px;font-weight:bold;color:#8B6914;margin-bottom:12px;">תשובות:</div>
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="connect-number-circle" style="width:90px;height:90px;font-size:38px;">10</div>
+            <div class="connect-number-circle" style="width:90px;height:90px;font-size:38px;">13</div>
+            <div class="connect-number-circle" style="width:90px;height:90px;font-size:38px;">10</div>
+            <div class="connect-number-circle" style="width:90px;height:90px;font-size:38px;">10</div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:20px;color:#aaa;margin-top:15px;">תשובות: 6+4=10 | 13-3=10 | 8+5=13 | 16-6=10</div>
+      <div class="placeholder" style="min-height:60px;margin-top:10px;font-size:20px;">משכו קו מכל תרגיל לתשובה | שימו לב: שלוש תשובות הן 10!</div>
+    </div>
+
+    <!-- CH22: color even/odd (Barbara's number line) -->
+    <div class="challenge" style="grid-column:1/-1;">
+      <div class="challenge-number">22</div>
+      <h3>ציר ברברה</h3>
+      <p class="parent-instruction">ברברה מנהלת את המנהרה 40 שנה. היא רוצה לצבוע: כל מספר זוגי — ירוק, כל מספר אי-זוגי — כתום. עזרו לה!</p>
+
+      <div class="placeholder" style="min-height:80px;margin-bottom:15px;">
+        איור: ברברה עומדת עם ידיים שלובות ומסתכלת על ציר המספרים בסיפוק זהיר.
+      </div>
+
+      <div class="color-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#27AE60;"></div><span style="font-size:26px;font-weight:bold;color:#27AE60;">זוגי = ירוק</span></div>
+        <div class="legend-item"><div class="legend-dot" style="background:#E8941A;"></div><span style="font-size:26px;font-weight:bold;color:#E8941A;">אי-זוגי = כתום</span></div>
+      </div>
+
+      <div class="color-nl-container">
+        <div class="color-circle">0</div>
+        <div class="color-circle">1</div>
+        <div class="color-circle">2</div>
+        <div class="color-circle">3</div>
+        <div class="color-circle">4</div>
+        <div class="color-circle">5</div>
+        <div class="color-circle">6</div>
+        <div class="color-circle">7</div>
+        <div class="color-circle">8</div>
+        <div class="color-circle">9</div>
+        <div class="color-circle">10</div>
+        <div class="color-circle">11</div>
+        <div class="color-circle">12</div>
+        <div class="color-circle">13</div>
+        <div class="color-circle">14</div>
+        <div class="color-circle">15</div>
+        <div class="color-circle">16</div>
+        <div class="color-circle">17</div>
+        <div class="color-circle">18</div>
+        <div class="color-circle">19</div>
+        <div class="color-circle">20</div>
+      </div>
+      <div style="font-size:20px;color:#aaa;margin-top:15px;">ירוק (זוגי): 0,2,4,6,8,10,12,14,16,18,20 | כתום (אי-זוגי): 1,3,5,7,9,11,13,15,17,19</div>
+    </div>
+
+    <!-- CH23: sequence — 4 chains on old door -->
+    <div class="challenge" style="grid-column:1/-1;">
+      <div class="challenge-number">23</div>
+      <h3>הדלת הסודית</h3>
+      <p class="parent-instruction">בסוף המנהרה יש דלת עם 4 שרשראות של מספרים. כל שרשרת חסרה מספר! מלאו אותם כדי לפתוח!</p>
+
+      <div class="placeholder" style="min-height:100px;margin-bottom:20px;">
+        איור: דלת עץ ישנה בסוף המנהרה עם 4 שרשראות של מספרים. שריטות ויגו על מסגרת הדלת. לפיד על הקיר מאיר את הדלת.
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:25px;">
+
+        <!-- Chain 1: 5, __, 9 (jump 2, missing 7) -->
+        <div style="padding:20px;background:rgba(74,103,65,0.06);border-radius:12px;border:2px solid rgba(74,103,65,0.25);">
+          <div style="font-size:24px;font-weight:bold;color:#4A6741;margin-bottom:12px;">שרשרת 1 — קפיצות של 2:</div>
+          <div class="chain-row">
+            <div class="chain-link">5</div>
+            <div style="width:20px;"></div>
+            <div class="chain-blank">__</div>
+            <div style="width:20px;"></div>
+            <div class="chain-link">9</div>
+          </div>
+          <div style="font-size:20px;color:#aaa;margin-top:8px;">תשובה: 7</div>
+        </div>
+
+        <!-- Chain 2: 12, 14, __, 18 (missing 16) -->
+        <div style="padding:20px;background:rgba(74,103,65,0.06);border-radius:12px;border:2px solid rgba(74,103,65,0.25);">
+          <div style="font-size:24px;font-weight:bold;color:#4A6741;margin-bottom:12px;">שרשרת 2 — קפיצות של 2:</div>
+          <div class="chain-row">
+            <div class="chain-link">12</div>
+            <div style="width:12px;"></div>
+            <div class="chain-link">14</div>
+            <div style="width:12px;"></div>
+            <div class="chain-blank">__</div>
+            <div style="width:12px;"></div>
+            <div class="chain-link">18</div>
+          </div>
+          <div style="font-size:20px;color:#aaa;margin-top:8px;">תשובה: 16</div>
+        </div>
+
+        <!-- Chain 3: 3, 6, 9, __ (jump 3, missing 12) -->
+        <div style="padding:20px;background:rgba(74,103,65,0.06);border-radius:12px;border:2px solid rgba(74,103,65,0.25);">
+          <div style="font-size:24px;font-weight:bold;color:#4A6741;margin-bottom:12px;">שרשרת 3 — קפיצות של 3:</div>
+          <div class="chain-row">
+            <div class="chain-link">3</div>
+            <div style="width:12px;"></div>
+            <div class="chain-link">6</div>
+            <div style="width:12px;"></div>
+            <div class="chain-link">9</div>
+            <div style="width:12px;"></div>
+            <div class="chain-blank">__</div>
+          </div>
+          <div style="font-size:20px;color:#aaa;margin-top:8px;">תשובה: 12</div>
+        </div>
+
+        <!-- Chain 4: 20, __, 16, 14 (backward jump 2, missing 18) -->
+        <div style="padding:20px;background:rgba(74,103,65,0.06);border-radius:12px;border:2px solid rgba(74,103,65,0.25);">
+          <div style="font-size:24px;font-weight:bold;color:#4A6741;margin-bottom:12px;">שרשרת 4 — קפיצות אחורה של 2:</div>
+          <div class="chain-row">
+            <div class="chain-link">20</div>
+            <div style="width:12px;"></div>
+            <div class="chain-blank">__</div>
+            <div style="width:12px;"></div>
+            <div class="chain-link">16</div>
+            <div style="width:12px;"></div>
+            <div class="chain-link">14</div>
+          </div>
+          <div style="font-size:20px;color:#aaa;margin-top:8px;">תשובה: 18</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end challenges-grid -->
+
+  <!-- ============================================================ -->
+  <!-- REAL LIFE ACTION                                              -->
+  <!-- ============================================================ -->
+  <div class="real-life-section">
+    <div class="real-life-title">משימת ציר המספרים של כראמל</div>
+
+    <div style="display:flex;gap:40px;align-items:flex-start;">
+      <div class="placeholder" style="width:220px;height:220px;min-height:auto;flex-shrink:0;border-radius:12px;border-color:#4A6741;">
+        איור: כראמל ממליץ בהתלהבות — חתול לבן-כתום עם משקפיים, מצביע על הרצפה בשמחה | מסופק ע״י בעל המוצר
+      </div>
+      <div style="flex:1;">
+        <p style="font-size:28px;line-height:1.8;color:#1B1B1B;">
+          <strong>כראמל אומר: מיוחד שבמיוחד — ציר מספרים חי!</strong><br><br>
+          ההורה עוזר לסמן על הרצפה (בסרט נייר או בגיר) ציר מספרים מ-0 עד 10.<br>
+          הילד/ה עומד/ת על 0.<br>
+          ההורה אומר: <strong>"קדימה 3!"</strong> — הילד/ה קופץ/ת 3 קפיצות קדימה ועוצר/ת.<br>
+          <strong>"על איזה מספר אתה עומד?"</strong><br>
+          ואז: <strong>"אחורה 2!"</strong> — וכן הלאה.<br>
+          5 סיבובים. ואז הילד/ה מנחה את ההורה!
+        </p>
+      </div>
+    </div>
+
+    <div class="parent-reward">
+      <strong>להורה:</strong> כשהילד/ה ינחה אתכם בעצמם/ן — הם/ן כבר שולטים/ות בציר המספרים. הגיע הזמן לפרס על מהלך כה מוצלח!
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FINALE: גלגל ברזל עתיק                                       -->
+  <!-- ============================================================ -->
+  <div class="finale-section">
+    <div class="finale-title">גלגל הברזל העתיק</div>
+
+    <!-- Pre-finale comic panels -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:30px;">
+      <div class="comic-panel" style="margin:0;">
+        <div class="comic-header">גברת בלום — בכעס</div>
+        <div class="placeholder" style="min-height:100px;margin-bottom:10px;">
+          איור: גברת בלום במנהרה, פנס נדנדן, מפתחות מקשקשים, פניה אדומים, מצביעה על כראמל.
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-bloom">גברת בלום:</span>
+          <span class="speech-bubble bubble-bloom">מה זה השטויות האלה?! אף אחד לא אמור לגעת בגלגל הברזל! אני אורה — תצאו!</span>
+        </div>
+      </div>
+
+      <div class="comic-panel" style="margin:0;">
+        <div class="comic-header">כראמל — מחויך</div>
+        <div class="placeholder" style="min-height:100px;margin-bottom:10px;">
+          איור: כראמל עומד על כתף ספ כדי להגיע לגלגל, מסתכל על גברת בלום בביטחון.
+        </div>
+        <div class="dialogue-line">
+          <span class="speaker-name speaker-cramel">כראמל:</span>
+          <span class="speech-bubble bubble-cramel">גברת בלום, נסית למחוק את ציר המספרים שלנו. ספ צבע אותו מחדש. ועכשיו אנחנו נפתח את הגלגל. בגדול יותר.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Iron wheel visual -->
+    <div style="display:flex;justify-content:center;margin:30px 0;">
+      <div class="wheel-visual">
+        <div class="wheel-spoke" style="transform:rotate(0deg);"></div>
+        <div class="wheel-spoke" style="transform:rotate(45deg);"></div>
+        <div class="wheel-spoke" style="transform:rotate(90deg);"></div>
+        <div class="wheel-spoke" style="transform:rotate(135deg);"></div>
+        <div class="wheel-center">&#9881;</div>
+      </div>
+    </div>
+
+    <div style="background:rgba(232,148,26,0.1);border:3px solid #E8941A;border-radius:12px;padding:25px;margin-bottom:30px;text-align:center;">
+      <p style="font-size:30px;color:#FFF8E7;line-height:1.7;">
+        כראמל לוחש: <strong>גלגל הברזל!</strong> ויש אומר שהקוד קשור לציר המספרים. 4 שאלות, 4 ספרות. תזוזו על הציר — ותמצאו.
+      </p>
+    </div>
+
+    <!-- 4 finale steps in grid -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-bottom:30px;">
+
+      <!-- Step 1: start 1, jump 2 forward → 3 -->
+      <div class="finale-step">
+        <div class="finale-step-num">1</div>
+        <p>על ציר המספרים, מתחילים ב-1 וקופצים קדימה 2 פעמים. על איזה מספר עוצרים?</p>
+        <div class="number-line-container" style="background:rgba(255,255,255,0.05);">
+          <div class="number-line" style="direction:ltr;padding:10px;">
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>0</div>
+            <div class="nl-number nl-number-sm"><div style="width:14px;height:14px;border:2px solid #E8941A;border-radius:50%;background:#E8941A;"></div><span style="color:#E8941A;font-weight:900;">1</span></div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>2</div>
+            <div class="nl-number nl-number-sm"><div style="width:14px;height:14px;border:2px solid #FFB347;border-radius:50%;background:#FFB347;"></div><span style="color:#FFB347;font-weight:900;">3</span></div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>4</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>5</div>
+          </div>
+          <div style="font-size:20px;color:#FFB347;text-align:center;">1 &#8594; 2 &#8594; 3</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:15px;margin-top:15px;">
+          <span style="font-size:26px;color:#FFF8E7;font-weight:bold;">ספרה ראשונה:</span>
+          <div class="jump-answer-box" style="background:rgba(255,248,231,0.1);border-color:#FFB347;color:#FFB347;font-size:32px;">__</div>
+          <span style="font-size:22px;color:#aaa;">תשובה: 3</span>
+        </div>
+      </div>
+
+      <!-- Step 2: start 12, jump 5 backward → 7 -->
+      <div class="finale-step">
+        <div class="finale-step-num">2</div>
+        <p>על ציר המספרים, מתחילים ב-12 וקופצים אחורה 5 פעמים. איפה מסתיימים?</p>
+        <div class="number-line-container" style="background:rgba(255,255,255,0.05);">
+          <div class="number-line" style="direction:ltr;padding:10px;">
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>6</div>
+            <div class="nl-number nl-number-sm"><div style="width:14px;height:14px;border:2px solid #FFB347;border-radius:50%;background:#FFB347;"></div><span style="color:#FFB347;font-weight:900;">7</span></div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>8</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>9</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>10</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>11</div>
+            <div class="nl-number nl-number-sm"><div style="width:14px;height:14px;border:2px solid #E8941A;border-radius:50%;background:#E8941A;"></div><span style="color:#E8941A;font-weight:900;">12</span></div>
+          </div>
+          <div style="font-size:20px;color:#FFB347;text-align:center;">12 &#8592; 11 &#8592; 10 &#8592; 9 &#8592; 8 &#8592; 7</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:15px;margin-top:15px;">
+          <span style="font-size:26px;color:#FFF8E7;font-weight:bold;">ספרה שנייה:</span>
+          <div class="jump-answer-box" style="background:rgba(255,248,231,0.1);border-color:#FFB347;color:#FFB347;font-size:32px;">__</div>
+          <span style="font-size:22px;color:#aaa;">תשובה: 7</span>
+        </div>
+      </div>
+
+      <!-- Step 3: from 10 to 15 = 5 jumps -->
+      <div class="finale-step">
+        <div class="finale-step-num">3</div>
+        <p>כמה קפיצות צריך מ-10 עד 15 על ציר המספרים?</p>
+        <div class="number-line-container" style="background:rgba(255,255,255,0.05);">
+          <div class="number-line" style="direction:ltr;padding:10px;">
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>8</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>9</div>
+            <div class="nl-number nl-number-sm"><div style="width:14px;height:14px;border:2px solid #2980B9;border-radius:50%;background:#2980B9;"></div><span style="color:#2980B9;font-weight:900;">10</span></div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>11</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>12</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>13</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>14</div>
+            <div class="nl-number nl-number-sm"><div style="width:14px;height:14px;border:2px solid #FFB347;border-radius:50%;background:#FFB347;"></div><span style="color:#FFB347;font-weight:900;">15</span></div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>16</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>17</div>
+          </div>
+          <div style="font-size:20px;color:#FFB347;text-align:center;">10&#8594;11&#8594;12&#8594;13&#8594;14&#8594;15 = 5 קפיצות</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:15px;margin-top:15px;">
+          <span style="font-size:26px;color:#FFF8E7;font-weight:bold;">ספרה שלישית:</span>
+          <div class="jump-answer-box" style="background:rgba(255,248,231,0.1);border-color:#FFB347;color:#FFB347;font-size:32px;">__</div>
+          <span style="font-size:22px;color:#aaa;">תשובה: 5</span>
+        </div>
+      </div>
+
+      <!-- Step 4: from 3 to 11 = 8 jumps -->
+      <div class="finale-step">
+        <div class="finale-step-num">4</div>
+        <p>כמה קפיצות צריך מ-3 עד 11 על ציר המספרים?</p>
+        <div class="number-line-container" style="background:rgba(255,255,255,0.05);">
+          <div class="number-line" style="direction:ltr;padding:10px;flex-wrap:wrap;gap:4px;">
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>0</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>1</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>2</div>
+            <div class="nl-number nl-number-sm"><div style="width:14px;height:14px;border:2px solid #2980B9;border-radius:50%;background:#2980B9;"></div><span style="color:#2980B9;font-weight:900;">3</span></div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>4</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>5</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>6</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>7</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>8</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>9</div>
+            <div class="nl-number nl-number-sm"><div class="nl-dot-gray"></div>10</div>
+            <div class="nl-number nl-number-sm"><div style="width:14px;height:14px;border:2px solid #FFB347;border-radius:50%;background:#FFB347;"></div><span style="color:#FFB347;font-weight:900;">11</span></div>
+          </div>
+          <div style="font-size:20px;color:#FFB347;text-align:center;">3&#8594;4&#8594;5&#8594;6&#8594;7&#8594;8&#8594;9&#8594;10&#8594;11 = 8 קפיצות</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:15px;margin-top:15px;">
+          <span style="font-size:26px;color:#FFF8E7;font-weight:bold;">ספרה רביעית:</span>
+          <div class="jump-answer-box" style="background:rgba(255,248,231,0.1);border-color:#FFB347;color:#FFB347;font-size:32px;">__</div>
+          <span style="font-size:22px;color:#aaa;">תשובה: 8</span>
+        </div>
+      </div>
+
+    </div><!-- end 4 steps grid -->
+
+    <!-- Code box -->
+    <div style="text-align:center;margin:30px 0;">
+      <div style="font-size:34px;color:#FFF8E7;font-weight:bold;margin-bottom:20px;">הקוד הסודי שלך הוא:</div>
+      <div class="code-box">
+        <div class="code-digit">3</div>
+        <div class="code-digit">7</div>
+        <div class="code-digit">5</div>
+        <div class="code-digit">8</div>
+      </div>
+    </div>
+
+    <!-- Cramel closing dialogue -->
+    <div class="cramel-closing">
+      הגלגל מסתובב! הדלת נפתחת! ויגו עבר דרך כאן — אבל אנחנו חכמים ממנו. יודעים לנוע על ציר המספרים קדימה ואחורה. הכניסו את הקוד. אני כבר בצד השני.
+    </div>
+
+    <!-- QR + URL -->
+    <div class="qr-section">
+      <div class="qr-placeholder">
+        QR Code<br>CramelAcademy<br>מסופק ע״י בעל המוצר
+      </div>
+      <div style="flex:1;text-align:center;">
+        <div style="font-size:30px;color:#FFF8E7;margin-bottom:10px;">סרקו את הברקוד — או היכנסו ל:</div>
+        <div class="qr-url">CramelAcademy.co.il</div>
+        <div class="enter-code-label">הכניסו את הקוד</div>
+      </div>
+    </div>
+
+    <!-- Mystery clue -->
+    <div class="mystery-clue">
+      <strong style="color:#FFB347;">רמז מסתורי:</strong> על הקיר ליד הגלגל — טביעות אצבע. שלוש טביעות. ובמרכז: סימן של טבעת. מי חובש טבעת בטירת ג׳רום?
+    </div>
+
+  </div><!-- end finale-section -->
+
+</div><!-- end map-body -->
+
+</body>
+</html>

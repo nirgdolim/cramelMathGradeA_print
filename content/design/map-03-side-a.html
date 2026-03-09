@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=0.25">
+<title>מפה 3 — צד א׳ — מטבח הטירה</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    overflow: auto;
+    background: #2a2a2a;
+  }
+
+  body {
+    width: 4961px;
+    height: 3508px;
+    overflow: visible;
+    position: relative;
+    margin: 40px auto;
+    background-color: #F5E6C4;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    direction: rtl;
+    font-family: 'Rubik', 'Secular One', Arial, sans-serif;
+  }
+
+  /* ===== DESIGNER NOTES (not printed) ===== */
+  .designer-notes {
+    background: #E8F4FD;
+    border: 3px solid #2980B9;
+    padding: 40px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    direction: rtl;
+  }
+  .designer-notes h1 { color: #2980B9; font-size: 36px; margin-bottom: 20px; }
+  .designer-notes h2 { color: #2980B9; font-size: 28px; margin: 20px 0 10px; }
+  .designer-notes ul { margin-right: 30px; font-size: 22px; line-height: 1.8; }
+  .designer-notes p { font-size: 22px; line-height: 1.6; }
+  .color-swatch { display: inline-block; width: 40px; height: 40px; border-radius: 8px; border: 2px solid #333; vertical-align: middle; margin-left: 10px; }
+
+  /* ===== MAP BODY ===== */
+  .map-body {
+    padding: 40px 60px;
+    position: relative;
+  }
+
+  /* ===== TOP STRIP ===== */
+  .top-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 220px;
+    padding: 0 40px;
+    border-bottom: 4px solid #D4AF37;
+    margin-bottom: 30px;
+  }
+
+  /* ===== PLACEHOLDER BOXES ===== */
+  .placeholder {
+    border: 3px dashed #999;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: #555;
+    font-size: 24px;
+    font-family: Arial;
+    min-height: 200px;
+  }
+
+  /* ===== INTRO SECTION ===== */
+  .intro-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin: 20px 0 30px;
+    padding: 30px;
+    background: rgba(255,255,255,0.5);
+    border: 3px solid #8B4513;
+    border-radius: 16px;
+  }
+
+  /* ===== CHALLENGE ZONES ===== */
+  .challenges-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-right: 160px;
+  }
+
+  .challenge {
+    border: 3px solid #1B3A6B;
+    border-radius: 12px;
+    background: white;
+    padding: 30px;
+    position: relative;
+  }
+
+  .challenge-number {
+    position: absolute;
+    top: -25px; right: 30px;
+    background: #1B3A6B;
+    color: white;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; font-weight: 900;
+  }
+
+  .challenge h3 {
+    color: #1B3A6B;
+    font-size: 36px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+    font-family: 'Secular One', sans-serif;
+  }
+
+  .parent-instruction {
+    background: #FFF8E1;
+    border-right: 5px solid #F5891E;
+    padding: 15px 20px;
+    font-size: 28px;
+    color: #1B1B1B;
+    margin-bottom: 15px;
+    line-height: 1.5;
+  }
+
+  .response-area {
+    border: 2px dashed #999;
+    background: #FAFAFA;
+    min-height: 150px;
+    margin-top: 20px;
+    border-radius: 8px;
+  }
+
+  /* ===== TRACE CHALLENGES ===== */
+  .trace-symbol {
+    font-size: 300px;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 4px #CCCCCC;
+    line-height: 1;
+    display: inline-block;
+  }
+
+  .trace-note {
+    color: #888;
+    font-size: 22px;
+    margin-top: 10px;
+  }
+
+  .cramel-commentary {
+    background: #FFF3E0;
+    border: 2px solid #F5891E;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 26px;
+    margin-top: 10px;
+  }
+
+  .practice-boxes {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .practice-box {
+    width: 470px;
+    height: 470px;
+    border: 2px dashed #ccc;
+    background: #fafafa;
+    border-radius: 8px;
+  }
+
+  /* ===== COMIC PANELS ===== */
+  .comic-panel {
+    border: 4px solid #1B3A6B;
+    border-radius: 8px;
+    background: #FFF8F0;
+    padding: 25px;
+    margin: 15px 0;
+    grid-column: 1 / -1;
+  }
+
+  .comic-header {
+    font-size: 22px;
+    color: #888;
+    margin-bottom: 15px;
+  }
+
+  .dialogue-line {
+    display: flex;
+    align-items: flex-start;
+    margin: 10px 0;
+    gap: 15px;
+  }
+
+  .speaker-name {
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .speech-bubble {
+    background: white;
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 26px;
+    flex: 1;
+    line-height: 1.4;
+  }
+
+  /* Character colors */
+  .speaker-cramel { background: #F5891E; }
+  .speaker-bloom { background: #1B3A6B; }
+  .speaker-gol { background: #8B4513; }
+  .speaker-franco { background: #2C3E50; }
+  .speaker-vish { background: #27AE60; }
+  .speaker-elel { background: #9B59B6; }
+  .speaker-chang { background: #D4AF37; }
+
+  .bubble-cramel { border-color: #F5891E; }
+  .bubble-bloom { border-color: #1B3A6B; }
+  .bubble-gol { border-color: #8B4513; }
+  .bubble-franco { border-color: #2C3E50; }
+  .bubble-vish { border-color: #27AE60; }
+  .bubble-elel { border-color: #9B59B6; }
+  .bubble-chang { border-color: #D4AF37; }
+
+  /* ===== ADVENTURE PATH ===== */
+  .adventure-path {
+    position: absolute;
+    left: 100px;
+    top: 0;
+    bottom: 0;
+    border-left: 6px dashed #D4AF37;
+  }
+
+  .path-stop {
+    position: absolute;
+    left: 75px;
+    width: 50px; height: 50px;
+    background: #1B3A6B;
+    border-radius: 50%;
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: bold;
+  }
+
+  /* ===== MISSION LETTER ===== */
+  .mission-letter {
+    background: #FFF8E1;
+    border: 3px solid #D4AF37;
+    border-radius: 16px;
+    padding: 30px 40px;
+    margin: 20px 0;
+    max-width: 2200px;
+  }
+  .mission-letter h3 {
+    color: #8B4513;
+    font-size: 32px;
+    margin-bottom: 15px;
+    font-family: 'Secular One', sans-serif;
+  }
+  .mission-letter p {
+    font-size: 26px;
+    line-height: 1.7;
+    color: #1B1B1B;
+  }
+  .mission-letter .signature {
+    font-size: 28px;
+    font-weight: 700;
+    color: #F5891E;
+    margin-top: 15px;
+  }
+
+  /* ===== COMPARISON SYMBOLS ===== */
+  .comparison-symbol {
+    font-size: 80px;
+    font-weight: 900;
+    color: #1B3A6B;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- DESIGNER NOTES — NOT PRINTED — FOR DESIGNER ONLY             -->
+<!-- ============================================================ -->
+<div class="designer-notes">
+  <h1>הנחיות למעצב — אנא קרא לפני התחלה</h1>
+  <p style="color: red; font-weight: bold;">חלק זה לא מופיע במפה המודפסת — למעצב בלבד</p>
+
+  <h2>מפרט הדפסה</h2>
+  <ul>
+    <li>גודל: A3 לנדסקייפ, 420mm x 297mm</li>
+    <li>רזולוציה: 300dpi (4961 x 3508px)</li>
+    <li>שוליים בטוחים: 5mm מכל צד</li>
+    <li>הדפסה: שני צדדים (Side A + Side B = גיליון אחד)</li>
+    <li>שימוש חד פעמי — הילד כותב, מצייר וסומן ישירות על המפה</li>
+  </ul>
+
+  <h2>פלטת צבעים</h2>
+  <ul>
+    <li><span class="color-swatch" style="background:#F5891E;"></span> כתום — Orange #F5891E</li>
+    <li><span class="color-swatch" style="background:#1B3A6B;"></span> כחול כהה — Navy #1B3A6B</li>
+    <li><span class="color-swatch" style="background:#F5E6C4;"></span> קרם/קלף — Cream #F5E6C4</li>
+    <li><span class="color-swatch" style="background:#D4AF37;"></span> זהב — Gold #D4AF37</li>
+    <li><span class="color-swatch" style="background:#8B4513;"></span> חום — Brown #8B4513</li>
+    <li><span class="color-swatch" style="background:#1B1B1B;"></span> טקסט כהה — Dark #1B1B1B</li>
+  </ul>
+
+  <h2>טיפוגרפיה</h2>
+  <ul>
+    <li>גופן ראשי: Rubik (Google Fonts) — עברית, RTL</li>
+    <li>גופן כותרות: Secular One</li>
+    <li>מספרי אתגרים: עגול ממולא כחול כהה, מספר לבן</li>
+    <li>הוראות הורה: 14–16pt, ברור וקריא</li>
+    <li>סימני השוואה (>, <, =): גדולים מאוד ומודגשים בכל מקום שהם מופיעים. ידידותיים לילדים.</li>
+  </ul>
+
+  <h2>אווירה כללית</h2>
+  <p>Warm kitchen tones: copper, cream, terracotta, warm wood. Steam rising from pots. Golden light from a fireplace. Pops of color from fruits and vegetables.</p>
+
+  <h2>אלמנטי מטבח</h2>
+  <p>Large stone kitchen with hanging copper pots and pans, a big wooden table, a fireplace with cauldron, shelves of jars and bottles, a pantry door, rolling pins, bowls of fruit, a recipe cabinet with chain lock, hanging herbs and garlic.</p>
+
+  <h2>מראה כראמל</h2>
+  <p>White and orange cat with glasses. In the kitchen: wearing a small chef's hat in some panels, sitting on countertops, sniffing at pots. In margins — peeking into ovens, batting at hanging utensils.</p>
+
+  <h2>פאנלי קומיקס</h2>
+  <p>Rectangular bordered boxes. Characters in kitchen setting. Style: expressive, cartoonish, fun.</p>
+
+  <h2>פרנקו</h2>
+  <p>Standing tall, chest puffed out, inspecting everything. Clipboard or magnifying glass. Always looks overly serious.</p>
+
+  <h2>צ׳אנג</h2>
+  <p>Castle cook. Cheerful, round-faced, wearing a full chef's outfit. Surrounded by pots and ingredients.</p>
+
+  <h2>שביל הרפתקה</h2>
+  <p>A flour-dusted trail across the kitchen floor, with numbered stops at each challenge.</p>
+
+  <h2>לוגואים ואיורי דמויות</h2>
+  <p style="color:red; font-weight:bold;">כל הלוגואים ואיורי הדמויות מסופקים ע״י בעל המוצר (ניר). השתמש בקופסאות placeholder כפי שמוצג ב-HTML.</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- MAP CONTENT STARTS HERE                                       -->
+<!-- ============================================================ -->
+<div class="map-body">
+
+  <!-- ===== ADVENTURE PATH (left margin) ===== -->
+  <div class="adventure-path">
+    <div class="path-stop" style="top: 80px;">1</div>
+    <div class="path-stop" style="top: 260px;">2</div>
+    <div class="path-stop" style="top: 440px;">3</div>
+    <div class="path-stop" style="top: 620px;">4</div>
+    <div class="path-stop" style="top: 800px;">5</div>
+    <div class="path-stop" style="top: 980px;">6</div>
+    <div class="path-stop" style="top: 1160px;">7</div>
+    <div class="path-stop" style="top: 1340px;">8</div>
+    <div class="path-stop" style="top: 1520px;">9</div>
+    <div class="path-stop" style="top: 1700px;">10</div>
+    <div class="path-stop" style="top: 1880px;">11</div>
+    <div class="path-stop" style="top: 2060px;">12</div>
+  </div>
+
+  <!-- ===== TOP STRIP ===== -->
+  <div class="top-strip">
+    <!-- Logo right: Cramel Hebrew -->
+    <div class="placeholder" style="width: 350px; height: 180px; min-height: auto;">
+      לוגו כראמל — טקסט עברי כתום מודגש | מסופק על ידי בעל המוצר
+    </div>
+
+    <!-- Title center -->
+    <div style="text-align: center; flex: 1;">
+      <h1 style="font-family: 'Secular One', sans-serif; font-size: 72px; color: #1B3A6B; margin-bottom: 8px;">
+        מפה 3 — מטבח הטירה
+      </h1>
+      <h2 style="font-family: 'Rubik', sans-serif; font-size: 36px; color: #8B4513;">
+        גדול מ / קטן מ / שווה ל · צד א׳
+      </h2>
+    </div>
+
+    <!-- Logo left: CRAMEL ACADEMY -->
+    <div class="placeholder" style="width: 350px; height: 180px; min-height: auto;">
+      לוגו CRAMEL ACADEMY — צהוב/כחול/קשת | מסופק על ידי בעל המוצר
+    </div>
+  </div>
+
+  <!-- ===== INTRO: Parent Intro + Cramel ===== -->
+  <div class="intro-section">
+    <div class="placeholder" style="width: 250px; height: 250px; min-height: auto; flex-shrink: 0; border-radius: 16px;">
+      איור כראמל — חתול לבן-כתום עם משקפיים, עם כובע שף קטן, יושב על משטח מטבח ליד סיר מהביל | מסופק על ידי בעל המוצר
+    </div>
+    <div style="flex: 1;">
+      <p style="font-size: 30px; line-height: 1.8; color: #1B1B1B;">
+        ברוכים הבאים למטבח הטירה! כאן מכינים את כל האוכל של טירת ג׳רום.<br>
+        הפעם נלמד דבר חשוב: מה יותר גדול? מה יותר קטן? ומתי שני דברים שווים?<br>
+        גול כבר ממתין במטבח. הוא אוהב אוכל. מאוד. אבל גם פרנקו הגיע — לבדוק שהכל בסדר. חד וחלק.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== MISSION LETTER ===== -->
+  <div class="mission-letter">
+    <h3>תדריך משימה</h3>
+    <p>
+      כראמל אומר: המטבח הוא המקום הבא בחקירה. מישהו חשוד היה כאן — ונשארו סימנים. אבל לפני שנחקור, צריך ללמוד להשוות. מה גדול? מה קטן? מה שווה? בואו!
+    </p>
+    <p class="signature">— כראמל</p>
+  </div>
+
+  <!-- ===== STORY INTRO ===== -->
+  <div style="background: rgba(255,255,255,0.5); border: 2px solid #8B4513; border-radius: 12px; padding: 25px; margin-bottom: 20px; font-size: 26px; line-height: 1.7; color: #1B1B1B;">
+    כראמל פותח את דלת המטבח הכבדה. ריח של מרק חם ולחם טרי. צ׳אנג, הטבח, עומד ליד הסיר הגדול. ״מישהו נכנס למטבח בלילה,״ הוא אומר. ״ולקח כפיות. מי לוקח כפיות?!״
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- CHALLENGES 1–12                                              -->
+  <!-- ============================================================ -->
+  <div class="challenges-grid">
+
+    <!-- ===== CHALLENGE 1: איפה יש יותר? (circle) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">1</div>
+      <h3>איפה יש יותר?</h3>
+      <p class="parent-instruction">הסתכלו על שתי הקבוצות בכל שורה. הקיפו את הקבוצה שיש בה יותר — הקבוצה הגדולה יותר!</p>
+      <div class="placeholder" style="min-height: 280px;">
+        איור: 3 שורות, בכל שורה שתי קבוצות של חפצי מטבח מופרדות ברווח.<br>
+        שורה 1: קבוצה שמאלית: 3 תפוחים, קבוצה ימנית: 5 תפוחים.<br>
+        שורה 2: קבוצה שמאלית: 4 עוגיות, קבוצה ימנית: 2 עוגיות.<br>
+        שורה 3: קבוצה שמאלית: 1 קאפקייק, קבוצה ימנית: 6 קאפקייקים.<br>
+        החפצים גדולים, מופרדים בבירור, קלים לספירה. כל קבוצה בתוך אזור ממוסגר.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 2: שרטוט הסימן > (trace) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">2</div>
+      <h3>שרטוט הסימן &gt;</h3>
+      <p class="parent-instruction">זה הסימן ״גדול מ״: &gt;. הוא נפתח לצד הגדול! שרטטו אותו!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <div class="trace-symbol" style="font-size: 300px;">&gt;</div>
+          <div class="trace-note">כיוון הכתיבה: קו עליון מתחיל מלמעלה-שמאל לאמצע-ימין, קו תחתון מאמצע-ימין ללמטה-שמאל</div>
+        </div>
+        <div class="placeholder" style="width: 250px; min-height: 200px;">
+          איור: דוגמה קטנה: 5 &gt; 3 עם 5 תפוחים ו-3 תפוחים.<br>
+          הסימן &gt; גדול ומודגש מאוד ביניהם.
+        </div>
+      </div>
+
+      <div class="cramel-commentary">הסימן הזה כמו פה פתוח. הוא תמיד פתוח לצד שיש בו יותר!</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL (after challenges 1-2): כראמל + פרנקו ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-franco">פרנקו:</span>
+        <span class="speech-bubble bubble-franco">אני מבצע ביקורת במטבח. הכל צריך להיות בסדר. חד וחלק.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">ביקורת? אתה בודק אם יש מספיק עוגיות?</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-franco">פרנקו:</span>
+        <span class="speech-bubble bubble-franco">אני בודק שהכל שווה, מסודר, ומדויק. חד וחלק.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">...אז כן. עוגיות.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 3: התנין הרעב (true-false) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">3</div>
+      <h3>התנין הרעב</h3>
+      <p class="parent-instruction">התנין הרעב תמיד פותח את הפה לצד שיש בו יותר אוכל! הסתכלו על הציור — התנין פתח את הפה נכון? אם כן — הקיפו פרצוף שמח. אם לא — הקיפו פרצוף עצוב.</p>
+      <div class="placeholder" style="min-height: 350px;">
+        איור: 4 שורות. בכל שורה שתי קבוצות של פירות עם פה תנין מצויר (הסימן &gt; או &lt; מצויר כתנין) ביניהם, ופרצוף שמח/עצוב מימין.<br>
+        שורה 1: 6 תותים [תנין פונה שמאלה, פה פתוח ל-6] 2 תותים — נכון.<br>
+        שורה 2: 3 בננות [תנין פונה ימינה, פה פתוח ל-3] 5 בננות — לא נכון (הפה צריך לפנות ל-5).<br>
+        שורה 3: 4 תפוזים [תנין פונה שמאלה, פה פתוח ל-4] 1 תפוז — נכון.<br>
+        שורה 4: 2 ענבים [תנין פונה שמאלה, פה פתוח ל-2] 7 ענבים — לא נכון (הפה צריך לפנות ל-7).<br>
+        התנין חמוד ומצויר עם עיניים גדולות.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 4: שרטוט הסימן < (trace) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">4</div>
+      <h3>שרטוט הסימן &lt;</h3>
+      <p class="parent-instruction">עכשיו הסימן ״קטן מ״: &lt;. הוא נפתח לצד הגדול — כמו &gt;! שרטטו!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <div class="trace-symbol" style="font-size: 300px;">&lt;</div>
+          <div class="trace-note">כיוון הכתיבה: חיצים כיוון. שני קווים נפגשים בנקודה בצד שמאל.</div>
+        </div>
+        <div class="placeholder" style="width: 250px; min-height: 200px;">
+          איור: דוגמה קטנה: 2 &lt; 5 עם 2 עוגיות ו-5 עוגיות.<br>
+          הסימן &lt; גדול ומודגש מאוד ביניהם.
+        </div>
+      </div>
+
+      <div class="cramel-commentary">שימו לב! &lt; ו-&gt; הם אותו סימן, רק הפוך. תמיד פתוחים לצד הגדול!</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL (after challenges 3-4): כראמל + צ׳אנג ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-chang">צ׳אנג:</span>
+        <span class="speech-bubble bubble-chang">למה יש תנין במטבח שלי?!</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">זה לא תנין אמיתי, צ׳אנג. זה סימן. גדול מ, קטן מ.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-chang">צ׳אנג:</span>
+        <span class="speech-bubble bubble-chang">אה. אז הוא לא יאכל את המרק שלי?</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">הוא אוכל רק מספרים. את המרק שלך — גול יאכל.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 5: מי קטן יותר? (circle) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">5</div>
+      <h3>מי קטן יותר?</h3>
+      <p class="parent-instruction">הפעם הקיפו את הקבוצה שיש בה פחות — הקבוצה הקטנה יותר!</p>
+      <div class="placeholder" style="min-height: 280px;">
+        איור: 3 שורות, בכל שורה שתי קבוצות של חפצי מטבח.<br>
+        שורה 1: שמאל: 5 כפות, ימין: 2 כפות.<br>
+        שורה 2: שמאל: 1 סיר, ימין: 4 סירים.<br>
+        שורה 3: שמאל: 3 כוסות, ימין: 3 כוסות (שוות — שאלת טריק, אי אפשר לבחור!).<br>
+        הערה להורה ליד שורה 3: ״מה קורה כשהם שווים? אי אפשר לבחור!״<br>
+        החפצים גדולים וברורים.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 6: שרטוט הסימן = (trace) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">6</div>
+      <h3>שרטוט הסימן =</h3>
+      <p class="parent-instruction">הסימן ״שווה ל״: =. שני קווים ישרים ומקבילים. שרטטו!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <div class="trace-symbol" style="font-size: 300px;">=</div>
+          <div class="trace-note">כיוון הכתיבה: שני קווים אופקיים מקבילים, שניהם משמאל לימין</div>
+        </div>
+        <div class="placeholder" style="width: 250px; min-height: 200px;">
+          איור: דוגמה קטנה: 4 = 4 עם 4 דובדבנים בכל צד.<br>
+          הסימן = גדול ומודגש מאוד ביניהם.
+        </div>
+      </div>
+
+      <div class="cramel-commentary">שווה! שני קווים. אף אחד לא גדול יותר. אף אחד לא קטן יותר. שלום ושוויון.</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL (after challenge 5): כראמל ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">רגע — מה אם שתי הקבוצות שוות? אז אף אחד לא גדול יותר ואף אחד לא קטן יותר. יש לזה שם — שווה!</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 7: שימו את הסימן הנכון (circle) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">7</div>
+      <h3>שימו את הסימן הנכון</h3>
+      <p class="parent-instruction">בכל שורה יש שתי קבוצות. באמצע יש שלושה סימנים: &gt;, &lt;, =. הקיפו את הסימן הנכון!</p>
+      <div class="placeholder" style="min-height: 350px;">
+        איור: 4 שורות. בכל שורה: קבוצת חפצים משמאל, שלושה סימנים בעיגולים (&gt;, &lt;, =) באמצע, קבוצה מימין.<br>
+        שורה 1: 5 מערוכים לעומת 2 מערוכים.<br>
+        שורה 2: 3 ביצים לעומת 3 ביצים.<br>
+        שורה 3: 1 גזר לעומת 4 גזרים.<br>
+        שורה 4: 6 דובדבנים לעומת 6 דובדבנים.<br>
+        חפצים מצוירים בבירור וניתנים לספירה. שלוש אפשרויות הסימנים גדולות, מודגשות, בעיגולים ממוסגרים נפרדים.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 8: המאזניים של צ׳אנג (count-write) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">8</div>
+      <h3>המאזניים של צ׳אנג</h3>
+      <p class="parent-instruction">צ׳אנג שם דברים על המאזניים! ספרו כמה יש בכל צד, כתבו את המספרים — ואז כתבו את הסימן הנכון באמצע: &gt;, &lt; או =.</p>
+      <div class="placeholder" style="min-height: 350px;">
+        איור: 3 מאזני איזון.<br>
+        מאזניים 1: כף שמאל עם 4 עגבניות, כף ימין עם 2 עגבניות — צד שמאל נמוך יותר (כבד יותר).<br>
+        מאזניים 2: כף שמאל עם 3 בצלים, כף ימין עם 3 בצלים — מאוזנות לגמרי.<br>
+        מאזניים 3: כף שמאל עם 1 פלפל, כף ימין עם 5 פלפלים — צד ימין נמוך יותר (כבד יותר).<br>
+        לכל מאזניים ריבוע ריק משמאל, עיגול ריק באמצע (לכתיבת &gt;, &lt; או =), וריבוע ריק מימין.<br>
+        המאזניים גדולות עם פריטים ברורים. הערה קטנה: ״אם המאזניים ישרות — הצדדים שווים!״
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL (after challenges 7-8): כראמל + פרנקו ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-franco">פרנקו:</span>
+        <span class="speech-bubble bubble-franco">בדקתי את המאזניים. מכוילות. חד וחלק.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">אתה יודע לכייל מאזניים?</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-franco">פרנקו:</span>
+        <span class="speech-bubble bubble-franco">לא. אבל אמרתי את זה בביטחון. חד וחלק.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">כנראה שזה מספיק.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 9: צבעו את הקבוצה הגדולה (color) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">9</div>
+      <h3>צבעו את הקבוצה הגדולה</h3>
+      <p class="parent-instruction">בכל שורה יש שתי קבוצות. צבעו רק את הקבוצה הגדולה יותר! אם הן שוות — צבעו את שתיהן!</p>
+      <div class="placeholder" style="min-height: 280px;">
+        איור: 3 שורות של חפצי מטבח בקו מתאר בזוגות.<br>
+        שורה 1: שמאל: 2 כוסות בקו מתאר, ימין: 5 כוסות בקו מתאר.<br>
+        שורה 2: שמאל: 4 צלחות בקו מתאר, ימין: 4 צלחות בקו מתאר (שוות — צבעו שתיהן).<br>
+        שורה 3: שמאל: 6 מזלגות בקו מתאר, ימין: 3 מזלגות בקו מתאר.<br>
+        החפצים גדולים ומוכנים לצביעה. מקרא קטן: ״שוות? צבעו את שתי הקבוצות!״
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 10: חברו את המתאים (connect) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">10</div>
+      <h3>חברו את המתאים</h3>
+      <p class="parent-instruction">חברו כל זוג מספרים לסימן הנכון! משכו קו.</p>
+      <div class="placeholder" style="min-height: 280px;">
+        איור: טור שמאל: 4 זוגות מספרים בתיבות ממוסגרות — ״5 __ 3״, ״2 __ 2״, ״1 __ 4״, ״6 __ 3״.<br>
+        טור ימין (מעורבב): הסימנים &gt;, &lt;, =, &gt; בעיגולים גדולים ומודגשים.<br>
+        קווים מנחים חלשים בין הטורים. המספרים גדולים ומודגשים.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 11: נכון או לא? (true-false) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">11</div>
+      <h3>נכון או לא?</h3>
+      <p class="parent-instruction">אני אגיד משפט. הסתכלו על הציור. אם המשפט נכון — הקיפו פרצוף שמח. אם לא — פרצוף עצוב.</p>
+      <div class="placeholder" style="min-height: 300px;">
+        איור: שלוש שורות, כל אחת עם איור וסימן משמאל ופרצוף שמח/עצוב מימין.<br><br>
+        שורה 1: 6 עוגיות משמאל, סימן &gt; גדול ומודגש, 2 עוגיות מימין. משפט: ״6 עוגיות גדול מ-2 עוגיות״<br>
+        פרצוף שמח / פרצוף עצוב (תשובה: נכון — שמח)<br><br>
+        שורה 2: 3 תפוחים משמאל, סימן = גדול ומודגש, 5 תפוחים מימין. משפט: ״3 תפוחים שווה ל-5 תפוחים״<br>
+        פרצוף שמח / פרצוף עצוב (תשובה: לא נכון — עצוב)<br><br>
+        שורה 3: 1 בננה משמאל, סימן &lt; גדול ומודגש, 4 בננות מימין. משפט: ״בננה אחת קטנה מ-4 בננות״<br>
+        פרצוף שמח / פרצוף עצוב (תשובה: נכון — שמח)<br><br>
+        חפצים וסימנים גדולים וברורים.
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL (after challenge 11): כראמל + גול ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-gol">גול:</span>
+        <span class="speech-bubble bubble-gol">כראמל, שאלה: אם לי יש 3 עוגיות ולפרנקו יש 1 — מי יותר גדול?</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">אתה, גול. 3 גדול מ-1.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-gol">גול:</span>
+        <span class="speech-bubble bubble-gol">ידעתי! אז מגיע לי לאכול גם את שלו, כי אני יותר גדול.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">...זה לא איך שזה עובד.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 12: ציירו כדי להשוות (draw) ===== -->
+    <div class="challenge" style="grid-column: 1 / -1;">
+      <div class="challenge-number">12</div>
+      <h3>ציירו כדי להשוות</h3>
+      <p class="parent-instruction">בכל שורה יש קבוצה אחת מצוירת וסימן. ציירו בקבוצה השנייה כדי שהסימן יהיה נכון!</p>
+      <div class="placeholder" style="min-height: 300px;">
+        איור: 3 שורות.<br>
+        שורה 1: 3 כוכבים מצוירים משמאל, סימן &gt; גדול ומודגש באמצע, תיבה ריקה מימין — הילד צריך לצייר פחות מ-3 (למשל 1 או 2).<br>
+        שורה 2: 2 לבבות מצוירים משמאל, סימן = גדול ומודגש באמצע, תיבה ריקה מימין — הילד צריך לצייר בדיוק 2.<br>
+        שורה 3: 1 עיגול מצויר משמאל, סימן &lt; גדול ומודגש באמצע, תיבה ריקה מימין — הילד צריך לצייר יותר מ-1 (למשל 3, 4, 5).<br>
+        התיבות גדולות ומרווחות. הערה: ״ציירו מה שבא לכם — כוכבים, לבבות, עיגולים!״
+      </div>
+      <div style="display: flex; gap: 30px; margin-top: 20px;">
+        <div style="flex: 1; text-align: center;">
+          <div style="font-size: 28px; color: #1B3A6B; font-weight: 700; margin-bottom: 10px;">3 כוכבים &gt; ___</div>
+          <div class="response-area" style="min-height: 200px;"></div>
+        </div>
+        <div style="flex: 1; text-align: center;">
+          <div style="font-size: 28px; color: #1B3A6B; font-weight: 700; margin-bottom: 10px;">2 לבבות = ___</div>
+          <div class="response-area" style="min-height: 200px;"></div>
+        </div>
+        <div style="flex: 1; text-align: center;">
+          <div style="font-size: 28px; color: #1B3A6B; font-weight: 700; margin-bottom: 10px;">1 עיגול &lt; ___</div>
+          <div class="response-area" style="min-height: 200px;"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end challenges-grid -->
+
+</div><!-- end map-body -->
+
+</body>
+</html>

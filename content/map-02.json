@@ -1,0 +1,353 @@
+{
+  "map_number": 2,
+  "location_hebrew": "גינת הקסמים",
+  "math_subject": "הבנת אפס",
+  "unlock_code": "5031",
+  "parent_intro": "ברוכים הבאים לגינת הקסמים של טירת ג׳רום! כראמל שמע שמישהו חשוד הסתובב כאן בלילה.\nהפעם, החוקר/ת שלנו ילמד/תלמד על מספר מיוחד מאוד — אפס. כלום. שום דבר. ריק.\nנשמע פשוט? ויש אומר שאפס הוא המספר הכי חכם שיש. בואו נגלה למה.",
+  "cramel_mission_briefing": "כראמל אומר: אחרי הספרייה, הגענו לגינת הקסמים. המקום הזה מלא פרחים, עצים, ופונטנות — אבל משהו מוזר קרה. מישהו ריקן את כל העציצים! בואו נחקור.",
+  "design_notes": {
+    "color_palette": "Lush greens, purples, pinks, golden sunlight. Magical sparkles on flowers and fountains. Cramel's orange pops against the greenery.",
+    "cramel_appearance": "White and orange cat with glasses, standing among oversized magical flowers. In margins — peeking from behind bushes, sniffing flowers, sitting on a garden bench.",
+    "location_elements": "Enchanted garden with oversized colorful flowers, stone fountains, garden paths, butterfly clouds, topiaries, stone benches, a sundial, hanging lanterns, ivy-covered arches, magical glowing mushrooms.",
+    "font_for_numbers": "Large, clear, child-friendly. The number 0 should be especially prominent — round, bold, friendly.",
+    "layout": "Side A flows along a winding garden path with flower-bed stops at each challenge. Side B continues deeper into the garden, ending at the ancient sundial.",
+    "map_path": "A cobblestone garden path winds between flower beds and fountains, with numbered stops at each challenge.",
+    "comic_panels": "Rectangular bordered boxes placed between challenges. Characters among garden elements. Style: expressive, cartoonish, fun.",
+    "sep_style": "Friendly, slightly boring man with tools. Always fixing something. Wears overalls and a tool belt.",
+    "mila_style": "Warm, nurturing woman. Practical clothing. Kind smile. Often has an arm around someone or hands clasped together.",
+    "robbie_style": "Boy with dark messy hair, curious wide eyes. Adventurous posture — leaning forward, pointing at things.",
+    "helena_style": "Beautiful, intelligent, slightly mysterious. Hair often partially covering one eye. Can look tough but also gentle."
+  },
+  "side_a": {
+    "title": "גינת הקסמים — צד א׳",
+    "numbers_covered": [0],
+    "story_intro": "כראמל מוביל את החוקר/ת לגינת הקסמים. השמש זורחת, הפרפרים עפים — אבל משהו לא בסדר. עציצים ריקים, אדניות בלי פרחים. ספ עומד עם כלי הגינה שלו ומגרד בראש. 'מישהו לקח את הפרחים,' הוא אומר בשקט. 'אני לא יודע מי.'",
+    "challenges": [
+      {
+        "number": 1,
+        "name": "העציצים הריקים",
+        "type": "circle",
+        "parent_instruction": "הסתכלו על העציצים בגינה. בחלק יש פרחים ובחלק אין כלום. הקיפו את כל העציצים הריקים — אלה שיש בהם אפס פרחים.",
+        "visual_description": "6 large clay flowerpots in a row on a stone garden wall. Pot 1: 3 colorful flowers. Pot 2: completely empty (soil visible, no flowers). Pot 3: 1 tall sunflower. Pot 4: completely empty. Pot 5: 2 roses. Pot 6: completely empty. Pots are large and clearly drawn. Empty pots should look noticeably bare.",
+        "answer": "Pots 2, 4, 6 (the empty ones)",
+        "comic_panel": {
+          "characters": ["כראמל", "ספ"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "ספ, מה קרה לפרחים?"},
+            {"speaker": "ספ", "text": "אני לא בטוח. אתמול היו כאן. היום — אפס. ריקנו אותם."},
+            {"speaker": "כראמל", "text": "מישהו ריקן את העציצים. מעניין מאוד. מעניין מאוד מאוד."},
+            {"speaker": "ספ", "text": "אני יכול לשתול חדשים. יש לי את הכלים."}
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "name": "שרטוט המספר 0",
+        "type": "trace",
+        "parent_instruction": "כראמל שרט עיגול גדול על האדמה הרטובה בגינה. זה המספר 0! עקבו אחריו!",
+        "visual_description": "A large dotted outline of the digit 0 (at least 8cm tall, oval/egg shape). Directional arrows: start at top, curve left, down, right, and back up to close the circle. Wet garden earth texture underneath. Cramel says: 'אפס! עיגול שלם. כלום בפנים. יפה, נכון?' 3 practice boxes beside. Small flower decorations around the edges.",
+        "answer": "Child traces the number 0"
+      },
+      {
+        "number": 3,
+        "name": "ספירה לאחור עד אפס",
+        "type": "count-write",
+        "parent_instruction": "הפרפרים עפים מהפרח! בכל שלב יש פחות פרפרים. ספרו כמה פרפרים יש בכל ציור וכתבו את המספר.",
+        "visual_description": "4 identical large flowers in a horizontal row, each in its own bordered frame. Flower 1: 3 colorful butterflies sitting on petals. Flower 2: 2 butterflies. Flower 3: 1 butterfly. Flower 4: 0 butterflies — empty flower, petals bare. Below each flower a large empty square for writing the number. An arrow between each flower shows the progression (left to right).",
+        "answer": "3, 2, 1, 0",
+        "comic_panel": {
+          "characters": ["כראמל", "רובי"],
+          "dialogue": [
+            {"speaker": "רובי", "text": "כראמל, לאן הפרפרים עפו?"},
+            {"speaker": "כראמל", "text": "הם לא אוהבים שסופרים אותם. זה ידוע על פרפרים."},
+            {"speaker": "רובי", "text": "זה לא ידוע. בדיוק המצאת את זה."},
+            {"speaker": "כראמל", "text": "אני ממציא רק עובדות נכונות."}
+          ]
+        }
+      },
+      {
+        "number": 4,
+        "name": "כמה יש על הצלחת?",
+        "type": "count-write",
+        "parent_instruction": "מילה הכינה פיקניק בגינה! ספרו כמה פירות יש על כל צלחת וכתבו את המספר. שימו לב — על צלחת אחת אין כלום!",
+        "visual_description": "4 large round plates on a checkered picnic blanket. Plate 1: 5 red apples arranged clearly. Plate 2: 0 items — completely empty, clean plate. Plate 3: 2 bananas. Plate 4: 4 strawberries. Large empty square below each plate. Plates are big and items clearly countable. The empty plate should be obviously empty — maybe a small fly buzzing above it for humor.",
+        "answer": "5, 0, 2, 4"
+      },
+      {
+        "number": 5,
+        "name": "אפס או לא אפס?",
+        "type": "true-false",
+        "parent_instruction": "אני אגיד משפט על כל ציור. אם נכון — הקיפו פרצוף שמח. אם לא — הקיפו פרצוף עצוב.",
+        "visual_description": "Three rows, each with a garden illustration on the left and large happy/sad face on the right. Row 1: An empty bird bath with zero birds. Row 2: A bush with 3 red berries. Row 3: A garden bench with zero cats sitting on it.",
+        "statements": [
+          {"text": "יש אפס ציפורים על הבריכה", "illustration_shows": 0, "answer": true},
+          {"text": "יש אפס פירות על השיח", "illustration_shows": 3, "answer": false},
+          {"text": "יש אפס חתולים על הספסל", "illustration_shows": 0, "answer": true}
+        ],
+        "answer": "TRUE, FALSE, TRUE",
+        "comic_panel": {
+          "characters": ["כראמל"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "אפס חתולים על הספסל? בושה. אני הייתי מתאים מצוין לספסל הזה."}
+          ]
+        }
+      },
+      {
+        "number": 6,
+        "name": "שרטוט המספר 0 — גברת בלום מוחקת!",
+        "type": "trace",
+        "parent_instruction": "גברת בלום ניסתה למחוק את האפס מהשביל! שרטטו אותו שוב לפני שהוא ייעלם!",
+        "visual_description": "A large dotted outline of the digit 0 (at least 8cm tall). Smudge marks and scratch lines around it as if someone tried to erase it. Garden path cobblestones in background. Cramel says: 'היא חושבת שאם תמחק את האפס, אף אחד לא ידע שמשהו נעלם. אבל אנחנו יודעים!' 3 practice boxes beside.",
+        "answer": "Child traces the number 0"
+      },
+      {
+        "number": 7,
+        "name": "חברו את המתאים",
+        "type": "connect",
+        "parent_instruction": "חברו כל ציור למספר הנכון! משכו קו מהציור למספר.",
+        "visual_description": "Two columns. Left column (illustrations in bordered boxes, scrambled order): A tree branch with 0 apples (bare branch), a flower with 2 bees, a pond with 1 frog, a nest with 3 eggs, a bush with 0 butterflies (plain green bush). Right column: numbers 0, 1, 2, 3 in large bold circles — only ONE 0. Both zero-illustrations (bare branch and plain bush) should connect to the same single 0. This reinforces that zero means the same thing regardless of context. Faint dotted guide lines between columns.",
+        "answer": "Bare branch -> 0, plain bush -> 0 (both connect to the same 0), 2 bees -> 2, 1 frog -> 1, 3 eggs -> 3"
+      },
+      {
+        "number": 8,
+        "name": "צבעו לפי הכלל",
+        "type": "color",
+        "parent_instruction": "צבעו רק את העציצים שיש בהם פרחים. את העציצים הריקים — עם אפס פרחים — השאירו לבנים!",
+        "visual_description": "8 outline-drawn flowerpots arranged in two rows of 4. Pots with flowers (to be colored): Pot 1 has 1 daisy, Pot 3 has 4 tulips, Pot 5 has 2 roses, Pot 7 has 3 sunflowers. Empty pots (remain uncolored): Pots 2, 4, 6, 8 — clearly empty, just pot outlines with soil. All pots same size, flowers clearly inside the pots.",
+        "answer": "Color pots 1, 3, 5, 7. Leave pots 2, 4, 6, 8 white.",
+        "comic_panel": {
+          "characters": ["כראמל", "מילה"],
+          "dialogue": [
+            {"speaker": "מילה", "text": "מי ריקן את העציצים? הם היו כל כך יפים."},
+            {"speaker": "כראמל", "text": "מילה, את מכירה מישהו שאוהב לקחת דברים שלא שלו?"},
+            {"speaker": "מילה", "text": "כראמל, אל תאשים אנשים בלי הוכחות."},
+            {"speaker": "כראמל", "text": "אני לא מאשים. אני רק... מרמז בצורה מאוד ברורה."}
+          ]
+        }
+      },
+      {
+        "number": 9,
+        "name": "מה חסר בסדרה?",
+        "type": "sequence",
+        "parent_instruction": "הסתכלו על הסדרה. בכל שלב יש פחות. מה בא בסוף?",
+        "visual_description": "Three sequences in horizontal rows. Sequence 1: Group of 4 ladybugs, then 3 ladybugs, then 2 ladybugs, then 1 ladybug, then empty bordered box with '?' inside. Sequence 2: 3 mushrooms, 2 mushrooms, 1 mushroom, empty bordered box with '?'. Sequence 3: 2 snails, 1 snail, empty bordered box with '?'. Each group is in a clearly bordered frame. Arrow between each frame showing direction.",
+        "answer": "0 (empty/nothing) in all three sequences"
+      },
+      {
+        "number": 10,
+        "name": "שרטוט המספר 0 — על העלה",
+        "type": "trace",
+        "parent_instruction": "רובי מצא עלה ענק בגינה ושרט עליו את המספר 0. עקבו אחריו!",
+        "visual_description": "A large dotted outline of the digit 0 (at least 8cm tall) drawn on a giant green leaf texture. Directional arrows showing the oval stroke. Robbie stands beside, pointing at the leaf proudly. Cramel says: 'רובי תמיד מוצא את המקומות הכי טובים לכתוב. עלה! למה לא חשבתי על זה?' 3 practice boxes beside.",
+        "answer": "Child traces the number 0"
+      },
+      {
+        "number": 11,
+        "name": "ציירו אפס",
+        "type": "draw",
+        "parent_instruction": "בכל ריבוע כתוב מה לצייר. שימו לב לריבוע האחרון!",
+        "visual_description": "Three large empty bordered boxes in a row. Above Box 1: 'ציירו 3 פרפרים'. Above Box 2: 'ציירו 1 פרח'. Above Box 3: 'ציירו 0 ציפורים' — this box should remain empty. A small note beside Box 3: 'אפס זה כלום! אל תציירו שום דבר.' Each box is large and roomy. Decorative garden border around the section.",
+        "answer": "3 butterflies, 1 flower, nothing (0 birds)"
+      },
+      {
+        "number": 12,
+        "name": "מצאו את האפסים",
+        "type": "find",
+        "parent_instruction": "המספר 0 מתחבא בכל הגינה! מצאו את כל האפסים המוסתרים והקיפו אותם.",
+        "visual_description": "A large detailed garden scene illustration. The number 0 is hidden in various places: in the center of a flower (the round center), on a stone in the path, in a butterfly wing pattern, on a garden gate decoration, on the rim of a fountain, in a snail shell swirl. Total: 6 hidden zeros. Scene includes flowers, bushes, a small fountain, a stone path, butterflies, a garden gate. Zeros are visible but integrated into the illustration.",
+        "answer": "6 hidden zeros throughout the garden scene"
+      }
+    ]
+  },
+  "side_b": {
+    "title": "גינת הקסמים — צד ב׳",
+    "numbers_covered": [0],
+    "story_intro": "החוקר/ת ממשיך/ה לעומק הגינה. כאן הפרחים גדולים יותר, הצבעים בוהקים יותר — והתעלומה מתעמקת. הלנה מופיעה מאחורי שיח ורדים. 'אני שמעתי רעש כאן בלילה,' היא אומרת. 'מישהו היה בגינה. אבל כשהגעתי — אפס. אף אחד.'",
+    "challenges": [
+      {
+        "number": 13,
+        "name": "מי אכל הכל?",
+        "type": "count-write",
+        "parent_instruction": "גול היה בגינה ואכל את כל הפירות! הסתכלו על הצלחות — ספרו כמה נשאר בכל אחת וכתבו את המספר.",
+        "visual_description": "5 plates in a row. Plate 1: 0 items, crumbs on plate, empty. Plate 2: 1 bitten apple. Plate 3: 0 items, just a banana peel. Plate 4: 3 grapes. Plate 5: 0 items, completely clean. Large empty square below each. Crumbs and peels are decorative — they do NOT count as items. A note for the parent: 'פירורים וקליפות לא נספרים — רק פירות שלמים!'",
+        "answer": "0, 1, 0, 3, 0",
+        "comic_panel": {
+          "characters": ["כראמל", "רובי"],
+          "dialogue": [
+            {"speaker": "רובי", "text": "כראמל, מי אכל את כל הפירות?"},
+            {"speaker": "כראמל", "text": "יש רק אדם אחד בטירה שיכול להפוך צלחת מלאה לאפס תוך שניות."},
+            {"speaker": "רובי", "text": "גול?"},
+            {"speaker": "כראמל", "text": "גול."}
+          ]
+        }
+      },
+      {
+        "number": 14,
+        "name": "שרטוט המספר 0 — על הפונטנה",
+        "type": "trace",
+        "parent_instruction": "ספ חקק את המספר 0 על אבן ליד הפונטנה. עקבו אחריו!",
+        "visual_description": "A large dotted outline of the digit 0 (at least 8cm tall). Stone texture background with fountain edge. Sep stands nearby holding a chisel, looking satisfied. Cramel says: 'ספ יכול לתקן הכל ולחקוק הכל. פעם הוא חקק את השם שלי על אבן. יצא מושלם. כמובן.' 3 practice boxes beside.",
+        "answer": "Child traces the number 0"
+      },
+      {
+        "number": 15,
+        "name": "מלא או ריק?",
+        "type": "circle",
+        "parent_instruction": "הסתכלו על כל ציור. הקיפו רק את הציורים שבהם יש אפס — כלום, ריק, שום דבר!",
+        "visual_description": "8 garden-themed illustrations in a 2x4 grid, each in a bordered box. 1: A birdhouse with 2 birds (NOT zero). 2: An empty watering can (zero water drops — visually empty). 3: A jar with 5 fireflies glowing. 4: A basket with 0 items (empty basket). 5: A nest with 0 eggs (empty nest). 6: A tree branch with 4 leaves. 7: A garden glove with 0 flowers in it (empty). 8: A wheelbarrow with 3 pumpkins. Each illustration clear and large.",
+        "answer": "Circle items 2 (empty watering can), 4 (empty basket), 5 (empty nest), 7 (empty glove)"
+      },
+      {
+        "number": 16,
+        "name": "חברו את הנקודות",
+        "type": "connect",
+        "parent_instruction": "חברו את הנקודות מ-0 עד 5 לפי הסדר — שימו לב! מתחילים מאפס! וגלו מה מסתתר!",
+        "visual_description": "Dots numbered 0 through 5 scattered across the page against a garden backdrop. Numbers printed large and clear next to each dot. When connected in order (0-1-2-3-4-5) they form the outline of a butterfly. A small arrow at dot 0 says 'התחילו כאן!'. The 0 dot is slightly larger and highlighted with a circle around it to emphasize starting from zero.",
+        "answer": "A butterfly shape is revealed"
+      },
+      {
+        "number": 17,
+        "name": "נכון או לא?",
+        "type": "true-false",
+        "parent_instruction": "אני אגיד משפט. אם נכון — הקיפו פרצוף שמח. אם לא — הקיפו פרצוף עצוב.",
+        "visual_description": "Four rows, each with a garden illustration on the left and large happy/sad face on the right. Row 1: A pond with 0 fish (empty clear pond). Row 2: A fence with 0 butterflies (plain fence). Row 3: A tree with 4 birds on branches. Row 4: A flower with 0 ladybugs on it (plain flower).",
+        "statements": [
+          {"text": "יש אפס דגים בבריכה", "illustration_shows": 0, "answer": true},
+          {"text": "יש 2 פרפרים על הגדר", "illustration_shows": 0, "answer": false},
+          {"text": "יש אפס ציפורים על העץ", "illustration_shows": 4, "answer": false},
+          {"text": "יש אפס חיפושיות על הפרח", "illustration_shows": 0, "answer": true}
+        ],
+        "answer": "TRUE, FALSE, FALSE, TRUE",
+        "comic_panel": {
+          "characters": ["כראמל", "הלנה"],
+          "dialogue": [
+            {"speaker": "הלנה", "text": "למה מישהו ירצה למחוק את האפס?"},
+            {"speaker": "כראמל", "text": "כי אפס הוא הוכחה. אם יש אפס פרחים — מישהו לקח אותם. אפס אומר: פעם היה כאן משהו."},
+            {"speaker": "הלנה", "text": "אפס הוא רמז."},
+            {"speaker": "כראמל", "text": "בדיוק. החוקר/ת שלנו כבר הבין/ה את זה."}
+          ]
+        }
+      },
+      {
+        "number": 18,
+        "name": "שרטוט המספר 0 — הלנה עוזרת",
+        "type": "trace",
+        "parent_instruction": "הלנה כתבה את המספר 0 על עלה כותרת ענק. עקבו אחריה!",
+        "visual_description": "A large dotted outline of the digit 0 (at least 8cm tall) on a large pink petal texture. Helena stands nearby looking encouraging. Directional arrows showing the oval stroke. Cramel says: 'הלנה כותבת אפסים יפים. אבל שלי יותר יפים. סתם. שלה גם יפים.' 3 practice boxes beside.",
+        "answer": "Child traces the number 0"
+      },
+      {
+        "number": 19,
+        "name": "ספרו וצבעו",
+        "type": "color",
+        "parent_instruction": "בכל שורה יש עציצים. צבעו בדיוק את המספר שכתוב! שימו לב — אם כתוב 0, אל תצבעו אף עציץ!",
+        "visual_description": "4 horizontal rows, each with 5 outline-drawn flowerpots. To the left of each row a bold number: Row 1: 3, Row 2: 0, Row 3: 5, Row 4: 1. Flowerpots are large enough to color easily. Example at top shows: '2' with 2 colored pots and 3 uncolored ones. Row 2 (zero) should remain entirely uncolored.",
+        "answer": "Color 3, 0, 5, 1 flowerpots respectively",
+        "comic_panel": {
+          "characters": ["כראמל", "גול"],
+          "dialogue": [
+            {"speaker": "גול", "text": "אפס? למה צריך מספר לכלום? אם אין שוקולד — פשוט אין שוקולד. לא צריך מספר בשביל זה."},
+            {"speaker": "כראמל", "text": "אבל איך תגיד למישהו שנגמר לך השוקולד?"},
+            {"speaker": "גול", "text": "אני אגיד 'נגמר.'"},
+            {"speaker": "כראמל", "text": "זה בדיוק אפס, גול."},
+            {"speaker": "גול", "text": "...אפס שוקולד נשמע הרבה יותר עצוב ככה."}
+          ]
+        }
+      },
+      {
+        "number": 20,
+        "name": "מי ראה אפס?",
+        "type": "circle",
+        "parent_instruction": "כל דמות אומרת משהו. הקיפו רק את הדמויות שאומרות 'אפס' נכון — שבאמת אין כלום בציור שלהן.",
+        "visual_description": "4 character panels in a 2x2 grid. Panel 1: Sep next to an empty toolbox, speech bubble: 'אפס כלים בארגז!' (CORRECT — box is empty). Panel 2: Robbie pointing at a bush with 2 visible rabbits, speech bubble: 'אפס ארנבות!' (WRONG — there are 2). Panel 3: Mila next to a table with 0 cups, speech bubble: 'אפס כוסות על השולחן!' (CORRECT — table is empty). Panel 4: Cramel pointing at a tree with 3 apples, speech bubble: 'אפס תפוחים!' (WRONG — there are 3). Characters and their scenes clearly drawn.",
+        "answer": "Circle Panel 1 (Sep) and Panel 3 (Mila)"
+      },
+      {
+        "number": 21,
+        "name": "השלימו את הסדרה",
+        "type": "sequence",
+        "parent_instruction": "בכל שורה יש סדרה. מלאו את המספר החסר!",
+        "visual_description": "3 horizontal number sequences on garden-themed backgrounds. Sequence 1: 0, 1, 2, [blank box], 4 — stones on a garden path. Sequence 2: 5, 4, 3, 2, 1, [blank box] — countdown on flower petals. Sequence 3: [blank box], 1, 2, 3 — mushrooms with numbers. Numbers are large and bold. Blank boxes are prominent empty squares for writing.",
+        "answer": "3, 0, 0",
+        "comic_panel": {
+          "characters": ["כראמל", "ויש"],
+          "dialogue": [
+            {"speaker": "ויש", "text": "אפס הוא לא כלום. אפס הוא מספר. הוא בא לפני 1."},
+            {"speaker": "כראמל", "text": "נכון. בלי אפס לא היינו יודעים מאיפה להתחיל."},
+            {"speaker": "ויש", "text": "מי שלא מבין את אפס — לא מבין מספרים. זה מתמטי."}
+          ]
+        }
+      },
+      {
+        "number": 22,
+        "name": "שרטוט המספר 0 — האחרון!",
+        "type": "trace",
+        "parent_instruction": "השרטוט האחרון של אפס! הפעם — ספ תיקן את השלט הישן בגינה וכתב עליו 0 גדול. עקבו אחריו!",
+        "visual_description": "A large dotted outline of the digit 0 (at least 8cm tall) on an old wooden garden sign texture. Sep holds a paintbrush looking proud. Directional arrows for the oval. Cramel says: 'מקצוענים! אתם כותבים אפס כמו שכראמל אוכל טונה — בשלמות.' 3 practice boxes beside.",
+        "answer": "Child traces the number 0"
+      },
+      {
+        "number": 23,
+        "name": "חברו לאפס",
+        "type": "connect",
+        "parent_instruction": "חברו קו מכל ציור שבו יש אפס — כלום — למספר 0 שבאמצע!",
+        "visual_description": "A large bold 0 in the center of the page, in a golden circle. Around it in a ring: 6 bordered illustrations. 1: Empty bird bath (0 birds) — connect. 2: Tree with 5 apples — don't connect. 3: Empty plate (0 food) — connect. 4: Bush with 3 berries — don't connect. 5: Empty nest (0 eggs) — connect. 6: Pond with 0 fish (clear water) — connect. Faint guide lines radiating from center.",
+        "answer": "Connect illustrations 1, 3, 5, 6 to the central 0"
+      }
+    ],
+    "real_life_action": {
+      "title": "משימת הגינה הסודית של כראמל",
+      "parent_instruction": "כראמל אומר: הגיע הזמן למשימה אמיתית! ההורה בוחר 5 מקומות בבית — כוס, קופסה, צלחת, כובע, נעל — ושם בחלקם חפצים קטנים (כפתורים, סוכריות, מטבעות) ובחלקם לא שם כלום. החוקר/ת הולך/ת ממקום למקום, מציץ/ה פנימה, וצריך/ה להגיד: 'יש!' או 'אפס!'. המטרה: למצוא את כל מקומות ה'אפס' — המקומות הריקים. אחרי שמצאנו — מחליפים תפקידים!",
+      "child_task": "הולכים ממקום למקום, בודקים אם יש משהו בפנים או אפס, ומכריזים: 'יש!' או 'אפס!'",
+      "parent_reward_note": "להורה: כשהחוקר/ת יחזור/תחזור עם הממצאים — הגיע הזמן לפרס! הם הרוויחו אותו.",
+      "math_connection": "Reinforces the concept of zero as 'nothing/empty' through a tactile hide-and-discover game. The child physically experiences the difference between 'something' and 'nothing.'"
+    },
+    "code_cracking_finale": {
+      "mechanism": "שעון שמש עתיק במרכז הגינה — עם חוגה מסתובבת ו-4 סמלים שצריך ליישר",
+      "visual_description": "An ancient ornate stone sundial in the center of the magic garden. It has a circular dial with carved flower and leaf symbols around the edge, and 4 slots for a numeric code. Vines creep around its base. Magical glow emanates from the dial. Cramel stands next to it with wide eyes.",
+      "comic_panel_pre_a": {
+        "character": "גברת בלום",
+        "visual_description": "Gveret Bloom's shadow visible behind a tall hedge at the edge of the garden. Only her silhouette is visible — tall, upright, holding a lantern. The lantern casts a faint glow through the hedge leaves.",
+        "speech_bubble": "מה זה השטויות האלה?! מי נתן לילדים להסתובב בגינה שלי?!"
+      },
+      "comic_panel_pre_b": {
+        "character": "כראמל",
+        "visual_description": "Cramel with fur slightly raised, one ear turned toward the hedge. Alert but amused expression.",
+        "speech_bubble": "'הגינה שלי'... שוב 'שלי'. שמתם לב? בואו נפתח את שעון השמש לפני שהיא תגיע."
+      },
+      "parent_intro": "כראמל לוחש: במרכז הגינה עומד שעון שמש עתיק. אף אחד לא הצליח לפתוח אותו כבר שנים. אבל עכשיו, אחרי שלמדנו על אפס — אנחנו מוכנים. ארבע חידות, ארבע ספרות. קדימה!",
+      "steps": [
+        {
+          "number": 1,
+          "parent_instruction": "ספרו את הפרפרים הכחולים",
+          "visual_description": "A garden scene with 5 blue butterflies and 3 yellow butterflies flying among flowers. Butterflies are large, clearly colored, and well-separated. Blue ones are distinct from yellow.",
+          "answer": 5
+        },
+        {
+          "number": 2,
+          "parent_instruction": "כמה דגים יש בפונטנה?",
+          "visual_description": "A stone fountain with clear water. The water is completely empty — zero fish, zero anything. The water is transparent and clearly shows nothing inside. A small sign on the fountain edge has a fish symbol crossed out.",
+          "answer": 0
+        },
+        {
+          "number": 3,
+          "parent_instruction": "ספרו את הפרחים האדומים בערוגה",
+          "visual_description": "A flower bed with 3 red roses and 4 purple flowers and 2 white daisies. Flowers are large, clearly colored. Red roses are distinct and easy to count.",
+          "answer": 3
+        },
+        {
+          "number": 4,
+          "parent_instruction": "כמה ציפורים יושבות על הגדר?",
+          "visual_description": "A wooden garden fence with exactly 1 small colorful bird perched on the top rail. The bird is prominent and clear. Rest of the fence is empty. Background shows garden greenery.",
+          "answer": 1
+        }
+      ],
+      "unlock_code": "5031",
+      "code_display": "הקוד הסודי שלך הוא: _ _ _ _",
+      "cramel_closing_dialogue": "ידעתי. ידעתי שתפצחו את שעון השמש. אפילו ויש היה מתרשם. עכשיו בואו אלי — הכניסו את הקוד. אני מחכה בפנים.",
+      "qr_instruction": "סרקו את הברקוד — או היכנסו ל: CramelAcademy.co.il",
+      "enter_code_instruction": "הכניסו את הקוד",
+      "mystery_clue": "רגע... כראמל מרחרח באוויר. האף של כראמל לא טועה אף פעם. 'ריח של בושם זר באוויר...' מי היה כאן? ולמה הוא/היא שם/ה בושם לפני שבא/ה לגינה בלילה?"
+    }
+  }
+}

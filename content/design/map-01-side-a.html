@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=0.25">
+<title>מפה 1 — צד א׳ — ספריית הטירה</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    overflow: auto;
+    background: #2a2a2a;
+  }
+
+  body {
+    width: 4961px;
+    height: 3508px;
+    overflow: visible;
+    position: relative;
+    margin: 40px auto;
+    background-color: #F5E6C4;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    direction: rtl;
+    font-family: 'Rubik', 'Secular One', Arial, sans-serif;
+  }
+
+  /* ===== DESIGNER NOTES (not printed) ===== */
+  .designer-notes {
+    background: #E8F4FD;
+    border: 3px solid #2980B9;
+    padding: 40px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    direction: rtl;
+  }
+  .designer-notes h1 { color: #2980B9; font-size: 36px; margin-bottom: 20px; }
+  .designer-notes h2 { color: #2980B9; font-size: 28px; margin: 20px 0 10px; }
+  .designer-notes ul { margin-right: 30px; font-size: 22px; line-height: 1.8; }
+  .designer-notes p { font-size: 22px; line-height: 1.6; }
+  .color-swatch { display: inline-block; width: 40px; height: 40px; border-radius: 8px; border: 2px solid #333; vertical-align: middle; margin-left: 10px; }
+
+  /* ===== MAP BODY ===== */
+  .map-body {
+    padding: 40px 60px;
+    position: relative;
+  }
+
+  /* ===== TOP STRIP ===== */
+  .top-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 220px;
+    padding: 0 40px;
+    border-bottom: 4px solid #D4AF37;
+    margin-bottom: 30px;
+  }
+
+  /* ===== PLACEHOLDER BOXES ===== */
+  .placeholder {
+    border: 3px dashed #999;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: #555;
+    font-size: 24px;
+    font-family: Arial;
+    min-height: 200px;
+  }
+
+  /* ===== INTRO SECTION ===== */
+  .intro-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin: 20px 0 30px;
+    padding: 30px;
+    background: rgba(255,255,255,0.5);
+    border: 3px solid #8B4513;
+    border-radius: 16px;
+  }
+
+  /* ===== CHALLENGE ZONES ===== */
+  .challenges-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-right: 160px; /* room for adventure path */
+  }
+
+  .challenge {
+    border: 3px solid #1B3A6B;
+    border-radius: 12px;
+    background: white;
+    padding: 30px;
+    position: relative;
+  }
+
+  .challenge-number {
+    position: absolute;
+    top: -25px; right: 30px;
+    background: #1B3A6B;
+    color: white;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; font-weight: 900;
+  }
+
+  .challenge h3 {
+    color: #1B3A6B;
+    font-size: 36px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+    font-family: 'Secular One', sans-serif;
+  }
+
+  .parent-instruction {
+    background: #FFF8E1;
+    border-right: 5px solid #F5891E;
+    padding: 15px 20px;
+    font-size: 28px;
+    color: #1B1B1B;
+    margin-bottom: 15px;
+    line-height: 1.5;
+  }
+
+  .response-area {
+    border: 2px dashed #999;
+    background: #FAFAFA;
+    min-height: 150px;
+    margin-top: 20px;
+    border-radius: 8px;
+  }
+
+  /* ===== TRACE CHALLENGES ===== */
+  .trace-number {
+    font-size: 300px;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 4px #CCCCCC;
+    letter-spacing: -10px;
+    line-height: 1;
+    display: inline-block;
+  }
+
+  .trace-note {
+    color: #888;
+    font-size: 22px;
+    margin-top: 10px;
+  }
+
+  .cramel-commentary {
+    background: #FFF3E0;
+    border: 2px solid #F5891E;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 26px;
+    margin-top: 10px;
+  }
+
+  .practice-boxes {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .practice-box {
+    width: 470px;
+    height: 470px;
+    border: 2px dashed #ccc;
+    background: #fafafa;
+    border-radius: 8px;
+  }
+
+  /* ===== COMIC PANELS ===== */
+  .comic-panel {
+    border: 4px solid #1B3A6B;
+    border-radius: 8px;
+    background: #FFF8F0;
+    padding: 25px;
+    margin: 15px 0;
+    grid-column: 1 / -1;
+  }
+
+  .comic-header {
+    font-size: 22px;
+    color: #888;
+    margin-bottom: 15px;
+  }
+
+  .dialogue-line {
+    display: flex;
+    align-items: flex-start;
+    margin: 10px 0;
+    gap: 15px;
+  }
+
+  .speaker-name {
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .speech-bubble {
+    background: white;
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 26px;
+    flex: 1;
+    line-height: 1.4;
+  }
+
+  /* Character colors */
+  .speaker-cramel { background: #F5891E; }
+  .speaker-bloom { background: #1B3A6B; }
+  .speaker-gol { background: #8B4513; }
+  .speaker-franco { background: #2C3E50; }
+  .speaker-vish { background: #27AE60; }
+  .speaker-elel { background: #9B59B6; }
+
+  .bubble-cramel { border-color: #F5891E; }
+  .bubble-bloom { border-color: #1B3A6B; }
+  .bubble-gol { border-color: #8B4513; }
+  .bubble-franco { border-color: #2C3E50; }
+  .bubble-vish { border-color: #27AE60; }
+  .bubble-elel { border-color: #9B59B6; }
+
+  /* ===== ADVENTURE PATH ===== */
+  .adventure-path {
+    position: absolute;
+    left: 100px;
+    top: 0;
+    bottom: 0;
+    border-left: 6px dashed #D4AF37;
+  }
+
+  .path-stop {
+    position: absolute;
+    left: 75px;
+    width: 50px; height: 50px;
+    background: #1B3A6B;
+    border-radius: 50%;
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: bold;
+  }
+
+  /* ===== MISSION LETTER ===== */
+  .mission-letter {
+    background: #FFF8E1;
+    border: 3px solid #D4AF37;
+    border-radius: 16px;
+    padding: 30px 40px;
+    margin: 20px 0;
+    max-width: 2200px;
+  }
+  .mission-letter h3 {
+    color: #8B4513;
+    font-size: 32px;
+    margin-bottom: 15px;
+    font-family: 'Secular One', sans-serif;
+  }
+  .mission-letter p {
+    font-size: 26px;
+    line-height: 1.7;
+    color: #1B1B1B;
+  }
+  .mission-letter .signature {
+    font-size: 28px;
+    font-weight: 700;
+    color: #F5891E;
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- DESIGNER NOTES — NOT PRINTED — FOR DESIGNER ONLY             -->
+<!-- ============================================================ -->
+<div class="designer-notes">
+  <h1>🎨 הנחיות למעצב — אנא קרא לפני התחלה</h1>
+  <p style="color: red; font-weight: bold;">⚠️ חלק זה לא מופיע במפה המודפסת — למעצב בלבד</p>
+
+  <h2>מפרט הדפסה</h2>
+  <ul>
+    <li>גודל: A3 לנדסקייפ, 420mm × 297mm</li>
+    <li>רזולוציה: 300dpi (4961 × 3508px)</li>
+    <li>שוליים בטוחים: 5mm מכל צד</li>
+    <li>הדפסה: שני צדדים (Side A + Side B = גיליון אחד)</li>
+    <li>שימוש חד פעמי — הילד כותב, מצייר וסומן ישירות על המפה</li>
+  </ul>
+
+  <h2>פלטת צבעים</h2>
+  <ul>
+    <li><span class="color-swatch" style="background:#F5891E;"></span> כתום — Orange #F5891E</li>
+    <li><span class="color-swatch" style="background:#1B3A6B;"></span> כחול כהה — Navy #1B3A6B</li>
+    <li><span class="color-swatch" style="background:#F5E6C4;"></span> קרם/קלף — Cream #F5E6C4</li>
+    <li><span class="color-swatch" style="background:#D4AF37;"></span> זהב — Gold #D4AF37</li>
+    <li><span class="color-swatch" style="background:#8B4513;"></span> חום — Brown #8B4513</li>
+    <li><span class="color-swatch" style="background:#1B1B1B;"></span> טקסט כהה — Dark #1B1B1B</li>
+  </ul>
+
+  <h2>טיפוגרפיה</h2>
+  <ul>
+    <li>גופן ראשי: Rubik (Google Fonts) — עברית, RTL</li>
+    <li>גופן כותרות: Secular One</li>
+    <li>מספרי אתגרים: עגול ממולא כחול כהה, מספר לבן</li>
+    <li>הוראות הורה: 14–16pt, ברור וקריא</li>
+    <li>מספרים לאיתור/שרטוט: גדולים וברורים, ידידותיים לילדים</li>
+  </ul>
+
+  <h2>אווירה כללית</h2>
+  <p>Warm browns, deep reds, gold accents (classic library feel). Touches of Cramel's orange and white.</p>
+
+  <h2>אלמנטי ספרייה</h2>
+  <p>Towering bookshelves, candelabras, reading desks, scrolls, an armchair, a globe, ladders.</p>
+
+  <h2>מראה כראמל</h2>
+  <p>White and orange cat with glasses, chubby, expressive. Should appear in margins/corners throughout the map giving encouragement. In comic panels — exaggerated expressions.</p>
+
+  <h2>פאנלי קומיקס</h2>
+  <p>Rectangular bordered boxes placed between challenges. Character illustration on left, speech bubble on right. Style: expressive, cartoonish, fun.</p>
+
+  <h2>גברת בלום</h2>
+  <p>סוכנת הבית המרשעת של הטירה. Disney villain style — genuinely intimidating but not actually scary for a 5-year-old. Stern expression, sharp eyes, imposing posture. Carries a lantern and keys.</p>
+
+  <h2>אל-אל</h2>
+  <p>Always has perfect hair. Mirror nearby when possible. Slight smirk.</p>
+
+  <h2>שביל הרפתקה</h2>
+  <p>A dotted path winds through the library, with numbered stops at each challenge.</p>
+
+  <h2>לוגואים ואיורי דמויות</h2>
+  <p style="color:red; font-weight:bold;">כל הלוגואים ואיורי הדמויות מסופקים ע״י בעל המוצר (ניר). השתמש בקופסאות placeholder כפי שמוצג ב-HTML.</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- MAP CONTENT STARTS HERE                                       -->
+<!-- ============================================================ -->
+<div class="map-body">
+
+  <!-- ===== ADVENTURE PATH (left margin) ===== -->
+  <div class="adventure-path">
+    <div class="path-stop" style="top: 80px;">1</div>
+    <div class="path-stop" style="top: 260px;">2</div>
+    <div class="path-stop" style="top: 440px;">3</div>
+    <div class="path-stop" style="top: 620px;">4</div>
+    <div class="path-stop" style="top: 800px;">5</div>
+    <div class="path-stop" style="top: 980px;">6</div>
+    <div class="path-stop" style="top: 1160px;">7</div>
+    <div class="path-stop" style="top: 1340px;">8</div>
+    <div class="path-stop" style="top: 1520px;">9</div>
+    <div class="path-stop" style="top: 1700px;">10</div>
+    <div class="path-stop" style="top: 1880px;">11</div>
+    <div class="path-stop" style="top: 2060px;">12</div>
+  </div>
+
+  <!-- ===== TOP STRIP ===== -->
+  <div class="top-strip">
+    <!-- Logo right: Cramel Hebrew -->
+    <div class="placeholder" style="width: 350px; height: 180px; min-height: auto;">
+      לוגו כראמל — טקסט עברי כתום מודגש | מסופק על ידי בעל המוצר
+    </div>
+
+    <!-- Title center -->
+    <div style="text-align: center; flex: 1;">
+      <h1 style="font-family: 'Secular One', sans-serif; font-size: 72px; color: #1B3A6B; margin-bottom: 8px;">
+        מפה 1 — ספריית הטירה
+      </h1>
+      <h2 style="font-family: 'Rubik', sans-serif; font-size: 36px; color: #8B4513;">
+        הכרת המספרים 1–10 · צד א׳
+      </h2>
+    </div>
+
+    <!-- Logo left: CRAMEL ACADEMY -->
+    <div class="placeholder" style="width: 350px; height: 180px; min-height: auto;">
+      לוגו CRAMEL ACADEMY — צהוב/כחול/קשת | מסופק על ידי בעל המוצר
+    </div>
+  </div>
+
+  <!-- ===== INTRO: Parent Intro + Cramel ===== -->
+  <div class="intro-section">
+    <div class="placeholder" style="width: 250px; height: 250px; min-height: auto; flex-shrink: 0; border-radius: 16px;">
+      איור כראמל — חתול לבן-כתום עם משקפיים, שמנמן, עם הבעה מזמינה ומעודדת | מסופק על ידי בעל המוצר
+    </div>
+    <div style="flex: 1;">
+      <p style="font-size: 30px; line-height: 1.8; color: #1B1B1B;">
+        שלום גיבור/ת המסע! שמי כראמל. חתול בן 309. בעל כוחות קסומים, ויפה המראה ביותר בטירת ג׳רום.<br>
+        מישהו גנב את שלוש טבעות הקסם! מי? זה בדיוק מה שאנחנו הולכים לגלות.<br>
+        ויש, הגאון הקטן שלנו, אמר: צריך לדעת מספרים. בלי זה לא פותחים כלום.<br>
+        אז קדימה — נתחיל מהספרייה. שם יש ספרים, אבק, ואולי גם רמז או שניים.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== MISSION LETTER ===== -->
+  <div class="mission-letter">
+    <h3>✉️ מכתב המשימה</h3>
+    <p><strong>לכבוד החוקר/ת [שם הילד/ה]</strong></p>
+    <p>
+      שמי כראמל. חתול בן 309, יפה במיוחד, וחכם אפילו יותר.<br>
+      מישהו גנב את שלוש טבעות הקסם מטירת ג׳רום.<br>
+      מצאתי 7 מפות מסתוריות מוסתרות בטירה — והן מובילות אל הגנב.<br>
+      אני צריך חוקר/ת אמיץ/ה שיעזור לי לפצח את התעלומה.<br>
+      בחרתי בך. כי את/ה נראה/ית בדיוק כמו מישהו שיודע לספור, לחשוב, ולפתור חידות.
+    </p>
+    <p><strong>קדימה. אנחנו חייבים את עזרתך להצלת הטירה.</strong></p>
+    <p class="signature">— כראמל</p>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- CHALLENGES 1–12                                              -->
+  <!-- ============================================================ -->
+  <div class="challenges-grid">
+
+    <!-- ===== CHALLENGE 1: ספרו את הספרים (count-write) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">1</div>
+      <h3>ספרו את הספרים</h3>
+      <p class="parent-instruction">בואו נספור! כמה ספרים יש על כל מדף? ספרו וכתבו את המספר בריבוע.</p>
+      <div class="placeholder" style="min-height: 250px;">
+        איור: 3 מדפי ספרים מאוירים בשורה.<br>
+        מדף 1: 2 ספרים צבעוניים, מופרדים בבירור.<br>
+        מדף 2: 4 ספרים צבעוניים, מופרדים בבירור.<br>
+        מדף 3: 5 ספרים צבעוניים, מופרדים בבירור.<br>
+        מתחת לכל מדף — ריבוע גדול ריק לכתיבת המספר.<br>
+        הספרים גדולים — ללא חפיפה.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 2: שרטוט המספר 1 (trace) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">2</div>
+      <h3>שרטוט המספר 1</h3>
+      <p class="parent-instruction">כראמל שרט את המספר 1 על הרצפה האבקתית של הספרייה. עקבו אחריו!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <div class="trace-number">1</div>
+          <div class="trace-note">← כיוון הכתיבה: חץ אחד ישר מלמעלה למטה</div>
+        </div>
+        <div class="placeholder" style="width: 200px; min-height: 200px;">
+          איור כראמל עומד ליד המספר ואומר:<br>
+          ״הנה! כך כותבים 1. קו ישר אחד. אפילו רינגו יכול.״<br>
+          רצפה אבקתית ברקע
+        </div>
+      </div>
+
+      <div class="cramel-commentary">הנה! כך כותבים 1. קו ישר אחד. אפילו רינגו יכול.</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL 1 (after challenge 1): כראמל ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">פעם ספרתי את כל הספרים בספרייה הזו.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">הפסקתי אחרי 3.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">מצאתי ספר עם תמונה שלי על העטיפה. קשה להמשיך אחרי זה.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 3: חברו את המספר לציור (connect) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">3</div>
+      <h3>חברו את המספר לציור</h3>
+      <p class="parent-instruction">חברו כל מספר לקבוצה שמתאימה לו! משכו קו מהמספר לציור הנכון.</p>
+      <div class="placeholder" style="min-height: 300px;">
+        איור: שני טורים.<br>
+        טור שמאל: מספרים 1–5 בעיגולים צבעוניים גדולים, אנכית.<br>
+        טור ימין (בסדר מעורבב): חתול כתום 1 (כראמל), 2 נרות דולקים, 3 מגילות מגולגלות, 4 מפתחות זהב, 5 ספרים מוערמים.<br>
+        קווים מנחים מקווקוים חלשים בין הטורים.<br>
+        כל קבוצה בתוך מסגרת.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 4: שרטוט המספר 2 (trace) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">4</div>
+      <h3>שרטוט המספר 2</h3>
+      <p class="parent-instruction">גברת בלום ניסתה למחוק את המספר 2! שרטטו אותו שוב!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <div class="trace-number">2</div>
+          <div class="trace-note">← כיוון הכתיבה: קו מעוגל מימין למעלה, ואז קו ישר בתחתית ימינה</div>
+        </div>
+        <div class="placeholder" style="width: 200px; min-height: 200px;">
+          איור: כתמי מחיקה סביב המספר — מישהו ניסה למחוק אותו.<br>
+          כראמל אומר:<br>
+          ״היא חושבת שהיא יכולה למחוק מספרים? לא מאיתנו!״
+        </div>
+      </div>
+
+      <div class="cramel-commentary">היא חושבת שהיא יכולה למחוק מספרים? לא מאיתנו!</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL 2 (after challenge 3): כראמל + גול ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">גול, אתה יודע כמה זה 3?</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-gol">גול:</span>
+        <span class="speech-bubble bubble-gol">3? זה כמה שוקולדים אכלתי לפני רגע. או 4. שכחתי לספור.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">אז ספור שוב.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-gol">גול:</span>
+        <span class="speech-bubble bubble-gol">כבר אכלתי אותם. אי אפשר לספור שוקולדים אחרי שאכלת. זה חוק.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 5: צבעו לפי המספר (color) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">5</div>
+      <h3>צבעו לפי המספר</h3>
+      <p class="parent-instruction">צבעו את התמונה של כראמל! כל חלק עם מספר — צבעו לפי המפתח: 1=כתום, 2=כחול, 3=ירוק, 4=צהוב, 5=אדום.</p>
+      <div class="placeholder" style="min-height: 350px;">
+        איור: ציור קווי מתאר גדול של כראמל יושב בכורסה נוחה, קורא ספר.<br>
+        מחולק לאזורים ממוספרים עם גבולות ברורים:<br>
+        - אזור 1 (כתום): הפרווה של כראמל<br>
+        - אזור 2 (כחול): כרית הכורסה<br>
+        - אזור 3 (ירוק): כריכת הספר<br>
+        - אזור 4 (צהוב): מסגרת הכורסה<br>
+        - אזור 5 (אדום): הצעיף של כראמל<br><br>
+        מקרא צבעים בראש עם עיגולים צבעוניים ליד כל מספר.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 6: שרטוט המספר 3 (trace) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">6</div>
+      <h3>שרטוט המספר 3</h3>
+      <p class="parent-instruction">כראמל שרט את המספר 3 על האבק ליד הספרים. עקבו אחריו!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <div class="trace-number">3</div>
+          <div class="trace-note">← כיוון הכתיבה: שני עיגולים מעוגלים מלמעלה למטה</div>
+        </div>
+        <div class="placeholder" style="width: 200px; min-height: 200px;">
+          איור: מדף ספרים מאובק ברקע.<br>
+          כראמל אומר:<br>
+          ״הנה! כך כותבים 3. שני עיגולים קטנים. פשוט, נכון?״
+        </div>
+      </div>
+
+      <div class="cramel-commentary">הנה! כך כותבים 3. שני עיגולים קטנים. פשוט, נכון?</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL 3 (after challenge 6): כראמל + פרנקו ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">פרנקו, שמת לב למשהו חשוד בספרייה?</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-franco">פרנקו:</span>
+        <span class="speech-bubble bubble-franco">הספרייה מאובטחת. בדקתי הכל. חד וחלק.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">אבל מישהו גנב את הטבעות...</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-franco">פרנקו:</span>
+        <span class="speech-bubble bubble-franco">הגניבה לא קרתה. חד וחלק. כי אם קרתה — זה אומר שהאבטחה שלי לא הייתה מספיק טובה. וזה לא ייתכן. חד וחלק.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 7: כמה יש? (circle) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">7</div>
+      <h3>כמה יש?</h3>
+      <p class="parent-instruction">כראמל שואל: כמה נרות דולקים על השולחן? הסתכלו, ספרו, והקיפו את התשובה הנכונה.</p>
+      <div class="placeholder" style="min-height: 280px;">
+        איור ראשי: שולחן ספרייה עם 3 נרות דולקים במחזיקי נרות מעוטרים, ברווח ברור.<br><br>
+        למטה: 3 אפשרויות תשובה בתוך מסגרות:<br>
+        - תיבה 1: קבוצה של 2 ציורי נרות קטנים<br>
+        - תיבה 2: קבוצה של 3 ציורי נרות קטנים (תשובה נכונה)<br>
+        - תיבה 3: קבוצה של 5 ציורי נרות קטנים<br><br>
+        האפשרויות מצוירות כתמונות נרות, לא ספרות!
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 8: שרטוט המספר 4 (trace) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">8</div>
+      <h3>שרטוט המספר 4</h3>
+      <p class="parent-instruction">ויש כתב את המספר 4 על הלוח. עקבו אחריו — בדיוק כמו שויש אוהב!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <div class="trace-number">4</div>
+          <div class="trace-note">← כיוון הכתיבה: קו למטה, קו ימינה, ואז קו למטה מלמעלה</div>
+        </div>
+        <div class="placeholder" style="width: 200px; min-height: 200px;">
+          איור: ויש עומד ליד לוח גירים קטן.<br>
+          כראמל אומר:<br>
+          ״ויש אומר שיש דרך אחת נכונה לכתוב 4. הוא כנראה צודק.״
+        </div>
+      </div>
+
+      <div class="cramel-commentary">ויש אומר שיש דרך אחת נכונה לכתוב 4. הוא כנראה צודק.</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL 4 (after challenge 8): כראמל + ויש ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">ויש, מה אתה חושב? איך אנחנו מתקדמים?</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-vish">ויש:</span>
+        <span class="speech-bubble bubble-vish">בדקתי. החוקר/ת פתר/ה 4 אתגרים מתוך 12. זה 33.3%. בהתחשב בגיל — מדהים. ממש מדהים.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 9: מצאו את המספר (find) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">9</div>
+      <h3>מצאו את המספר</h3>
+      <p class="parent-instruction">מספרים מתחבאים בכל הספרייה! מצאו את כל המספרים מ-1 עד 5 והקיפו כל אחד.</p>
+      <div class="placeholder" style="min-height: 300px;">
+        איור: שולחן ספרייה מבולגן גדול.<br>
+        מספרים 1–5 מוסתרים בין חפצים:<br>
+        - 1 על סימנייה בולטת מספר<br>
+        - 2 על פני שעון קטן<br>
+        - 3 חרוט על מחזיק נרות<br>
+        - 4 על תווית מגילה<br>
+        - 5 על שדרת ספר נשען<br><br>
+        החפצים גדולים והמספרים נראים בבירור אבל משולבים בסצנה.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 10: שרטוט המספר 5 (trace) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">10</div>
+      <h3>שרטוט המספר 5</h3>
+      <p class="parent-instruction">המספר 5 כמעט נעלם מהמגילה הישנה! שרטטו אותו לפני שהוא ייעלם!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <div class="trace-number">5</div>
+          <div class="trace-note">← כיוון הכתיבה: קו ימינה למעלה, קו למטה, עיקול בתחתית</div>
+        </div>
+        <div class="placeholder" style="width: 200px; min-height: 200px;">
+          איור: מגילה ישנה ברקע עם טקסט דהוי.<br>
+          כראמל אומר:<br>
+          ״מהר מהר! 5 הוא מספר חשוב. הוא חצי מ-10!״
+        </div>
+      </div>
+
+      <div class="cramel-commentary">מהר מהר! 5 הוא מספר חשוב. הוא חצי מ-10!</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL 5 (after challenge 10): כראמל + אל-אל ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">אל-אל, אתה עוזר לנו לחפש?</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-elel">אל-אל:</span>
+        <span class="speech-bubble bubble-elel">הספרים האלה קצת מאבקים... זה יהרוס לי את השיער.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">גיבורים עם שיער מאובק נראים הכי טוב בסוף הסיפור. זה ידוע.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-elel">אל-אל:</span>
+        <span class="speech-bubble bubble-elel">...נו טוב. אבל אני מסדר את השיער אחרי.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 11: נכון או לא? (true-false) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">11</div>
+      <h3>נכון או לא?</h3>
+      <p class="parent-instruction">אני אגיד משפט. אם זה נכון — הקיפו פרצוף שמח. אם לא — הקיפו פרצוף עצוב.</p>
+      <div class="placeholder" style="min-height: 300px;">
+        איור: שלוש שורות, כל אחת עם איור קטן משמאל ופרצוף שמח + פרצוף עצוב מימין:<br><br>
+        שורה 1: איור מדף עם 3 ספרים. משפט: ״יש 3 ספרים על המדף״<br>
+        → פרצוף שמח ○ | פרצוף עצוב ○ (תשובה: נכון — שמח)<br><br>
+        שורה 2: איור שולחן עם 5 נרות. משפט: ״יש 4 נרות על השולחן״<br>
+        → פרצוף שמח ○ | פרצוף עצוב ○ (תשובה: לא נכון — עצוב)<br><br>
+        שורה 3: איור 2 מפתחות זהב. משפט: ״יש 2 מפתחות״<br>
+        → פרצוף שמח ○ | פרצוף עצוב ○ (תשובה: נכון — שמח)<br><br>
+        הפרצופים עיגולים גדולים וברורים.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 12: חברו את הנקודות (connect) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">12</div>
+      <h3>חברו את הנקודות</h3>
+      <p class="parent-instruction">חברו את הנקודות מ-1 עד 5 לפי הסדר וגלו מה מסתתר!</p>
+      <div class="placeholder" style="min-height: 300px;">
+        איור: נקודות ממוספרות 1–5 מפוזרות על הדף.<br>
+        מספרים מודפסים גדולים וברורים ליד כל נקודה.<br>
+        כשמחברים לפי הסדר (1→2→3→4→5), הנקודות יוצרות צורת כוכב.<br>
+        רקע עם טפט ספרייה עדין.<br>
+        חץ קטן ליד נקודה 1 אומר: ״התחילו כאן״
+      </div>
+    </div>
+
+  </div><!-- end challenges-grid -->
+
+</div><!-- end map-body -->
+
+</body>
+</html>

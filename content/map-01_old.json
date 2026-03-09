@@ -1,0 +1,375 @@
+{
+  "map_number": 1,
+  "location_hebrew": "ספריית הטירה",
+  "math_subject": "הכרת המספרים 1–10",
+  "unlock_code": "2847",
+  "mission_letter": {
+    "address": "לכבוד החוקר/ת [שם הילד/ה]",
+    "body": "שמי כראמל. חתול בן 309, יפה במיוחד, וחכם אפילו יותר.\nמישהו גנב את שלוש טבעות הקסם מטירת ג׳רום.\nמצאתי 7 מפות מסתוריות מוסתרות בטירה — והן מובילות אל הגנב.\nאני צריך חוקר/ת אמיץ/ה שיעזור לי לפצח את התעלומה.\nבחרתי בך. כי את/ה נראה/ית בדיוק כמו מישהו שיודע לספור, לחשוב, ולפתור חידות.",
+    "closing": "קדימה. אנחנו חייבים את עזרתך להצלת הטירה.",
+    "signed": "— כראמל"
+  },
+  "parent_intro": "שלום גיבור/ת המסע! שמי כראמל. חתול בן 309. בעל כוחות קסומים, ויפה המראה ביותר בטירת ג׳רום.\nמישהו גנב את שלוש טבעות הקסם! מי? זה בדיוק מה שאנחנו הולכים לגלות.\nויש, הגאון הקטן שלנו, אמר שכדי לפתוח את הכספת הראשונה צריך לדעת מספרים.\nאז קדימה — נתחיל מהספרייה. שם יש ספרים, אבק, ואולי גם רמז או שניים.",
+  "cramel_mission_briefing": "כראמל מצא מפות מסתוריות מוסתרות בטירת ג׳רום. טבעות הקסם נעלמו — ומישהו מסתיר אותן. האם תעזרו לכראמל לפצח את התעלומה? פתחו את המפה הראשונה והתחילו לחקור!",
+  "design_notes": {
+    "color_palette": "Warm browns, deep reds, gold accents (classic library feel). Touches of Cramel's orange and white.",
+    "cramel_appearance": "White and orange cat with glasses, chubby, expressive. Should appear in margins/corners throughout the map giving encouragement. In comic panels — exaggerated expressions.",
+    "location_elements": "Towering bookshelves, candelabras, reading desks, scrolls, an armchair, a globe, ladders.",
+    "font_for_numbers": "Large, clear, child-friendly. Numbers should be easily recognizable.",
+    "layout": "Side A flows top-to-bottom with challenges winding through the library illustration. Side B continues the journey deeper into the library, ending at a locked door (the escape room).",
+    "map_path": "A dotted path winds through the library, with numbered stops at each challenge.",
+    "comic_panels": "Rectangular bordered boxes placed between challenges. Character illustration on left, speech bubble on right. Style: expressive, cartoonish, fun.",
+    "gveret_bloom_style": "סוכנת הבית המרשעת של הטירה. Disney villain style — genuinely intimidating but not actually scary for a 5-year-old. Stern expression, sharp eyes, imposing posture. Carries a lantern and keys.",
+    "el_el_style": "Always has perfect hair. Mirror nearby when possible. Slight smirk."
+  },
+  "side_a": {
+    "title": "ספריית הטירה — צד א׳",
+    "numbers_covered": [1, 2, 3, 4, 5],
+    "challenges": [
+      {
+        "number": 1,
+        "name": "ספרו את הספרים",
+        "type": "count-write",
+        "parent_instruction": "בואו נספור! כמה ספרים יש על כל מדף? ספרו וכתבו את המספר בריבוע.",
+        "visual_description": "3 illustrated bookshelves in a row. Shelf 1 holds 2 books, Shelf 2 holds 4 books, Shelf 3 holds 5 books. Books are colorful and clearly separated for easy counting. A large empty square below each shelf for writing the number. Books are large — no overlapping.",
+        "answer": "2, 4, 5",
+        "comic_panel": {
+          "characters": ["כראמל"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "פעם ספרתי את כל הספרים בספרייה הזו."},
+            {"speaker": "כראמל", "text": "הפסקתי אחרי 3."},
+            {"speaker": "כראמל", "text": "מצאתי ספר עם תמונה שלי על העטיפה. קשה להמשיך אחרי זה."}
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "name": "שרטוט המספר 1",
+        "type": "trace",
+        "parent_instruction": "כראמל שרט את המספר 1 על הרצפה האבקתית של הספרייה. עקבו אחריו!",
+        "visual_description": "A large dotted outline of the digit 1 (at least 8cm tall in print). Directional arrows show the stroke: one arrow pointing straight down from top to bottom. Cramel stands beside it saying: 'הנה! כך כותבים 1. קו ישר אחד. אפילו רינגו יכול.' Faint dusty floor texture underneath. Small practice boxes beside for additional attempts.",
+        "answer": "Child traces the number 1"
+      },
+      {
+        "number": 3,
+        "name": "חברו את המספר לציור",
+        "type": "connect",
+        "parent_instruction": "חברו כל מספר לקבוצה שמתאימה לו! משכו קו מהמספר לציור הנכון.",
+        "visual_description": "Two columns. Left column: numbers 1-5 in large colorful circles, stacked vertically. Right column (scrambled order): 1 orange cat (Cramel), 2 lit candles, 3 rolled scrolls, 4 golden keys, 5 stacked books. Faint dotted guide lines between columns. Each group in a bordered box.",
+        "answer": "1→cat, 2→candles, 3→scrolls, 4→keys, 5→books",
+        "comic_panel": {
+          "characters": ["כראמל", "גול"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "גול, אתה יודע כמה זה 3?"},
+            {"speaker": "גול", "text": "3? זה כמה שוקולדים אכלתי לפני רגע. או 4. שכחתי לספור."},
+            {"speaker": "כראמל", "text": "אז ספור שוב."},
+            {"speaker": "גול", "text": "כבר אכלתי אותם. אי אפשר לספור שוקולדים אחרי שאכלת. זה חוק."}
+          ]
+        }
+      },
+      {
+        "number": 4,
+        "name": "שרטוט המספר 2",
+        "type": "trace",
+        "parent_instruction": "גברת בלום ניסתה למחוק את המספר 2! שרטטו אותו שוב!",
+        "visual_description": "A large dotted outline of the digit 2 (at least 8cm tall). Directional arrows show the strokes: curved line from top right, then straight line at bottom going right. Smudge marks around the number suggesting someone tried to erase it. Cramel says: 'היא חושבת שהיא יכולה למחוק מספרים? לא מאיתנו!' Small practice boxes beside.",
+        "answer": "Child traces the number 2"
+      },
+      {
+        "number": 5,
+        "name": "צבעו לפי המספר",
+        "type": "color",
+        "parent_instruction": "צבעו את התמונה של כראמל! כל חלק עם מספר — צבעו לפי המפתח: 1=כתום, 2=כחול, 3=ירוק, 4=צהוב, 5=אדום.",
+        "visual_description": "A large outline drawing of Cramel sitting in a cushy armchair, reading a book. Divided into clearly bordered sections with numbers 1-5. Sections: Cramel's fur (1=orange), armchair cushion (2=blue), book cover (3=green), armchair frame (4=yellow), Cramel's scarf (5=red). Color legend at top with colored circles next to each number.",
+        "answer": "Colored image of Cramel per the legend"
+      },
+      {
+        "number": 6,
+        "name": "שרטוט המספר 3",
+        "type": "trace",
+        "parent_instruction": "כראמל שרט את המספר 3 על האבק ליד הספרים. עקבו אחריו!",
+        "visual_description": "A large dotted outline of the digit 3 (at least 8cm tall). Directional arrows show the strokes: two curved bumps from top to bottom. Dusty bookshelf in background. Cramel says: 'הנה! כך כותבים 3. שני עיגולים קטנים. פשוט, נכון?' Small practice boxes beside.",
+        "answer": "Child traces the number 3",
+        "comic_panel": {
+          "characters": ["כראמל", "פרנקו"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "פרנקו, שמת לב למשהו חשוד בספרייה?"},
+            {"speaker": "פרנקו", "text": "הספרייה מאובטחת. בדקתי הכל. חד וחלק."},
+            {"speaker": "כראמל", "text": "אבל מישהו גנב את הטבעות..."},
+            {"speaker": "פרנקו", "text": "הגניבה לא קרתה. חד וחלק. כי אם קרתה — זה אומר שהאבטחה שלי לא הייתה מספיק טובה. וזה לא ייתכן. חד וחלק."}
+          ]
+        }
+      },
+      {
+        "number": 7,
+        "name": "כמה יש?",
+        "type": "circle",
+        "parent_instruction": "כראמל שואל: כמה נרות דולקים על השולחן? הסתכלו, ספרו, והקיפו את התשובה הנכונה.",
+        "visual_description": "Main illustration: a library table with 3 lit candles in ornate holders, clearly spaced. Below: 3 answer options in bordered boxes. Box 1: group of 2 small candle illustrations. Box 2: group of 3 small candle illustrations. Box 3: group of 5 small candle illustrations. Options are drawn as candle pictures, NOT digits.",
+        "answer": "3 (middle option — group of 3 candles)"
+      },
+      {
+        "number": 8,
+        "name": "שרטוט המספר 4",
+        "type": "trace",
+        "parent_instruction": "ויש כתב את המספר 4 על הלוח. עקבו אחריו — בדיוק כמו שויש אוהב!",
+        "visual_description": "A large dotted outline of the digit 4 (at least 8cm tall). Directional arrows show the strokes: line down, line right, then line down from top. Vish stands beside a small chalkboard. Cramel says: 'ויש אומר שיש דרך אחת נכונה לכתוב 4. הוא כנראה צודק.' Small practice boxes beside.",
+        "answer": "Child traces the number 4",
+        "comic_panel": {
+          "characters": ["כראמל", "ויש"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "ויש, מה אתה חושב? איך אנחנו מתקדמים?"},
+            {"speaker": "ויש", "text": "בדקתי. החוקר/ת פתר/ה 4 אתגרים מתוך 12. זה 33.3%. בהתחשב בגיל — מדהים. ממש מדהים."}
+          ]
+        }
+      },
+      {
+        "number": 9,
+        "name": "מצאו את המספר",
+        "type": "find",
+        "parent_instruction": "מספרים מתחבאים בכל הספרייה! מצאו את כל המספרים מ-1 עד 5 והקיפו כל אחד.",
+        "visual_description": "A large illustration of a messy library desk. Numbers 1-5 are hidden among objects: 1 on a bookmark sticking out of a book, 2 on a small clock face, 3 etched into a candleholder, 4 on a scroll label, 5 on the spine of a leaning book. Objects are large and numbers are clearly visible but integrated into the scene.",
+        "answer": "Numbers 1-5 hidden throughout the desk scene"
+      },
+      {
+        "number": 10,
+        "name": "שרטוט המספר 5",
+        "type": "trace",
+        "parent_instruction": "המספר 5 כמעט נעלם מהמגילה הישנה! שרטטו אותו לפני שהוא ייעלם!",
+        "visual_description": "A large dotted outline of the digit 5 (at least 8cm tall). Directional arrows show the strokes: line right at top, line down, curve at bottom. An old scroll in the background with faded text. Cramel says: 'מהר מהר! 5 הוא מספר חשוב. הוא חצי מ-10!' Small practice boxes beside.",
+        "answer": "Child traces the number 5",
+        "comic_panel": {
+          "characters": ["כראמל", "אל-אל"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "אל-אל, אתה עוזר לנו לחפש?"},
+            {"speaker": "אל-אל", "text": "הספרים האלה קצת מאבקים... זה יהרוס לי את השיער."},
+            {"speaker": "כראמל", "text": "גיבורים עם שיער מאובק נראים הכי טוב בסוף הסיפור. זה ידוע."},
+            {"speaker": "אל-אל", "text": "...נו טוב. אבל אני מסדר את השיער אחרי."}
+          ]
+        }
+      },
+      {
+        "number": 11,
+        "name": "נכון או לא?",
+        "type": "true-false",
+        "parent_instruction": "אני אגיד משפט. אם זה נכון — הקיפו פרצוף שמח. אם לא — הקיפו פרצוף עצוב.",
+        "visual_description": "Three rows, each with a small illustration on the left and happy face + sad face on the right. Row 1: illustration of a shelf with 3 books. Row 2: illustration of a table with 5 candles. Row 3: illustration of 2 golden keys. Happy and sad faces are large, clear circles.",
+        "statements": [
+          {"text": "יש 3 ספרים על המדף", "illustration_shows": 3, "answer": true},
+          {"text": "יש 4 נרות על השולחן", "illustration_shows": 5, "answer": false},
+          {"text": "יש 2 מפתחות", "illustration_shows": 2, "answer": true}
+        ],
+        "answer": "TRUE, FALSE, TRUE"
+      },
+      {
+        "number": 12,
+        "name": "חברו את הנקודות",
+        "type": "connect",
+        "parent_instruction": "חברו את הנקודות מ-1 עד 5 לפי הסדר וגלו מה מסתתר!",
+        "visual_description": "Dots numbered 1-5 scattered across the page. Numbers are printed large and clear next to each dot. When connected in order (1→2→3→4→5), the dots form the outline of a star. Background has faint library wallpaper pattern. A small arrow at dot 1 says 'התחילו כאן'.",
+        "answer": "A star shape is revealed"
+      }
+    ]
+  },
+  "side_b": {
+    "title": "ספריית הטירה — צד ב׳",
+    "numbers_covered": [6, 7, 8, 9, 10],
+    "challenges": [
+      {
+        "number": 13,
+        "name": "כמה בכל קבוצה?",
+        "type": "count-write",
+        "parent_instruction": "ספרו את החפצים בכל קבוצה וכתבו את המספר בריבוע.",
+        "visual_description": "4 clearly separated groups of castle objects: Group 1: 6 small golden crowns in 2 rows of 3. Group 2: 9 silver swords in 3 rows of 3. Group 3: 7 round shields scattered naturally. Group 4: 8 golden goblets in 2 rows of 4. Each group has a large empty box below for writing. Objects individually countable.",
+        "answer": "6, 9, 7, 8",
+        "comic_panel": {
+          "characters": ["כראמל", "גול"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "גול, אתה יכול לספור את הגביעים?"},
+            {"speaker": "גול", "text": "8 גביעים! אם הם מלאים שוקולד חם, אני סופר שוב. יותר לאט."},
+            {"speaker": "כראמל", "text": "הם לא מלאים שוקולד."},
+            {"speaker": "גול", "text": "...אז בשביל מה לספור אותם?"}
+          ]
+        }
+      },
+      {
+        "number": 14,
+        "name": "שרטוט המספר 6",
+        "type": "trace",
+        "parent_instruction": "כראמל שרט את המספר 6 על אריח עתיק בספרייה. עקבו אחריו!",
+        "visual_description": "A large dotted outline of the digit 6 (at least 8cm tall). Directional arrows show the stroke: curve from top down and around into a circle at bottom. Ancient tile texture in background. Cramel says: 'הנה! 6 זה כמו עיגול עם זנב. קצת כמו חתול — כלומר כמוני.' Small practice boxes beside.",
+        "answer": "Child traces the number 6"
+      },
+      {
+        "number": 15,
+        "name": "צבעו כוכבים",
+        "type": "color",
+        "parent_instruction": "צבעו כוכבים! ליד כל שורה כתוב מספר. צבעו בדיוק את המספר הזה של כוכבים.",
+        "visual_description": "3 horizontal rows, each with 10 outlined star shapes. To the left of each row is a bold number: Row 1: 6, Row 2: 8, Row 3: 7. Stars are large enough to color easily. Example at top shows: '3' with 3 colored stars and 7 uncolored ones.",
+        "answer": "Color 6, 8, 7 stars respectively"
+      },
+      {
+        "number": 16,
+        "name": "שרטוט המספר 7",
+        "type": "trace",
+        "parent_instruction": "גברת בלום ניסתה למחוק את המספר 7! שרטטו אותו שוב!",
+        "visual_description": "A large dotted outline of the digit 7 (at least 8cm tall). Directional arrows show the strokes: line right at top, then diagonal line down to the left. Smudge marks around the number. Cramel says: 'היא חושבת שהיא יכולה למחוק את 7? לא מאיתנו!' Small practice boxes beside.",
+        "answer": "Child traces the number 7",
+        "comic_panel": {
+          "characters": ["כראמל", "גברת בלום"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "למה גברת בלום מוחקת מספרים?"},
+            {"speaker": "גברת בלום", "text": "מה זה השטויות האלה?! אני לא מבינה מי נתן לכם רשות לספור דברים בספרייה שלי!"},
+            {"speaker": "כראמל", "text": "...זו לא הספרייה שלך."},
+            {"speaker": "גברת בלום", "text": "עוד לא. אבל זה עניין של זמן. חד וחלק."}
+          ]
+        }
+      },
+      {
+        "number": 17,
+        "name": "רינגו מתחבא",
+        "type": "find",
+        "parent_instruction": "רינגו הלטאה מתחבא בין הספרים! מצאו את כל 8 הלטאות המסתתרות והקיפו אותן.",
+        "visual_description": "A detailed bookshelf illustration (3 shelves tall, filled with colorful books). 8 small green lizards (Ringo duplicates) hidden throughout: one peeking from behind a book on top shelf, one curled on a book stack, one hanging from shelf edge, one between two books, one on a small ladder, one under an armchair, one behind a globe, one on a candelabra. Lizards are small but clearly visible in green.",
+        "answer": "8 lizards in various hiding spots"
+      },
+      {
+        "number": 18,
+        "name": "שרטוט המספר 8",
+        "type": "trace",
+        "parent_instruction": "פרנקו מצא את המספר 8 חקוק על דלת ישנה. שרטטו אותו!",
+        "visual_description": "A large dotted outline of the digit 8 (at least 8cm tall). Directional arrows show the strokes: two circles stacked, starting from the top. Old wooden door texture in background. Cramel says: '8 זה כמו שני עיגולים שהחליטו להיות חברים. חד וחלק, כמו שפרנקו אומר.' Small practice boxes beside.",
+        "answer": "Child traces the number 8",
+        "comic_panel": {
+          "characters": ["כראמל", "פרנקו"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "פרנקו, מצאת רמזים?"},
+            {"speaker": "פרנקו", "text": "בדקתי את כל הדלתות. סגורות. חד וחלק."},
+            {"speaker": "כראמל", "text": "אז איך הגנב נכנס?"},
+            {"speaker": "פרנקו", "text": "הדלתות סגורות. חד וחלק. שאלות נוספות?"},
+            {"speaker": "כראמל", "text": "כן. הרבה."}
+          ]
+        }
+      },
+      {
+        "number": 19,
+        "name": "סדר המספרים",
+        "type": "sequence",
+        "parent_instruction": "ספרים על המדף ממוספרים, אבל חלק חסרים! כתבו את המספרים החסרים.",
+        "visual_description": "A bookshelf with books standing upright. Sequence: 5, 6, [blank], 8, [blank], 10 (10 is pre-printed in a special golden circle). Blank books have white rectangles for writing. Books are large and colorful.",
+        "answer": "7, 9"
+      },
+      {
+        "number": 20,
+        "name": "שרטוט המספר 9",
+        "type": "trace",
+        "parent_instruction": "ויש חישב שהמספר 9 הוא הכי חשוב פה. שרטטו אותו!",
+        "visual_description": "A large dotted outline of the digit 9 (at least 8cm tall). Directional arrows show the strokes: circle at top, then line straight down. Vish standing nearby with an approving nod. Cramel says: 'ויש אומר ש-9 הוא 6 הפוך. הוא צודק. הוא תמיד צודק.' Small practice boxes beside.",
+        "answer": "Child traces the number 9",
+        "comic_panel": {
+          "characters": ["ויש", "כראמל"],
+          "cramel_says": "ויש, מה אתה חושב על הספרייה?",
+          "other_says": "אם כל מדף מכיל 3 ספרים ויש 4 מדפים... 12 ספרים. אבל יש רק 11. חסר אחד. מי לקח אותו?"
+        }
+      },
+      {
+        "number": 21,
+        "name": "חברו את הזהים",
+        "type": "connect",
+        "parent_instruction": "חברו כל מספר לקבוצת החפצים שמתאימה לו! משכו קו.",
+        "visual_description": "Two columns. Left: large digits in circles: 6, 8, 7, 9. Right (scrambled): 7 shields in a cluster, 6 crowns in 2 rows of 3, 9 swords in 3 rows of 3, 8 goblets in 2 rows of 4. Each group in a bordered box. Faint guide lines between columns.",
+        "answer": "6→crowns, 7→shields, 8→goblets, 9→swords"
+      },
+      {
+        "number": 22,
+        "name": "שרטוט המספר 10",
+        "type": "trace",
+        "parent_instruction": "המספר 10! הספרה 1 כבר מצוירת — עקבו אחרי ה-0 העגול!",
+        "visual_description": "The digit 1 is already drawn in solid black ink (not dotted — fully complete). Next to it, a large dotted outline of the digit 0 (oval shape, at least 8cm tall). Directional arrows show the stroke for the 0 only: start at the top, curve left, down, right, and back up. Cramel says: '10! המספר הגדול! ה-1 כבר פה — אתם רק צריכים לצייר עיגול!' Small practice box beside.",
+        "answer": "Child traces only the 0 (the 1 is pre-drawn)"
+      },
+      {
+        "number": 23,
+        "name": "נכון או לא?",
+        "type": "true-false",
+        "parent_instruction": "אני אגיד משפט. אם נכון — הקיפו פרצוף שמח. אם לא — הקיפו פרצוף עצוב.",
+        "visual_description": "Three rows, each with illustration + happy/sad face. Row 1: shelf with 10 books (number 10 pre-printed on label). Row 2: 6 butterflies around a lamp. Row 3: Cramel holding plate with 8 cookies. Large clear smiley and frowny faces.",
+        "statements": [
+          {"text": "יש 10 ספרים על המדף", "illustration_shows": 10, "answer": true},
+          {"text": "יש 4 פרפרים", "illustration_shows": 6, "answer": false},
+          {"text": "כראמל מחזיק 8 עוגיות", "illustration_shows": 8, "answer": true}
+        ],
+        "answer": "TRUE, FALSE, TRUE",
+        "comic_panel": {
+          "characters": ["כראמל", "אל-אל"],
+          "dialogue": [
+            {"speaker": "כראמל", "text": "אל-אל, נשאר לנו עוד קצת — ממש כמעט סיימנו!"},
+            {"speaker": "אל-אל", "text": "מעולה. אז אספיק לסדר את השיער לפני הסיום. שני סידורים מינימום."},
+            {"speaker": "כראמל", "text": "אנחנו עוד לא גמרנו..."},
+            {"speaker": "אל-אל", "text": "בדיוק. יש לי זמן לשלושה סידורים."}
+          ]
+        }
+      },
+      {
+        "number": 24,
+        "name": "ציירו כפי המספר",
+        "type": "draw",
+        "parent_instruction": "ציירו! בכל ריבוע ציירו את מה שכתוב.",
+        "visual_description": "Three large empty bordered boxes. Above each: Box 1: 'ציירו 7 כוכבים'. Box 2: 'ציירו 9 עיגולים'. Box 3: 'ציירו 6 לבבות'. Each box is roomy. Small decorative stars border the section.",
+        "answer": "Child draws 7 stars, 9 circles, 6 hearts"
+      }
+    ],
+    "real_life_action": {
+      "parent_instruction": "כראמל אומר: הגיע הזמן לצאת מהמפה! לכו למטבח, מצאו 7 כפות, סדרו אותן בשורה וספרו בקול רם! ואם תמצאו גם עוגיה — תביאו לכראמל. זו לא חלק מהמשימה, אבל כראמל יעריך את זה.",
+      "child_task": "מצאו 7 כפות במטבח, סדרו בשורה, ספרו בקול רם",
+      "emoji": "🥄",
+      "math_connection": "Reinforces counting to 7, one-to-one correspondence with physical objects"
+    },
+    "escape_room_finale": {
+      "comic_panel_pre_escape_a": {
+        "type": "comic-panel",
+        "character": "גברת בלום",
+        "visual_description": "Gveret Bloom standing in the library doorway, shown as a dark silhouette against the light of the corridor. She holds a lantern in one hand and keys in the other. Her posture is upright and commanding — she fills the doorway.",
+        "speech_bubble": "אם מישהו חושב שהוא יכול לחטט בטירה שלי — שיחשוב שוב. אני רואה הכל.",
+        "placement": "before escape room section"
+      },
+      "comic_panel_pre_escape_b": {
+        "type": "comic-panel",
+        "character": "כראמל",
+        "visual_description": "Cramel with one eyebrow raised, looking toward where Bloom was standing. He has a knowing, slightly amused expression.",
+        "speech_bubble": "שמתם לב שהיא אמרה 'הטירה שלי'? מעניין. בואו נפצח את הקוד!",
+        "placement": "right after panel pre_escape_a, before escape room steps"
+      },
+      "parent_intro": "כראמל לוחש: הספרייה מלאה רמזים, וכראמל — כלומר אני — איתר את כולם. טוב, רובי עזר קצת. ורינגו מצא מפתח. כרגיל. עכשיו צריך לפצח את הקוד הסודי. ארבע חידות, ארבע ספרות — קדימה!",
+      "steps": [
+        {
+          "number": 1,
+          "parent_instruction": "ספרו את הנרות הירוקים",
+          "visual_description": "An illustration showing 2 green candles and 4 red candles on a stone ledge. Candles are large, clearly colored, easy to distinguish. Green candles on the left, red on the right.",
+          "answer": 2
+        },
+        {
+          "number": 2,
+          "parent_instruction": "כמה ספרים יש על המדף העליון?",
+          "visual_description": "A tall bookshelf with 3 shelves. Top shelf holds exactly 8 books, clearly spaced. Middle and bottom shelves have other items (scrolls, a globe). Arrow points to top shelf.",
+          "answer": 8
+        },
+        {
+          "number": 3,
+          "parent_instruction": "איזה מספר מסתתר מתחת לכובע של כראמל?",
+          "visual_description": "Cramel wearing a wizard hat. A very large, bold number 4 peeks from underneath the brim. Digit is at least 2cm tall, gold on dark hat. Cramel has a playful expression.",
+          "answer": 4
+        },
+        {
+          "number": 4,
+          "parent_instruction": "ספרו את כל המפתחות שרינגו מצא",
+          "visual_description": "Ringo the lizard sitting proudly next to 6 golden keys spread in a fan shape on dark stone floor. Ringo holds the 7th key in his mouth. Total: exactly 7 (6 on floor + 1 in mouth). Each key distinct and countable.",
+          "answer": 7
+        }
+      ],
+      "unlock_code": "2847",
+      "closing_line": "הקוד הסודי שלך הוא: _ _ _ _\nהכנס את הקוד במשחק המחשב כדי לפתוח את הפרק הבא!",
+      "mystery_clue": "חכו רגע... כראמל מרחרח באוויר. האף המפורסם של כראמל אף פעם לא טועה. 'מישהו היה כאן... נמצאה שערה שחורה על הרצפה.' מי היה כאן לפני שהגענו? ולמה יש ריח של חומר ניקוי?\nהמפה הבאה תיקח אותנו לגינת הקסמים... ושם, כראמל מבטיח — יהיה עוד יותר מעניין."
+    }
+  }
+}

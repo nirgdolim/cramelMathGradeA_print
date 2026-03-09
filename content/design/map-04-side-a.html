@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=0.25">
+<title>מפה 4 — צד א׳ — מגדל השמירה</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    overflow: auto;
+    background: #2a2a2a;
+  }
+
+  body {
+    width: 4961px;
+    height: 3508px;
+    overflow: visible;
+    position: relative;
+    margin: 40px auto;
+    background-color: #F5E6C4;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    direction: rtl;
+    font-family: 'Rubik', 'Secular One', Arial, sans-serif;
+  }
+
+  /* ===== DESIGNER NOTES (not printed) ===== */
+  .designer-notes {
+    background: #E8F4FD;
+    border: 3px solid #2980B9;
+    padding: 40px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    direction: rtl;
+  }
+  .designer-notes h1 { color: #2980B9; font-size: 36px; margin-bottom: 20px; }
+  .designer-notes h2 { color: #2980B9; font-size: 28px; margin: 20px 0 10px; }
+  .designer-notes ul { margin-right: 30px; font-size: 22px; line-height: 1.8; }
+  .designer-notes p { font-size: 22px; line-height: 1.6; }
+  .color-swatch { display: inline-block; width: 40px; height: 40px; border-radius: 8px; border: 2px solid #333; vertical-align: middle; margin-left: 10px; }
+
+  /* ===== MAP BODY ===== */
+  .map-body {
+    padding: 40px 60px;
+    position: relative;
+  }
+
+  /* ===== TOP STRIP ===== */
+  .top-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 220px;
+    padding: 0 40px;
+    border-bottom: 4px solid #D4AF37;
+    margin-bottom: 30px;
+  }
+
+  /* ===== PLACEHOLDER BOXES ===== */
+  .placeholder {
+    border: 3px dashed #999;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: #555;
+    font-size: 24px;
+    font-family: Arial;
+    min-height: 200px;
+  }
+
+  /* ===== INTRO SECTION ===== */
+  .intro-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin: 20px 0 30px;
+    padding: 30px;
+    background: rgba(255,255,255,0.5);
+    border: 3px solid #8B4513;
+    border-radius: 16px;
+  }
+
+  /* ===== CHALLENGE ZONES ===== */
+  .challenges-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-right: 160px;
+  }
+
+  .challenge {
+    border: 3px solid #1B3A6B;
+    border-radius: 12px;
+    background: white;
+    padding: 30px;
+    position: relative;
+  }
+
+  .challenge-number {
+    position: absolute;
+    top: -25px; right: 30px;
+    background: #1B3A6B;
+    color: white;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; font-weight: 900;
+  }
+
+  .challenge h3 {
+    color: #1B3A6B;
+    font-size: 36px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+    font-family: 'Secular One', sans-serif;
+  }
+
+  .parent-instruction {
+    background: #FFF8E1;
+    border-right: 5px solid #F5891E;
+    padding: 15px 20px;
+    font-size: 28px;
+    color: #1B1B1B;
+    margin-bottom: 15px;
+    line-height: 1.5;
+  }
+
+  .response-area {
+    border: 2px dashed #999;
+    background: #FAFAFA;
+    min-height: 150px;
+    margin-top: 20px;
+    border-radius: 8px;
+  }
+
+  /* ===== TRACE CHALLENGES ===== */
+  .trace-symbol {
+    font-size: 300px;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 4px #CCCCCC;
+    line-height: 1;
+    display: inline-block;
+  }
+
+  .trace-note {
+    color: #888;
+    font-size: 22px;
+    margin-top: 10px;
+  }
+
+  .cramel-commentary {
+    background: #FFF3E0;
+    border: 2px solid #F5891E;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 26px;
+    margin-top: 10px;
+  }
+
+  .practice-boxes {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .practice-box {
+    width: 470px;
+    height: 470px;
+    border: 2px dashed #ccc;
+    background: #fafafa;
+    border-radius: 8px;
+  }
+
+  /* ===== COMIC PANELS ===== */
+  .comic-panel {
+    border: 4px solid #1B3A6B;
+    border-radius: 8px;
+    background: #FFF8F0;
+    padding: 25px;
+    margin: 15px 0;
+    grid-column: 1 / -1;
+  }
+
+  .comic-header {
+    font-size: 22px;
+    color: #888;
+    margin-bottom: 15px;
+  }
+
+  .dialogue-line {
+    display: flex;
+    align-items: flex-start;
+    margin: 10px 0;
+    gap: 15px;
+  }
+
+  .speaker-name {
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .speech-bubble {
+    background: white;
+    border: 2px solid #ccc;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 26px;
+    flex: 1;
+    line-height: 1.4;
+  }
+
+  /* Character colors */
+  .speaker-cramel { background: #F5891E; }
+  .speaker-bloom { background: #1B3A6B; }
+  .speaker-gol { background: #8B4513; }
+  .speaker-franco { background: #2C3E50; }
+  .speaker-vish { background: #27AE60; }
+  .speaker-elel { background: #9B59B6; }
+  .speaker-chang { background: #D4AF37; }
+  .speaker-robbie { background: #E74C3C; }
+  .speaker-cecilia { background: #C0392B; }
+
+  .bubble-cramel { border-color: #F5891E; }
+  .bubble-bloom { border-color: #1B3A6B; }
+  .bubble-gol { border-color: #8B4513; }
+  .bubble-franco { border-color: #2C3E50; }
+  .bubble-vish { border-color: #27AE60; }
+  .bubble-elel { border-color: #9B59B6; }
+  .bubble-chang { border-color: #D4AF37; }
+  .bubble-robbie { border-color: #E74C3C; }
+  .bubble-cecilia { border-color: #C0392B; }
+
+  /* ===== ADVENTURE PATH ===== */
+  .adventure-path {
+    position: absolute;
+    left: 100px;
+    top: 0;
+    bottom: 0;
+    border-left: 6px dashed #D4AF37;
+  }
+
+  .path-stop {
+    position: absolute;
+    left: 75px;
+    width: 50px; height: 50px;
+    background: #1B3A6B;
+    border-radius: 50%;
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: bold;
+  }
+
+  /* ===== MISSION LETTER ===== */
+  .mission-letter {
+    background: #FFF8E1;
+    border: 3px solid #D4AF37;
+    border-radius: 16px;
+    padding: 30px 40px;
+    margin: 20px 0;
+    max-width: 2200px;
+  }
+  .mission-letter h3 {
+    color: #8B4513;
+    font-size: 32px;
+    margin-bottom: 15px;
+    font-family: 'Secular One', sans-serif;
+  }
+  .mission-letter p {
+    font-size: 26px;
+    line-height: 1.7;
+    color: #1B1B1B;
+  }
+  .mission-letter .signature {
+    font-size: 28px;
+    font-weight: 700;
+    color: #F5891E;
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- DESIGNER NOTES — NOT PRINTED — FOR DESIGNER ONLY             -->
+<!-- ============================================================ -->
+<div class="designer-notes">
+  <h1>הנחיות למעצב — אנא קרא לפני התחלה</h1>
+  <p style="color: red; font-weight: bold;">חלק זה לא מופיע במפה המודפסת — למעצב בלבד</p>
+
+  <h2>מפרט הדפסה</h2>
+  <ul>
+    <li>גודל: A3 לנדסקייפ, 420mm x 297mm</li>
+    <li>רזולוציה: 300dpi (4961 x 3508px)</li>
+    <li>שוליים בטוחים: 5mm מכל צד</li>
+    <li>הדפסה: שני צדדים (Side A + Side B = גיליון אחד)</li>
+    <li>שימוש חד פעמי — הילד כותב, מצייר וסומן ישירות על המפה</li>
+  </ul>
+
+  <h2>פלטת צבעים</h2>
+  <ul>
+    <li><span class="color-swatch" style="background:#F5891E;"></span> כתום — Orange #F5891E</li>
+    <li><span class="color-swatch" style="background:#1B3A6B;"></span> כחול כהה — Navy #1B3A6B</li>
+    <li><span class="color-swatch" style="background:#F5E6C4;"></span> קרם/קלף — Cream #F5E6C4</li>
+    <li><span class="color-swatch" style="background:#D4AF37;"></span> זהב — Gold #D4AF37</li>
+    <li><span class="color-swatch" style="background:#8B4513;"></span> חום — Brown #8B4513</li>
+    <li><span class="color-swatch" style="background:#1B1B1B;"></span> טקסט כהה — Dark #1B1B1B</li>
+  </ul>
+
+  <h2>טיפוגרפיה</h2>
+  <ul>
+    <li>גופן ראשי: Rubik (Google Fonts) — עברית, RTL</li>
+    <li>גופן כותרות: Secular One</li>
+    <li>מספרי אתגרים: עגול ממולא כחול כהה, מספר לבן</li>
+    <li>הוראות הורה: 14–16pt, ברור וקריא</li>
+    <li>סימני + ו-: גדולים מאוד ומודגשים בכל מקום שהם מופיעים. ידידותיים לילדים.</li>
+  </ul>
+
+  <h2>אווירה כללית</h2>
+  <p>Cool blues, stone grays, deep navy sky. Golden torchlight. Warm orange sunset visible through tower windows. Cramel's orange pops against the cold stone.</p>
+
+  <h2>אלמנטי מגדל</h2>
+  <p>Tall stone watchtower with spiral staircase, arrow slits, a lookout platform with stone battlements, a large telescope/spyglass, flags and banners, torches on walls, a heavy wooden door with iron bolts, a view of the castle grounds below, a guard's desk with maps and reports.</p>
+
+  <h2>מראה כראמל</h2>
+  <p>White and orange cat with glasses. In the tower: looking through a telescope, sitting on stone windowsills, peering over battlements. In margins — climbing spiral stairs, playing with flags.</p>
+
+  <h2>פאנלי קומיקס</h2>
+  <p>Rectangular bordered boxes. Characters in tower setting — stone walls, narrow windows. Style: expressive, cartoonish, fun.</p>
+
+  <h2>אל-אל</h2>
+  <p>Always has perfect hair. Dramatic poses near windows with wind blowing his hair. Slightly annoyed by dust and cobwebs.</p>
+
+  <h2>רובי</h2>
+  <p>Dark messy hair, wide curious eyes. Leaning over battlements, pointing at distant things. Adventurous energy.</p>
+
+  <h2>ססיליה טולין</h2>
+  <p>Dramatic woman with Spanish flair. Sneaking up the tower stairs, peeking through doorways. Rolling R's in speech. Looks both scheming and emotionally wounded.</p>
+
+  <h2>שביל הרפתקה</h2>
+  <p>A spiral stone staircase winds upward through the tower, with numbered landings at each challenge.</p>
+
+  <h2>לוגואים ואיורי דמויות</h2>
+  <p style="color:red; font-weight:bold;">כל הלוגואים ואיורי הדמויות מסופקים ע״י בעל המוצר (ניר). השתמש בקופסאות placeholder כפי שמוצג ב-HTML.</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- MAP CONTENT STARTS HERE                                       -->
+<!-- ============================================================ -->
+<div class="map-body">
+
+  <!-- ===== ADVENTURE PATH (left margin) ===== -->
+  <div class="adventure-path">
+    <div class="path-stop" style="top: 80px;">1</div>
+    <div class="path-stop" style="top: 260px;">2</div>
+    <div class="path-stop" style="top: 440px;">3</div>
+    <div class="path-stop" style="top: 620px;">4</div>
+    <div class="path-stop" style="top: 800px;">5</div>
+    <div class="path-stop" style="top: 980px;">6</div>
+    <div class="path-stop" style="top: 1160px;">7</div>
+    <div class="path-stop" style="top: 1340px;">8</div>
+    <div class="path-stop" style="top: 1520px;">9</div>
+    <div class="path-stop" style="top: 1700px;">10</div>
+    <div class="path-stop" style="top: 1880px;">11</div>
+    <div class="path-stop" style="top: 2060px;">12</div>
+  </div>
+
+  <!-- ===== TOP STRIP ===== -->
+  <div class="top-strip">
+    <!-- Logo right: Cramel Hebrew -->
+    <div class="placeholder" style="width: 350px; height: 180px; min-height: auto;">
+      לוגו כראמל — טקסט עברי כתום מודגש | מסופק על ידי בעל המוצר
+    </div>
+
+    <!-- Title center -->
+    <div style="text-align: center; flex: 1;">
+      <h1 style="font-family: 'Secular One', sans-serif; font-size: 72px; color: #1B3A6B; margin-bottom: 8px;">
+        מפה 4 — מגדל השמירה
+      </h1>
+      <h2 style="font-family: 'Rubik', sans-serif; font-size: 36px; color: #8B4513;">
+        חיבור וחיסור · צד א׳
+      </h2>
+    </div>
+
+    <!-- Logo left: CRAMEL ACADEMY -->
+    <div class="placeholder" style="width: 350px; height: 180px; min-height: auto;">
+      לוגו CRAMEL ACADEMY — צהוב/כחול/קשת | מסופק על ידי בעל המוצר
+    </div>
+  </div>
+
+  <!-- ===== INTRO: Parent Intro + Cramel ===== -->
+  <div class="intro-section">
+    <div class="placeholder" style="width: 250px; height: 250px; min-height: auto; flex-shrink: 0; border-radius: 16px;">
+      איור כראמל — חתול לבן-כתום עם משקפיים, מציץ דרך משקפת על אדן חלון אבן של המגדל | מסופק על ידי בעל המוצר
+    </div>
+    <div style="flex: 1;">
+      <p style="font-size: 30px; line-height: 1.8; color: #1B1B1B;">
+        ברוכים הבאים למגדל השמירה של טירת ג׳רום! מכאן רואים את כל הטירה מלמעלה.<br>
+        הפעם נלמד לחבר ולחסר. לשים דברים ביחד — ולקחת דברים החוצה.<br>
+        אל-אל אומר שהמגדל הזה שלו. רובי אומר שהוא עלה ראשון. כראמל אומר שהוא ישן כאן כבר שבוע.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== MISSION LETTER ===== -->
+  <div class="mission-letter">
+    <h3>תדריך משימה</h3>
+    <p>
+      כראמל אומר: עלינו למגדל השמירה! מכאן רואים הכל. ואם רואים הכל — אולי נראה את הגנב. אבל קודם — צריך ללמוד לחבר ולחסר. זה יעזור לנו לפצח רמזים!
+    </p>
+    <p class="signature">— כראמל</p>
+  </div>
+
+  <!-- ===== STORY INTRO ===== -->
+  <div style="background: rgba(255,255,255,0.5); border: 2px solid #8B4513; border-radius: 12px; padding: 25px; margin-bottom: 20px; font-size: 26px; line-height: 1.7; color: #1B1B1B;">
+    כראמל, רובי ואל-אל מטפסים במדרגות הלולייניות של המגדל. ״מי בנה כל כך הרבה מדרגות?״ אל-אל מתלונן. ״מישהו שרצה לראות רחוק,״ עונה רובי.
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- CHALLENGES 1–12                                              -->
+  <!-- ============================================================ -->
+  <div class="challenges-grid">
+
+    <!-- ===== CHALLENGE 1: חיבור ראשון (count-write) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">1</div>
+      <h3>חיבור ראשון</h3>
+      <p class="parent-instruction">על המדרגה הראשונה יש שתי קבוצות של לפידים. ספרו כמה יש בכל קבוצה — ואז ספרו כמה יש ביחד!</p>
+      <div class="placeholder" style="min-height: 280px;">
+        איור: מדרגת אבן עם 2 קבוצות של לפידים על הקיר.<br>
+        קבוצה שמאלית: 2 לפידים דולקים. קבוצה ימנית: 3 לפידים דולקים.<br>
+        סימן + גדול ומודגש בין הקבוצות.<br>
+        למטה: ריבוע ריק + ריבוע ריק = ריבוע ריק (לכתיבת 2 + 3 = 5).<br>
+        הלפידים גדולים ומופרדים בבירור. סוגריים מעוקלים מתחת לשתי הקבוצות עם ריבוע ריק מסומן ״ביחד״.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 2: שרטוט הסימן + (trace) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">2</div>
+      <h3>שרטוט הסימן +</h3>
+      <p class="parent-instruction">זה סימן החיבור: +. קו אחד ישר ועוד קו ישר שחוצה אותו! שרטטו!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <div class="trace-symbol" style="font-size: 300px;">+</div>
+          <div class="trace-note">כיוון הכתיבה: קו אנכי מלמעלה למטה קודם, ואז קו אופקי משמאל לימין</div>
+        </div>
+        <div class="placeholder" style="width: 250px; min-height: 200px;">
+          איור: דוגמה קטנה: 1 + 2 = 3 עם 1 כוכב ו-2 כוכבים.<br>
+          טקסטורת קיר אבן ברקע.
+        </div>
+      </div>
+
+      <div class="cramel-commentary">פלוס! ככה שמים דברים ביחד. קל, נכון?</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL (after ch1-2): כראמל + רובי ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-robbie">רובי:</span>
+        <span class="speech-bubble bubble-robbie">כראמל, למה צריך לחבר?</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">כי ככה יודעים כמה יש ביחד. למשל: 2 כפות טונה ועוד 3 כפות טונה...</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-robbie">רובי:</span>
+        <span class="speech-bubble bubble-robbie">שווה 5 כפות טונה?</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">שווה ארוחה מושלמת.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 3: חברו ביחד (count-write) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">3</div>
+      <h3>חברו ביחד</h3>
+      <p class="parent-instruction">בכל שורה יש שתי קבוצות. ספרו כל קבוצה, וכתבו כמה יש ביחד!</p>
+      <div class="placeholder" style="min-height: 280px;">
+        איור: 3 שורות של תרגילי חיבור עם איורים.<br>
+        שורה 1: 1 מגן + 4 מגנים = [ריבוע ריק].<br>
+        שורה 2: 3 דגלים + 2 דגלים = [ריבוע ריק].<br>
+        שורה 3: 4 חיצים + 1 חץ = [ריבוע ריק].<br>
+        בכל שורה: חפצים מצוירים בבירור עם + בין הקבוצות ו-= לפני ריבוע התשובה. החפצים גדולים ומופרדים בבירור.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 4: שרטוט הסימן - (trace) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">4</div>
+      <h3>שרטוט הסימן -</h3>
+      <p class="parent-instruction">זה סימן החיסור: -. קו ישר אחד! הוא אומר: ״תוריד״. שרטטו!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <div class="trace-symbol" style="font-size: 300px;">-</div>
+          <div class="trace-note">כיוון הכתיבה: קו אופקי אחד משמאל לימין</div>
+        </div>
+        <div class="placeholder" style="width: 250px; min-height: 200px;">
+          איור: דוגמה קטנה: 4 - 1 = 3 עם 4 חרבות, 1 מסומנת באיקס.<br>
+        </div>
+      </div>
+
+      <div class="cramel-commentary">מינוס! ככה מורידים דברים. למשל: 5 עוגיות מינוס גול שווה... אפס עוגיות.</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 5: חיסור ראשון (count-write) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">5</div>
+      <h3>חיסור ראשון</h3>
+      <p class="parent-instruction">על המדרגה יש 5 דגלים. הרוח עפה עם חלק מהם! ספרו כמה עפו — וכמה נשארו.</p>
+      <div class="placeholder" style="min-height: 280px;">
+        איור: 5 דגלים על שורת שיניים (battlements).<br>
+        2 דגלים מסומנים באיקס (הרוח עפה איתם). 3 דגלים נשארים עומדים.<br>
+        קווי רוח מצוירים סביב הדגלים המוצלבים.<br>
+        למטה: 5 - [ריבוע ריק] = [ריבוע ריק].<br>
+        הדגלים גדולים וצבעוניים.
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL (after ch5): כראמל + אל-אל ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-elel">אל-אל:</span>
+        <span class="speech-bubble bubble-elel">הדגלים שלי! הרוח הרסה את הדגלים שלי!</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">עוד יש 3. זה חיסור: 5 מינוס 2 שווה 3.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-elel">אל-אל:</span>
+        <span class="speech-bubble bubble-elel">אבל הם היו מסודרים בצבע שמתאים לשיער שלי!</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">אל-אל, לא הכל קשור לשיער שלך.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-elel">אל-אל:</span>
+        <span class="speech-bubble bubble-elel">הכל קשור לשיער שלי.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 6: שרטוט + שוב (trace) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">6</div>
+      <h3>שרטוט + שוב</h3>
+      <p class="parent-instruction">רובי חרט את הסימן + על קיר המגדל. עקבו אחריו!</p>
+
+      <div style="display: flex; align-items: flex-start; gap: 30px;">
+        <div>
+          <div class="trace-symbol" style="font-size: 300px;">+</div>
+          <div class="trace-note">כיוון הכתיבה: קו אנכי מלמעלה למטה, ואז קו אופקי משמאל לימין</div>
+        </div>
+        <div class="placeholder" style="width: 250px; min-height: 200px;">
+          איור: טקסטורת קיר אבן ברקע.<br>
+          רובי עומד ליד הקיר עם הבעה גאה.<br>
+        </div>
+      </div>
+
+      <div class="cramel-commentary">רובי אוהב לחרוט דברים על קירות. אל-אל פחות מתלהב מזה.</div>
+
+      <div class="practice-boxes">
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+        <div class="practice-box"></div>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 7: הורידו מהמדרגות (circle) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">7</div>
+      <h3>הורידו מהמדרגות</h3>
+      <p class="parent-instruction">בכל שורה יש חפצים. חלקם מסומנים באיקס — הם ירדו מהמדרגות! הקיפו רק את החפצים שנשארו.</p>
+      <div class="placeholder" style="min-height: 280px;">
+        איור: 3 שורות של תרגילי חיסור.<br>
+        שורה 1: 4 קסדות, 1 מוצלבת = [ריבוע ריק] נשארו. מראה: 4 - 1 = __.<br>
+        שורה 2: 6 לפידים, 3 מוצלבים = [ריבוע ריק] נשארו. מראה: 6 - 3 = __.<br>
+        שורה 3: 5 מגנים, 4 מוצלבים = [ריבוע ריק] נשארו. מראה: 5 - 4 = __.<br>
+        חפצים גדולים, סימני X ברורים. בכל שורה התרגיל המלא עם ריבועים ריקים למילוי.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 8: חיבור או חיסור? (circle) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">8</div>
+      <h3>חיבור או חיסור?</h3>
+      <p class="parent-instruction">בכל שורה יש תרגיל. הסתכלו על הציור — האם צריך לחבר (+) או לחסר (-)? הקיפו את הסימן הנכון!</p>
+      <div class="placeholder" style="min-height: 350px;">
+        איור: 4 שורות. בכל שורה איור ושתי אפשרויות סימן (+ ו-) בעיגולים.<br>
+        שורה 1: 3 ציפורים יושבות על קיר, 2 ציפורים נוספות עפות לעברן, חץ מצביע לקבוצה — חיבור (+).<br>
+        שורה 2: 5 נרות על מדף, 2 נכבים (סימני X) — חיסור (-).<br>
+        שורה 3: 4 אבנים בערימה, 3 אבנים נוספות מונחות (ידיים שמות אותן) — חיבור (+).<br>
+        שורה 4: 7 דגלים, 4 נופלים (סימני X) — חיסור (-).<br>
+        הסימנים גדולים ומודגשים בעיגולים ממוסגרים.
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL (after ch8): כראמל + ססיליה ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cecilia">ססיליה:</span>
+        <span class="speech-bubble bubble-cecilia">רררגע! מה אתם עושים במגדל?!</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">ססיליה?! מה את עושה כאן למעלה?</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cecilia">ססיליה:</span>
+        <span class="speech-bubble bubble-cecilia">אני? אני מחפשת את גברררת בלום. היא לקחה ממני מתכון. לפשטידה. שלי.</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">את עלית עד למגדל בגלל פשטידה?</span>
+      </div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cecilia">ססיליה:</span>
+        <span class="speech-bubble bubble-cecilia">זו לא סתם פשטידה. זו פשטידה ספררררדית! היא גנבה את הכבוד שלי!</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 9: צבעו את התשובה (color) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">9</div>
+      <h3>צבעו את התשובה</h3>
+      <p class="parent-instruction">ליד כל תרגיל חשבון יש כוכבים. צבעו בדיוק את מספר הכוכבים שהתשובה אומרת!</p>
+      <div class="placeholder" style="min-height: 280px;">
+        איור: 3 שורות.<br>
+        שורה 1: ״2 + 1 = ?״ עם 5 כוכבים בקו מתאר לידו. צבעו 3 כוכבים. ליד התרגיל: 2 חרבות + 1 חרב (תמיכה ויזואלית).<br>
+        שורה 2: ״5 - 3 = ?״ עם 5 כוכבים בקו מתאר לידו. צבעו 2 כוכבים.<br>
+        שורה 3: ״3 + 3 = ?״ עם 8 כוכבים בקו מתאר לידו. צבעו 6 כוכבים.<br>
+        הכוכבים גדולים. תרגילי החשבון משתמשים גם בספרות וגם באיורים קטנים.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 10: חברו תרגיל לתשובה (connect) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">10</div>
+      <h3>חברו תרגיל לתשובה</h3>
+      <p class="parent-instruction">חברו כל תרגיל חשבון לתשובה הנכונה! משכו קו.</p>
+      <div class="placeholder" style="min-height: 280px;">
+        איור: טור שמאל: 4 תרגילי חשבון בתיבות ממוסגרות — ״1 + 3״, ״5 - 2״, ״2 + 2״, ״6 - 5״.<br>
+        טור ימין (מעורבב): מספרים 3, 4, 4, 1 בעיגולים גדולים ומודגשים.<br>
+        הערה: שני תרגילים חולקים את התשובה 4 (1+3 ו-2+2) — שניהם מתחברים ל-4.<br>
+        קווים מנחים חלשים. איורים קטנים ליד כל תרגיל (1 לפיד + 3 לפידים, וכו׳) לתמיכה ויזואלית.
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 11: נכון או לא? (true-false) ===== -->
+    <div class="challenge">
+      <div class="challenge-number">11</div>
+      <h3>נכון או לא?</h3>
+      <p class="parent-instruction">אני אגיד תרגיל חשבון. הסתכלו על הציור — התשובה נכונה? פרצוף שמח אם כן, פרצוף עצוב אם לא.</p>
+      <div class="placeholder" style="min-height: 300px;">
+        איור: שלוש שורות.<br><br>
+        שורה 1: איור של 3 חרבות + 2 חרבות, והמספר 5 מוצג. פרצוף שמח / פרצוף עצוב.<br>
+        משפט: ״3 ועוד 2 שווה 5״ (תשובה: נכון — שמח)<br><br>
+        שורה 2: איור של 4 מגנים - 1 מגן (מוצלב), והמספר 4 מוצג. פרצוף שמח / פרצוף עצוב.<br>
+        משפט: ״4 פחות 1 שווה 4״ (תשובה: לא נכון — עצוב, התשובה צריכה להיות 3)<br><br>
+        שורה 3: איור של 2 דגלים + 3 דגלים, והמספר 6 מוצג. פרצוף שמח / פרצוף עצוב.<br>
+        משפט: ״2 ועוד 3 שווה 6״ (תשובה: לא נכון — עצוב, התשובה צריכה להיות 5)<br><br>
+        חפצים ומספרים גדולים וברורים.
+      </div>
+    </div>
+
+    <!-- ===== COMIC PANEL (after ch11): כראמל ===== -->
+    <div class="comic-panel">
+      <div class="comic-header">שיחה</div>
+      <div class="dialogue-line">
+        <span class="speaker-name speaker-cramel">כראמל:</span>
+        <span class="speech-bubble bubble-cramel">חיבור — שמים ביחד. חיסור — מורידים. פשוט! כמעט כמו שקשה לגול להפסיק לאכול.</span>
+      </div>
+    </div>
+
+    <!-- ===== CHALLENGE 12: ציירו את התשובה (draw) ===== -->
+    <div class="challenge" style="grid-column: 1 / -1;">
+      <div class="challenge-number">12</div>
+      <h3>ציירו את התשובה</h3>
+      <p class="parent-instruction">בכל ריבוע יש תרגיל. ציירו את מספר הדברים שהתשובה אומרת!</p>
+      <div class="placeholder" style="min-height: 250px;">
+        איור: 3 ריבועים גדולים ריקים ממוסגרים.<br>
+        מעל ריבוע 1: ״1 + 2 = ?״ וטקסט קטן ״ציירו כוכבים״. לידו: 1 כוכב + 2 כוכבים (תמיכה ויזואלית).<br>
+        מעל ריבוע 2: ״4 - 2 = ?״ וטקסט ״ציירו לבבות״. לידו: 4 לבבות, 2 מוצלבים.<br>
+        מעל ריבוע 3: ״3 + 4 = ?״ וטקסט ״ציירו עיגולים״. לידו: 3 עיגולים + 4 עיגולים.<br>
+        הריבועים מרווחים.
+      </div>
+      <div style="display: flex; gap: 30px; margin-top: 20px;">
+        <div style="flex: 1; text-align: center;">
+          <div style="font-size: 28px; color: #1B3A6B; font-weight: 700; margin-bottom: 10px;">1 + 2 = ? ציירו כוכבים</div>
+          <div class="response-area" style="min-height: 200px;"></div>
+        </div>
+        <div style="flex: 1; text-align: center;">
+          <div style="font-size: 28px; color: #1B3A6B; font-weight: 700; margin-bottom: 10px;">4 - 2 = ? ציירו לבבות</div>
+          <div class="response-area" style="min-height: 200px;"></div>
+        </div>
+        <div style="flex: 1; text-align: center;">
+          <div style="font-size: 28px; color: #1B3A6B; font-weight: 700; margin-bottom: 10px;">3 + 4 = ? ציירו עיגולים</div>
+          <div class="response-area" style="min-height: 200px;"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end challenges-grid -->
+
+</div><!-- end map-body -->
+
+</body>
+</html>
